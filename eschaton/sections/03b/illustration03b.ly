@@ -1152,8 +1152,9 @@
                                         \context Voice = "ricochet 1 lower voice"
                                         {
                                             \override Dots.staff-position = #2
-                                            \override Voice.TupletBracket.direction = #UP
                                             \voiceTwo
+                                            \override Voice.TupletBracket.direction = #UP
+                                            \override Voice.TupletBracket.outside-staff-priority = #500
                                             <
                                                 \tweak Accidental.color #(x11-color 'LightSlateBlue)
                                                 \tweak Accidental.font-size #-2.5
@@ -1164,11 +1165,16 @@
                                                 \tweak style #'harmonic
                                                 f,
                                             >16
-                                            ^ \markup 0
+                                            \p
                                             [
                                             (
                                             - \abjad-zero-padding-glissando
                                             \glissando
+                                            - \tweak padding #7.5
+                                            - \abjad-dashed-line-with-hook
+                                            - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { IV } \hspace #0.5 }
+                                            - \tweak bound-details.right.padding -2
+                                            \startTextSpanOne
                                             \afterGrace
                                             <
                                                 \tweak Accidental.color #(x11-color 'LightSlateBlue)
@@ -1180,7 +1186,6 @@
                                                 \tweak style #'harmonic
                                                 g,
                                             >16
-                                            ^ \markup 1
                                             ]
                                             - \abjad-zero-padding-glissando
                                             \glissando
@@ -1214,7 +1219,6 @@
                                                     \tweak style #'harmonic
                                                     f,
                                                 >8
-                                                ^ \markup 2
                                                 [
                                                 (
                                                 - \abjad-zero-padding-glissando
@@ -1230,7 +1234,6 @@
                                                     \tweak style #'harmonic
                                                     g,
                                                 >8
-                                                ^ \markup 3
                                                 ]
                                                 - \abjad-zero-padding-glissando
                                                 \glissando
@@ -1264,7 +1267,6 @@
                                                     \tweak style #'harmonic
                                                     g,
                                                 >8
-                                                ^ \markup 4
                                                 [
                                                 (
                                                 - \abjad-zero-padding-glissando
@@ -1280,7 +1282,6 @@
                                                     \tweak style #'harmonic
                                                     cqs
                                                 >8
-                                                ^ \markup 5
                                                 ]
                                                 - \abjad-zero-padding-glissando
                                                 \glissando
@@ -1312,7 +1313,6 @@
                                                 \tweak style #'harmonic
                                                 g,
                                             >8
-                                            ^ \markup 6
                                             (
                                               %! abjad.glissando(7)
                                             - \abjad-zero-padding-glissando
@@ -1356,7 +1356,6 @@
                                                 \tweak style #'harmonic
                                                 cqs
                                             >8
-                                            ^ \markup 7
                                             ]
                                               %! abjad.glissando(7)
                                             - \abjad-zero-padding-glissando
@@ -1406,10 +1405,12 @@
                                                 )
                                             }
                                             r4
+                                            \once \override Voice.TupletBracket.padding = #6.5
                                             \tweak text #tuplet-number::calc-fraction-text
                                             \times 14/12
                                             {
                                                 \override Dots.staff-position = #2
+                                                \once \override Slur.positions = #'(-30 . -30)
                                                 <
                                                     \tweak Accidental.color #(x11-color 'LightSlateBlue)
                                                     \tweak Accidental.font-size #-2.5
@@ -1420,13 +1421,17 @@
                                                     \tweak style #'harmonic
                                                     aqf,
                                                 >8
-                                                ^ \markup 8
                                                 [
                                                 (
                                                   %! abjad.glissando(7)
                                                 - \abjad-zero-padding-glissando
                                                   %! abjad.glissando(7)
                                                 \glissando
+                                                - \tweak padding #13.5
+                                                - \abjad-dashed-line-with-hook
+                                                - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { 1/2 CLT } \hspace #0.5 }
+                                                - \tweak bound-details.right.padding -2
+                                                \startTextSpanTwo
                                                 ~
                                                   %! abjad.glissando(1)
                                                 \hide NoteHead
@@ -1446,6 +1451,8 @@
                                                     \tweak style #'harmonic
                                                     aqf,
                                                 >32
+                                                \set stemLeftBeamCount = 2
+                                                \set stemRightBeamCount = 1
                                                   %! abjad.glissando(6)
                                                 \revert Accidental.stencil
                                                   %! abjad.glissando(6)
@@ -1465,7 +1472,6 @@
                                                     \tweak style #'harmonic
                                                     bf,
                                                 >16..
-                                                ^ \markup 9
                                                 - \abjad-zero-padding-glissando
                                                 \glissando
                                                 {
@@ -1486,6 +1492,8 @@
                                                 \tweak text #tuplet-number::calc-fraction-text
                                                 \times 7/6
                                                 {
+                                                    \set stemLeftBeamCount = 1
+                                                    \set stemRightBeamCount = 3
                                                     r32
                                                     \override Dots.staff-position = #2
                                                     <
@@ -1498,7 +1506,6 @@
                                                         \tweak style #'harmonic
                                                         fqs
                                                     >32
-                                                    ^ \markup 10
                                                     (
                                                     - \abjad-zero-padding-glissando
                                                     \glissando
@@ -1512,7 +1519,6 @@
                                                         \tweak style #'harmonic
                                                         gs
                                                     >32
-                                                    ^ \markup 11
                                                     ]
                                                     - \abjad-zero-padding-glissando
                                                     \glissando
@@ -1531,7 +1537,6 @@
                                                     \tweak style #'harmonic
                                                     fs
                                                 >16..
-                                                ^ \markup 12
                                                 [
                                                 - \abjad-zero-padding-glissando
                                                 \glissando
@@ -1545,7 +1550,6 @@
                                                     \tweak style #'harmonic
                                                     a
                                                 >16..
-                                                ^ \markup 13
                                                 - \abjad-zero-padding-glissando
                                                 \glissando
                                                 <
@@ -1558,7 +1562,6 @@
                                                     \tweak style #'harmonic
                                                     g
                                                 >8
-                                                ^ \markup 14
                                                   %! abjad.glissando(7)
                                                 - \abjad-zero-padding-glissando
                                                   %! abjad.glissando(7)
@@ -1606,7 +1609,6 @@
                                                     \tweak style #'harmonic
                                                     c'
                                                 >8..
-                                                ^ \markup 15
                                                 - \abjad-zero-padding-glissando
                                                 \glissando
                                                 {
@@ -1638,7 +1640,6 @@
                                                     \tweak style #'harmonic
                                                     d'
                                                 >8..
-                                                ^ \markup 16
                                                 (
                                                 - \abjad-zero-padding-glissando
                                                 \glissando
@@ -1656,7 +1657,8 @@
                                                         g'
                                                     >16
                                                     )
-                                                    \revert Voice.TupletBracket.direction
+                                                    \stopTextSpanOne
+                                                    \stopTextSpanTwo
                                                 }
                                             }
                                         }
@@ -1666,17 +1668,25 @@
                                             \times 1/1
                                             {
                                                 \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \voiceOne
                                                 \override Voice.TupletNumber.stencil = ##f
                                                 \override Voice.TupletBracket.stencil = ##f
-                                                \voiceOne
+                                                \override Voice.Rest.transparent = ##t
+                                                \override Voice.Accidental.stencil = ##f
+                                                \override Voice.NoteHead.transparent = ##t
+                                                \override Voice.NoteHead.no-ledgers = ##t
+                                                \override Voice.Dots.stencil = ##f
+                                                \override Voice.Flag.stencil = ##f
                                                 \once \override Beam.grow-direction = #right
-                                                c'64 * 15/8
+                                                f,64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
                                                 [
-                                                c'64 * 21/16
-                                                c'64 * 13/16
+                                                f,64 * 21/16
+                                                f,64 * 13/16
                                                 ]
                                             }
-                                            c'16
+                                            s1 * 1/16
                                             r16
                                             \tweak text #tuplet-number::calc-fraction-text
                                             \times 7/6
@@ -1685,14 +1695,17 @@
                                                 \times 1/1
                                                 {
                                                     \my-hack-slash
+                                                    \once \override NoteHead.X-extent = #'(0 . 0)
                                                     \once \override Beam.grow-direction = #right
-                                                    c'64 * 15/4
+                                                    f,64 * 15/8
+                                                    ^ \markup { \fontsize #-1 { balz. } }
                                                     [
-                                                    c'64 * 21/8
-                                                    c'64 * 13/8
+                                                    f,64 * 21/16
+                                                    f,64 * 13/16
                                                     ]
                                                 }
-                                                c'8
+                                                s1 * 1/16
+                                                s1 * 1/8
                                                 r8
                                             }
                                             \times 2/3
@@ -1701,30 +1714,35 @@
                                                 \times 1/1
                                                 {
                                                     \my-hack-slash
+                                                    \once \override NoteHead.X-extent = #'(0 . 0)
                                                     \once \override Beam.grow-direction = #right
-                                                    c'64 * 15/4
+                                                    g,64 * 15/8
+                                                    ^ \markup { \fontsize #-1 { balz. } }
                                                     [
-                                                    c'64 * 21/8
-                                                    c'64 * 13/8
+                                                    g,64 * 21/16
+                                                    g,64 * 13/16
                                                     ]
                                                 }
-                                                c'8
+                                                s1 * 1/16
+                                                s1 * 1/8
                                                 r8
                                             }
                                             \tweak text #tuplet-number::calc-fraction-text
                                             \times 1/1
                                             {
                                                 \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
                                                 \once \override Beam.grow-direction = #right
-                                                c'64 * 15/2
+                                                g,64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
                                                 [
-                                                c'64 * 21/4
-                                                c'64 * 13/4
+                                                g,64 * 21/16
+                                                g,64 * 13/16
                                                 ]
                                             }
-                                            c'8
-                                            ~
-                                            c'8
+                                            s1 * 3/16
+                                            s1 * 1/8
+                                            s1 * 1/8
                                             r4
                                             \tweak text #tuplet-number::calc-fraction-text
                                             \times 14/12
@@ -1733,27 +1751,17 @@
                                                 \times 1/1
                                                 {
                                                     \my-hack-slash
+                                                    \once \override NoteHead.X-extent = #'(0 . 0)
                                                     \once \override Beam.grow-direction = #right
-                                                    c'64 * 1
+                                                    aqf,64 * 15/8
+                                                    ^ \markup { \fontsize #-1 { balz. } }
                                                     [
-                                                    c'64 * 15/16
-                                                    c'64 * 15/16
-                                                    c'64 * 7/8
-                                                    c'64 * 13/16
-                                                    c'64 * 11/16
-                                                    c'64 * 5/8
-                                                    c'64 * 9/16
-                                                    c'64 * 9/16
-                                                    c'64 * 1/2
-                                                    c'64 * 7/16
-                                                    c'64 * 7/16
-                                                    c'64 * 7/16
-                                                    c'64 * 3/8
-                                                    c'64 * 3/8
-                                                    c'64 * 7/16
+                                                    aqf,64 * 21/16
+                                                    aqf,64 * 13/16
                                                     ]
                                                 }
-                                                c'16..
+                                                s1 * 3/32
+                                                s1 * 7/64
                                                 \tweak text #tuplet-number::calc-fraction-text
                                                 \times 7/6
                                                 {
@@ -1762,61 +1770,46 @@
                                                     \times 1/1
                                                     {
                                                         \my-hack-slash
+                                                        \once \override NoteHead.X-extent = #'(0 . 0)
                                                         \once \override Beam.grow-direction = #right
-                                                        c'64 * 15/16
+                                                        fqs64 * 15/16
+                                                        ^ \markup { \fontsize #-1 { balz. } }
                                                         [
-                                                        c'64 * 11/16
-                                                        c'64 * 3/8
+                                                        fqs64 * 11/16
+                                                        fqs64 * 3/8
                                                         ]
                                                     }
-                                                    c'32
+                                                    s1 * 1/32
                                                 }
                                             }
                                             \tweak text #tuplet-number::calc-fraction-text
                                             \times 14/12
                                             {
-                                                c'16..
-                                                c'16..
-                                                c'8
-                                                ~
-                                                c'32
+                                                s1 * 7/64
+                                                s1 * 7/64
+                                                s1 * 1/8
+                                                s1 * 1/32
                                             }
                                             \tweak text #tuplet-number::calc-fraction-text
                                             \times 5/6
                                             {
-                                                c'8..
+                                                s1 * 7/32
                                                 r4
                                                 r16
                                                 \tweak text #tuplet-number::calc-fraction-text
                                                 \times 1/1
                                                 {
                                                     \my-hack-slash
+                                                    \once \override NoteHead.X-extent = #'(0 . 0)
                                                     \once \override Beam.grow-direction = #right
-                                                    c'64 * 1
+                                                    d'64 * 15/8
+                                                    ^ \markup { \fontsize #-1 { balz. } }
                                                     [
-                                                    c'64 * 1
-                                                    c'64 * 15/16
-                                                    c'64 * 15/16
-                                                    c'64 * 7/8
-                                                    c'64 * 13/16
-                                                    c'64 * 13/16
-                                                    c'64 * 3/4
-                                                    c'64 * 11/16
-                                                    c'64 * 5/8
-                                                    c'64 * 5/8
-                                                    c'64 * 9/16
-                                                    c'64 * 1/2
-                                                    c'64 * 1/2
-                                                    c'64 * 1/2
-                                                    c'64 * 7/16
-                                                    c'64 * 7/16
-                                                    c'64 * 7/16
-                                                    c'64 * 7/16
-                                                    c'64 * 3/8
-                                                    c'64 * 3/8
-                                                    c'64 * 3/8
+                                                    d'64 * 21/16
+                                                    d'64 * 13/16
                                                     ]
                                                 }
+                                                s1 * 5/32
                                             }
                                         }
                                     >>

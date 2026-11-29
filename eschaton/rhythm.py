@@ -352,67 +352,119 @@ def harmonic_glissando_ricochet(
 
         ricochets = ricochet_selector(ricochet_voice)
 
-        # first, turn everything that's not been selected into skips
-
-        # then, tuplet the rest
-
         for ricochet in ricochets:
             ricochet_duration = abjad.get.duration(ricochet, preprolated=True)
 
-            starting_denominator = ricochet_duration.denominator * 2
-            ending_denominator = starting_denominator * 5
-            ending_denominator = ending_denominator / 2
-
-            # fix this to be no bigger than a sixteenth note
-            accelerando = rmakers.accelerando(
-                [ricochet_duration],
-                [(1, starting_denominator), (1, ending_denominator), (1, 64)],
-            )
-
             container = abjad.Container()
-            container.extend(accelerando)
 
-            if isinstance(ricochet, abjad.Chord):
-                first_notehead = ricochet.note_heads[-1]
-                ricochet_pitch = first_notehead.written_pitch
+            if ricochet_duration > abjad.Duration((1, 16)):
+                accelerando_duration = abjad.Duration((1, 16))
+                starting_denominator = accelerando_duration.denominator * 2
+                ending_denominator = starting_denominator * 5
+                ending_denominator = ending_denominator / 2
+
+                accelerando = rmakers.accelerando(
+                    [accelerando_duration],
+                    [(1, starting_denominator), (1, ending_denominator), (1, 64)],
+                )
+                container.extend(accelerando)
+                for leaf in abjad.select.leaves(container):
+                    abjad.attach(abjad.Articulation("staccato"), leaf)
+
+                # leftover_duration = ricochet_duration - abjad.Duration((1, 16))
+                # leftover_rest = rmakers.tuplet([leftover_duration], [(-1,)])
+                # container.extend(leftover_rest)
+                leftover_duration = ricochet_duration - abjad.Duration((1, 16))
+                leftover_skip = abjad.Skip(
+                    (1, 1), multiplier=abjad.Multiplier(leftover_duration)
+                )
+                container.append(leftover_skip)
+
             else:
-                ricochet_leaves = abjad.select.leaves(ricochet)
-                ricochet_pitch = ricochet_leaves[0].written_pitch.name
+                accelerando_duration = ricochet_duration
+                starting_denominator = accelerando_duration.denominator * 2
+                ending_denominator = starting_denominator * 5
+                ending_denominator = ending_denominator / 2
+                accelerando = rmakers.accelerando(
+                    [accelerando_duration],
+                    [(1, starting_denominator), (1, ending_denominator), (1, 64)],
+                )
+                container.extend(accelerando)
+                for leaf in abjad.select.leaves(container):
+                    abjad.attach(abjad.Articulation("staccato"), leaf)
+
+            first_leaf = abjad.select.leaf(ricochet, 0)
+            if isinstance(first_leaf, abjad.Chord):
+                first_notehead = first_leaf.note_heads[-1]
+                ricochet_pitch = first_notehead.written_pitch.name
+            else:
+                ricochet_pitch = first_leaf.written_pitch.name
 
             pitch_handler = evans.PitchHandler(pitch_list=[ricochet_pitch])
             pitch_handler(container)
 
-            abjad.beam(abjad.select.leaves(container))
+            abjad.beam(abjad.select.leaves(container, pitched=True))
             abjad.override(
                 abjad.select.leaf(container, 0)
             ).Beam.grow_direction = abjad.RIGHT
             abjad.attach(
-                abjad.LilyPondLiteral(r"\my-hack-slash", site="before"),
+                abjad.LilyPondLiteral(
+                    [
+                        r"\my-hack-slash",
+                        r"\once \override NoteHead.X-extent = #'(0 . 0)",
+                    ],
+                    site="before",
+                ),
                 abjad.select.leaf(container, 0),
             )
-            # abjad.attach(abjad.Markup(r"\markup \fontsize -1, { ricochet }"), abjad.select.leaf(container, 0), direction=abjad.UP)
-
+            abjad.attach(
+                abjad.Markup(r"\markup { \fontsize #-1 { balz. } }"),
+                abjad.select.leaf(container, 0),
+                direction=abjad.UP,
+            )
             rhythm_selections = abjad.mutate.eject_contents(container)
 
             abjad.mutate.replace(ricochet, rhythm_selections)
 
+        for leaf in abjad.select.leaves(ricochet_voice, pitched=True, grace=False):
+            if abjad.get.has_indicator(leaf, abjad.Articulation):
+                abjad.detach(abjad.Articulation, leaf)
+            else:
+                leaf_duration = abjad.get.duration(leaf, preprolated=True)
+                replacement_skip = abjad.Skip(
+                    (1, 1), multiplier=abjad.Multiplier(leaf_duration)
+                )
+                abjad.mutate.replace(leaf, replacement_skip)
+
         abjad.attach(
-            abjad.LilyPondLiteral(r"\voiceOne", site="before"),
+            abjad.LilyPondLiteral(
+                [
+                    r"\voiceOne",
+                    r"\override Voice.TupletNumber.stencil = ##f",
+                    r"\override Voice.TupletBracket.stencil = ##f",
+                    r"\override Voice.Rest.transparent = ##t",
+                    r"\override Voice.Accidental.stencil = ##f",
+                    r"\override Voice.NoteHead.transparent = ##t",
+                    r"\override Voice.NoteHead.no-ledgers = ##t",
+                    # r"\override Voice.NoteHead.X-extent = #'(0 . 0)",
+                    r"\override Voice.Dots.stencil = ##f",
+                    r"\override Voice.Flag.stencil = ##f",
+                ],
+                site="before",
+            ),
             abjad.select.leaf(ricochet_voice, 0),
         )
         abjad.attach(
-            abjad.LilyPondLiteral(r"\voiceTwo", site="before"),
+            abjad.LilyPondLiteral(
+                [
+                    r"\voiceTwo",
+                    r"\override Voice.TupletBracket.direction = #UP",
+                    r"\override Voice.TupletBracket.outside-staff-priority = #500",
+                ],
+                site="before",
+            ),
             abjad.select.leaf(original_voice, 0),
         )
-        invisible_tuplets_literal = abjad.LilyPondLiteral(
-            [
-                r"\override Voice.TupletNumber.stencil = ##f",
-                r"\override Voice.TupletBracket.stencil = ##f",
-                r"\override Voice.Rest.transparent = ##t",
-            ],
-            site="before",
-        )
-        abjad.attach(invisible_tuplets_literal, abjad.select.leaf(ricochet_voice, 0))
 
         voice_container = abjad.Container(simultaneous=True)
         abjad.mutate.wrap(original_voice, voice_container)

@@ -28,6 +28,7 @@
                                 \times 5/4
                                 {
                                     \voiceTwo
+                                    \override Voice.TupletBracket.direction = #UP
                                     c'4
                                     c'4
                                     c'4
@@ -44,73 +45,67 @@
                                 \times 5/4
                                 {
                                     \voiceOne
-                                    c'4
+                                    \override Voice.TupletNumber.stencil = ##f
+                                    \override Voice.TupletBracket.stencil = ##f
+                                    \override Voice.Rest.transparent = ##t
+                                    \override Voice.Accidental.stencil = ##f
+                                    s1 * 1/4
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 1/1
                                     {
                                         \my-hack-slash
                                         \once \override Beam.grow-direction = #right
-                                        c'64 * 61/16
+                                        c'64 * 15/8
+                                        ^ \markup { \fontsize #-1 { balz. } }
                                         [
-                                        c'64 * 27/8
-                                        c'64 * 39/16
-                                        c'64 * 27/16
-                                        c'64 * 5/4
-                                        c'64 * 1
-                                        c'64 * 7/8
+                                        c'64 * 21/16
                                         c'64 * 13/16
-                                        c'64 * 3/4
                                         ]
                                     }
-                                    c'4
+                                    s1 * 3/16
+                                    s1 * 1/4
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 1/1
                                     {
                                         \my-hack-slash
                                         \once \override Beam.grow-direction = #right
-                                        c'64 * 61/16
+                                        c'64 * 15/8
+                                        ^ \markup { \fontsize #-1 { balz. } }
                                         [
-                                        c'64 * 27/8
-                                        c'64 * 39/16
-                                        c'64 * 27/16
-                                        c'64 * 5/4
-                                        c'64 * 1
-                                        c'64 * 7/8
+                                        c'64 * 21/16
                                         c'64 * 13/16
-                                        c'64 * 3/4
                                         ]
                                     }
+                                    s1 * 3/16
                                 }
-                                c'8.
+                                s1 * 3/16
                                 \tweak text #tuplet-number::calc-fraction-text
                                 \times 1/1
                                 {
                                     \my-hack-slash
                                     \once \override Beam.grow-direction = #right
-                                    c'64 * 63/16
-                                    [
-                                    c'64 * 51/16
                                     c'64 * 15/8
-                                    c'64 * 5/4
-                                    c'64 * 15/16
+                                    ^ \markup { \fontsize #-1 { balz. } }
+                                    [
+                                    c'64 * 21/16
                                     c'64 * 13/16
                                     ]
                                 }
-                                c'8.
+                                s1 * 1/8
+                                s1 * 3/16
                                 \tweak text #tuplet-number::calc-fraction-text
                                 \times 1/1
                                 {
                                     \my-hack-slash
                                     \once \override Beam.grow-direction = #right
-                                    c'64 * 63/16
-                                    [
-                                    c'64 * 51/16
                                     c'64 * 15/8
-                                    c'64 * 5/4
-                                    c'64 * 15/16
+                                    ^ \markup { \fontsize #-1 { balz. } }
+                                    [
+                                    c'64 * 21/16
                                     c'64 * 13/16
                                     ]
                                 }
+                                s1 * 1/8
                             }
                         >>
                         \oneVoice
