@@ -382,9 +382,23 @@ def harmonic_glissando_ricochet(
 
             else:
                 accelerando_duration = ricochet_duration
-                starting_denominator = accelerando_duration.denominator * 2
+                duration_denominator = accelerando_duration.denominator
+                smaller_comparator = abjad.Duration((1, duration_denominator))
+                larger_comparator = abjad.Duration((1, duration_denominator / 2))
+
+                first_remainder = larger_comparator - accelerando_duration
+                second_remainder = accelerando_duration - smaller_comparator
+
+                if first_remainder >= second_remainder:
+                    multiplier = 2
+                    divisor = 2
+                else:
+                    multiplier = 1
+                    divisor = 4
+
+                starting_denominator = duration_denominator * multiplier
                 ending_denominator = starting_denominator * 5
-                ending_denominator = ending_denominator / 2
+                ending_denominator = ending_denominator / divisor
                 accelerando = rmakers.accelerando(
                     [accelerando_duration],
                     [(1, starting_denominator), (1, ending_denominator), (1, 64)],
