@@ -675,102 +675,1172 @@
                             {
                                 \context Voice = "violin voice"
                                 {
-                                    \set Staff.instrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book") { Violin }
-                                      %! +SCORE
-                                    \set Staff.shortInstrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book Italic") { Vn. }
-                                    c'32.
-                                    c'32.
-                                    r32
-                                    \tweak text #tuplet-number::calc-fraction-text
-                                    \times 9/8
-                                    {
-                                        c'16
-                                        c'16
-                                    }
-                                    r32.
-                                    \tweak text #tuplet-number::calc-fraction-text
-                                    \times 9/8
-                                    {
-                                        c'16
-                                        c'16
-                                    }
-                                    r32.
-                                    c'16.
-                                    c'32
-                                    ~
-                                    c'16
-                                    r16
-                                    \tweak text #tuplet-number::calc-fraction-text
-                                    \times 5/4
-                                    {
-                                        c'16.
-                                        c'16.
-                                        r16
-                                    }
-                                    \tweak text #tuplet-number::calc-fraction-text
-                                    \times 5/4
-                                    {
-                                        c'16.
-                                        c'16.
-                                        r16
-                                    }
-                                    c'32.
-                                    c'32.
-                                    r32
-                                    r16
-                                    c'16
-                                    ~
-                                    c'32.
-                                    c'64
-                                    ~
-                                    c'16
-                                    ~
-                                    c'32
-                                    r16.
-                                    r8
-                                    c'16
-                                    c'16
-                                    r8
-                                    c'8
-                                    ~
-                                    c'16
-                                    c'16
-                                    ~
-                                    c'8
-                                    r4.
-                                    \tweak text #tuplet-number::calc-fraction-text
-                                    \times 14/12
-                                    {
-                                        c'16..
-                                        c'8
-                                        ~
-                                        c'32
-                                        \tweak text #tuplet-number::calc-fraction-text
-                                        \times 7/6
+                                    <<
+                                        \context Voice = "ricochet 2 lower voice"
                                         {
+                                            \override Dots.staff-position = #2
+                                            \set Staff.instrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book") { Violin }
+                                              %! +SCORE
+                                            \set Staff.shortInstrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book Italic") { Vn. }
+                                            \voiceTwo
+                                            \override Voice.TupletBracket.direction = #UP
+                                            \override Voice.TupletBracket.outside-staff-priority = #500
+                                            <
+                                                \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                \tweak Accidental.font-size #-2.5
+                                                \tweak color #(x11-color 'LightSlateBlue)
+                                                \tweak font-size #-2.5
+                                                \tweak style #'harmonic
+                                                c'''
+                                                \tweak style #'harmonic
+                                                d'''
+                                            >32.
+                                                _ #(make-dynamic-script (markup #:whiteout #:italic "mfp"))
+                                            (
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            \afterGrace
+                                            <
+                                                \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                \tweak Accidental.font-size #-2.5
+                                                \tweak color #(x11-color 'LightSlateBlue)
+                                                \tweak font-size #-2.5
+                                                \tweak style #'harmonic
+                                                dqf'''
+                                                \tweak style #'harmonic
+                                                eqf'''
+                                            >32.
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            {
+                                                \revert Dots.staff-position
+                                                \once \override Flag.stroke-style = #"grace"
+                                                <
+                                                    \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                    \tweak Accidental.font-size #-2.5
+                                                    \tweak color #(x11-color 'LightSlateBlue)
+                                                    \tweak font-size #-2.5
+                                                    \tweak style #'harmonic
+                                                    c'''
+                                                    \tweak style #'harmonic
+                                                    d'''
+                                                >16
+                                                )
+                                            }
                                             r32
-                                            c'32
-                                            c'32
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 9/8
+                                            {
+                                                \override Dots.staff-position = #2
+                                                <
+                                                    \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                    \tweak Accidental.font-size #-2.5
+                                                    \tweak color #(x11-color 'LightSlateBlue)
+                                                    \tweak font-size #-2.5
+                                                    \tweak style #'harmonic
+                                                    c'''
+                                                    \tweak style #'harmonic
+                                                    d'''
+                                                >16
+                                                    _ #(make-dynamic-script (markup #:whiteout #:italic "mfp"))
+                                                (
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                \afterGrace
+                                                <
+                                                    \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                    \tweak Accidental.font-size #-2.5
+                                                    \tweak color #(x11-color 'LightSlateBlue)
+                                                    \tweak font-size #-2.5
+                                                    \tweak style #'harmonic
+                                                    dqf'''
+                                                    \tweak style #'harmonic
+                                                    eqf'''
+                                                >16
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                {
+                                                    \revert Dots.staff-position
+                                                    \once \override Flag.stroke-style = #"grace"
+                                                    <
+                                                        \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                        \tweak Accidental.font-size #-2.5
+                                                        \tweak color #(x11-color 'LightSlateBlue)
+                                                        \tweak font-size #-2.5
+                                                        \tweak style #'harmonic
+                                                        c'''
+                                                        \tweak style #'harmonic
+                                                        d'''
+                                                    >16
+                                                    )
+                                                }
+                                            }
+                                            r32.
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 9/8
+                                            {
+                                                \override Dots.staff-position = #2
+                                                <
+                                                    \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                    \tweak Accidental.font-size #-2.5
+                                                    \tweak color #(x11-color 'LightSlateBlue)
+                                                    \tweak font-size #-2.5
+                                                    \tweak style #'harmonic
+                                                    dqf'''
+                                                    \tweak style #'harmonic
+                                                    eqf'''
+                                                >16
+                                                    _ #(make-dynamic-script (markup #:whiteout #:italic "mfp"))
+                                                (
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                \afterGrace
+                                                <
+                                                    \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                    \tweak Accidental.font-size #-2.5
+                                                    \tweak color #(x11-color 'LightSlateBlue)
+                                                    \tweak font-size #-2.5
+                                                    \tweak style #'harmonic
+                                                    ef'''
+                                                    \tweak style #'harmonic
+                                                    f'''
+                                                >16
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                {
+                                                    \revert Dots.staff-position
+                                                    \once \override Flag.stroke-style = #"grace"
+                                                    <
+                                                        \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                        \tweak Accidental.font-size #-2.5
+                                                        \tweak color #(x11-color 'LightSlateBlue)
+                                                        \tweak font-size #-2.5
+                                                        \tweak style #'harmonic
+                                                        dqf'''
+                                                        \tweak style #'harmonic
+                                                        eqf'''
+                                                    >16
+                                                    )
+                                                }
+                                            }
+                                            r32.
+                                            \override Dots.staff-position = #2
+                                            <
+                                                \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                \tweak Accidental.font-size #-2.5
+                                                \tweak color #(x11-color 'LightSlateBlue)
+                                                \tweak font-size #-2.5
+                                                \tweak style #'harmonic
+                                                dqf'''
+                                                \tweak style #'harmonic
+                                                eqf'''
+                                            >16.
+                                                _ #(make-dynamic-script (markup #:whiteout #:italic "mfp"))
+                                            (
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            <
+                                                \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                \tweak Accidental.font-size #-2.5
+                                                \tweak color #(x11-color 'LightSlateBlue)
+                                                \tweak font-size #-2.5
+                                                \tweak style #'harmonic
+                                                ef'''
+                                                \tweak style #'harmonic
+                                                f'''
+                                            >32
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            ~
+                                              %! abjad.glissando(1)
+                                            \hide NoteHead
+                                              %! abjad.glissando(1)
+                                            \override Accidental.stencil = ##f
+                                              %! abjad.glissando(1)
+                                            \override NoteColumn.glissando-skip = ##t
+                                              %! abjad.glissando(1)
+                                            \override NoteHead.no-ledgers = ##t
+                                            \afterGrace
+                                            <
+                                                \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                \tweak Accidental.font-size #-2.5
+                                                \tweak color #(x11-color 'LightSlateBlue)
+                                                \tweak font-size #-2.5
+                                                \tweak style #'harmonic
+                                                ef'''
+                                                \tweak style #'harmonic
+                                                f'''
+                                            >16
+                                            {
+                                                \revert Dots.staff-position
+                                                \once \override Flag.stroke-style = #"grace"
+                                                  %! abjad.glissando(6)
+                                                \revert Accidental.stencil
+                                                  %! abjad.glissando(6)
+                                                \revert NoteColumn.glissando-skip
+                                                  %! abjad.glissando(6)
+                                                \revert NoteHead.no-ledgers
+                                                  %! abjad.glissando(6)
+                                                \undo \hide NoteHead
+                                                <
+                                                    \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                    \tweak Accidental.font-size #-2.5
+                                                    \tweak color #(x11-color 'LightSlateBlue)
+                                                    \tweak font-size #-2.5
+                                                    \tweak style #'harmonic
+                                                    dqf'''
+                                                    \tweak style #'harmonic
+                                                    eqf'''
+                                                >16
+                                                )
+                                            }
+                                            r16
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 5/4
+                                            {
+                                                \override Dots.staff-position = #2
+                                                <
+                                                    \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                    \tweak Accidental.font-size #-2.5
+                                                    \tweak color #(x11-color 'LightSlateBlue)
+                                                    \tweak font-size #-2.5
+                                                    \tweak style #'harmonic
+                                                    dqf'''
+                                                    \tweak style #'harmonic
+                                                    eqf'''
+                                                >16.
+                                                    _ #(make-dynamic-script (markup #:whiteout #:italic "mfp"))
+                                                (
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                \afterGrace
+                                                <
+                                                    \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                    \tweak Accidental.font-size #-2.5
+                                                    \tweak color #(x11-color 'LightSlateBlue)
+                                                    \tweak font-size #-2.5
+                                                    \tweak style #'harmonic
+                                                    ef'''
+                                                    \tweak style #'harmonic
+                                                    f'''
+                                                >16.
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                {
+                                                    \revert Dots.staff-position
+                                                    \once \override Flag.stroke-style = #"grace"
+                                                    <
+                                                        \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                        \tweak Accidental.font-size #-2.5
+                                                        \tweak color #(x11-color 'LightSlateBlue)
+                                                        \tweak font-size #-2.5
+                                                        \tweak style #'harmonic
+                                                        dqf'''
+                                                        \tweak style #'harmonic
+                                                        eqf'''
+                                                    >16
+                                                    )
+                                                }
+                                                r16
+                                            }
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 5/4
+                                            {
+                                                \override Dots.staff-position = #2
+                                                <
+                                                    \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                    \tweak Accidental.font-size #-2.5
+                                                    \tweak color #(x11-color 'LightSlateBlue)
+                                                    \tweak font-size #-2.5
+                                                    \tweak style #'harmonic
+                                                    b''
+                                                    \tweak style #'harmonic
+                                                    cqs'''
+                                                >16.
+                                                    _ #(make-dynamic-script (markup #:whiteout #:italic "mfp"))
+                                                (
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                \afterGrace
+                                                <
+                                                    \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                    \tweak Accidental.font-size #-2.5
+                                                    \tweak color #(x11-color 'LightSlateBlue)
+                                                    \tweak font-size #-2.5
+                                                    \tweak style #'harmonic
+                                                    c'''
+                                                    \tweak style #'harmonic
+                                                    dqf'''
+                                                >16.
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                {
+                                                    \revert Dots.staff-position
+                                                    \once \override Flag.stroke-style = #"grace"
+                                                    <
+                                                        \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                        \tweak Accidental.font-size #-2.5
+                                                        \tweak color #(x11-color 'LightSlateBlue)
+                                                        \tweak font-size #-2.5
+                                                        \tweak style #'harmonic
+                                                        b''
+                                                        \tweak style #'harmonic
+                                                        cqs'''
+                                                    >16
+                                                    )
+                                                }
+                                                r16
+                                            }
+                                            \override Dots.staff-position = #2
+                                            <
+                                                \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                \tweak Accidental.font-size #-2.5
+                                                \tweak color #(x11-color 'LightSlateBlue)
+                                                \tweak font-size #-2.5
+                                                \tweak style #'harmonic
+                                                gqs
+                                                \tweak style #'harmonic
+                                                a
+                                            >32.
+                                                _ #(make-dynamic-script (markup #:whiteout #:italic "mfp"))
+                                            (
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            \afterGrace
+                                            <
+                                                \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                \tweak Accidental.font-size #-2.5
+                                                \tweak color #(x11-color 'LightSlateBlue)
+                                                \tweak font-size #-2.5
+                                                \tweak style #'harmonic
+                                                aqf
+                                                \tweak style #'harmonic
+                                                bf
+                                            >32.
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            {
+                                                \revert Dots.staff-position
+                                                \once \override Flag.stroke-style = #"grace"
+                                                <
+                                                    \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                    \tweak Accidental.font-size #-2.5
+                                                    \tweak color #(x11-color 'LightSlateBlue)
+                                                    \tweak font-size #-2.5
+                                                    \tweak style #'harmonic
+                                                    gqs
+                                                    \tweak style #'harmonic
+                                                    a
+                                                >16
+                                                )
+                                            }
+                                            r32
+                                            r16
+                                            \override Dots.staff-position = #2
+                                            <
+                                                \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                \tweak Accidental.font-size #-2.5
+                                                \tweak color #(x11-color 'LightSlateBlue)
+                                                \tweak font-size #-2.5
+                                                \tweak style #'harmonic
+                                                gqs
+                                                \tweak style #'harmonic
+                                                a
+                                            >16
+                                                _ #(make-dynamic-script (markup #:whiteout #:italic "mfp"))
+                                            (
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            ~
+                                              %! abjad.glissando(1)
+                                            \hide NoteHead
+                                              %! abjad.glissando(1)
+                                            \override Accidental.stencil = ##f
+                                              %! abjad.glissando(1)
+                                            \override NoteColumn.glissando-skip = ##t
+                                              %! abjad.glissando(1)
+                                            \override NoteHead.no-ledgers = ##t
+                                            <
+                                                \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                \tweak Accidental.font-size #-2.5
+                                                \tweak color #(x11-color 'LightSlateBlue)
+                                                \tweak font-size #-2.5
+                                                \tweak style #'harmonic
+                                                gqs
+                                                \tweak style #'harmonic
+                                                a
+                                            >32.
+                                              %! abjad.glissando(6)
+                                            \revert Accidental.stencil
+                                              %! abjad.glissando(6)
+                                            \revert NoteColumn.glissando-skip
+                                              %! abjad.glissando(6)
+                                            \revert NoteHead.no-ledgers
+                                              %! abjad.glissando(6)
+                                            \undo \hide NoteHead
+                                            <
+                                                \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                \tweak Accidental.font-size #-2.5
+                                                \tweak color #(x11-color 'LightSlateBlue)
+                                                \tweak font-size #-2.5
+                                                \tweak style #'harmonic
+                                                aqf
+                                                \tweak style #'harmonic
+                                                bf
+                                            >64
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            ~
+                                              %! abjad.glissando(1)
+                                            \hide NoteHead
+                                              %! abjad.glissando(1)
+                                            \override Accidental.stencil = ##f
+                                              %! abjad.glissando(1)
+                                            \override NoteColumn.glissando-skip = ##t
+                                              %! abjad.glissando(1)
+                                            \override NoteHead.no-ledgers = ##t
+                                            <
+                                                \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                \tweak Accidental.font-size #-2.5
+                                                \tweak color #(x11-color 'LightSlateBlue)
+                                                \tweak font-size #-2.5
+                                                \tweak style #'harmonic
+                                                aqf
+                                                \tweak style #'harmonic
+                                                bf
+                                            >16
+                                            ~
+                                            \afterGrace
+                                            <
+                                                \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                \tweak Accidental.font-size #-2.5
+                                                \tweak color #(x11-color 'LightSlateBlue)
+                                                \tweak font-size #-2.5
+                                                \tweak style #'harmonic
+                                                aqf
+                                                \tweak style #'harmonic
+                                                bf
+                                            >32
+                                            {
+                                                \revert Dots.staff-position
+                                                \once \override Flag.stroke-style = #"grace"
+                                                  %! abjad.glissando(6)
+                                                \revert Accidental.stencil
+                                                  %! abjad.glissando(6)
+                                                \revert NoteColumn.glissando-skip
+                                                  %! abjad.glissando(6)
+                                                \revert NoteHead.no-ledgers
+                                                  %! abjad.glissando(6)
+                                                \undo \hide NoteHead
+                                                <
+                                                    \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                    \tweak Accidental.font-size #-2.5
+                                                    \tweak color #(x11-color 'LightSlateBlue)
+                                                    \tweak font-size #-2.5
+                                                    \tweak style #'harmonic
+                                                    gqs
+                                                    \tweak style #'harmonic
+                                                    a
+                                                >16
+                                                )
+                                            }
+                                            r16.
+                                            r8
+                                            \override Dots.staff-position = #2
+                                            <
+                                                \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                \tweak Accidental.font-size #-2.5
+                                                \tweak color #(x11-color 'LightSlateBlue)
+                                                \tweak font-size #-2.5
+                                                \tweak style #'harmonic
+                                                a
+                                                \tweak style #'harmonic
+                                                bf
+                                            >16
+                                                _ #(make-dynamic-script (markup #:whiteout #:italic "mfp"))
+                                            (
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            \afterGrace
+                                            <
+                                                \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                \tweak Accidental.font-size #-2.5
+                                                \tweak color #(x11-color 'LightSlateBlue)
+                                                \tweak font-size #-2.5
+                                                \tweak style #'harmonic
+                                                cqf'
+                                                \tweak style #'harmonic
+                                                df'
+                                            >16
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            {
+                                                \revert Dots.staff-position
+                                                \once \override Flag.stroke-style = #"grace"
+                                                <
+                                                    \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                    \tweak Accidental.font-size #-2.5
+                                                    \tweak color #(x11-color 'LightSlateBlue)
+                                                    \tweak font-size #-2.5
+                                                    \tweak style #'harmonic
+                                                    gqs
+                                                    \tweak style #'harmonic
+                                                    a
+                                                >16
+                                                )
+                                            }
+                                            r8
+                                            \override Dots.staff-position = #2
+                                            <
+                                                \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                \tweak Accidental.font-size #-2.5
+                                                \tweak color #(x11-color 'LightSlateBlue)
+                                                \tweak font-size #-2.5
+                                                \tweak style #'harmonic
+                                                a
+                                                \tweak style #'harmonic
+                                                bf
+                                            >8
+                                                _ #(make-dynamic-script (markup #:whiteout #:italic "mfp"))
+                                            (
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            ~
+                                              %! abjad.glissando(1)
+                                            \hide NoteHead
+                                              %! abjad.glissando(1)
+                                            \override Accidental.stencil = ##f
+                                              %! abjad.glissando(1)
+                                            \override NoteColumn.glissando-skip = ##t
+                                              %! abjad.glissando(1)
+                                            \override NoteHead.no-ledgers = ##t
+                                            <
+                                                \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                \tweak Accidental.font-size #-2.5
+                                                \tweak color #(x11-color 'LightSlateBlue)
+                                                \tweak font-size #-2.5
+                                                \tweak style #'harmonic
+                                                a
+                                                \tweak style #'harmonic
+                                                bf
+                                            >16
+                                              %! abjad.glissando(6)
+                                            \revert Accidental.stencil
+                                              %! abjad.glissando(6)
+                                            \revert NoteColumn.glissando-skip
+                                              %! abjad.glissando(6)
+                                            \revert NoteHead.no-ledgers
+                                              %! abjad.glissando(6)
+                                            \undo \hide NoteHead
+                                            <
+                                                \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                \tweak Accidental.font-size #-2.5
+                                                \tweak color #(x11-color 'LightSlateBlue)
+                                                \tweak font-size #-2.5
+                                                \tweak style #'harmonic
+                                                cqf'
+                                                \tweak style #'harmonic
+                                                df'
+                                            >16
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            ~
+                                              %! abjad.glissando(1)
+                                            \hide NoteHead
+                                              %! abjad.glissando(1)
+                                            \override Accidental.stencil = ##f
+                                              %! abjad.glissando(1)
+                                            \override NoteColumn.glissando-skip = ##t
+                                              %! abjad.glissando(1)
+                                            \override NoteHead.no-ledgers = ##t
+                                            \afterGrace
+                                            <
+                                                \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                \tweak Accidental.font-size #-2.5
+                                                \tweak color #(x11-color 'LightSlateBlue)
+                                                \tweak font-size #-2.5
+                                                \tweak style #'harmonic
+                                                cqf'
+                                                \tweak style #'harmonic
+                                                df'
+                                            >8
+                                            {
+                                                \revert Dots.staff-position
+                                                \once \override Flag.stroke-style = #"grace"
+                                                  %! abjad.glissando(6)
+                                                \revert Accidental.stencil
+                                                  %! abjad.glissando(6)
+                                                \revert NoteColumn.glissando-skip
+                                                  %! abjad.glissando(6)
+                                                \revert NoteHead.no-ledgers
+                                                  %! abjad.glissando(6)
+                                                \undo \hide NoteHead
+                                                <
+                                                    \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                    \tweak Accidental.font-size #-2.5
+                                                    \tweak color #(x11-color 'LightSlateBlue)
+                                                    \tweak font-size #-2.5
+                                                    \tweak style #'harmonic
+                                                    gqs
+                                                    \tweak style #'harmonic
+                                                    a
+                                                >16
+                                                )
+                                            }
+                                            r4.
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 14/12
+                                            {
+                                                \override Dots.staff-position = #2
+                                                <
+                                                    \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                    \tweak Accidental.font-size #-2.5
+                                                    \tweak color #(x11-color 'LightSlateBlue)
+                                                    \tweak font-size #-2.5
+                                                    \tweak style #'harmonic
+                                                    bf
+                                                    \tweak style #'harmonic
+                                                    c'
+                                                >16..
+                                                    _ #(make-dynamic-script (markup #:whiteout #:italic "mfp"))
+                                                (
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                <
+                                                    \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                    \tweak Accidental.font-size #-2.5
+                                                    \tweak color #(x11-color 'LightSlateBlue)
+                                                    \tweak font-size #-2.5
+                                                    \tweak style #'harmonic
+                                                    c'
+                                                    \tweak style #'harmonic
+                                                    dqs'
+                                                >8
+                                                  %! abjad.glissando(7)
+                                                - \abjad-zero-padding-glissando
+                                                  %! abjad.glissando(7)
+                                                \glissando
+                                                ~
+                                                  %! abjad.glissando(1)
+                                                \hide NoteHead
+                                                  %! abjad.glissando(1)
+                                                \override Accidental.stencil = ##f
+                                                  %! abjad.glissando(1)
+                                                \override NoteColumn.glissando-skip = ##t
+                                                  %! abjad.glissando(1)
+                                                \override NoteHead.no-ledgers = ##t
+                                                \afterGrace
+                                                <
+                                                    \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                    \tweak Accidental.font-size #-2.5
+                                                    \tweak color #(x11-color 'LightSlateBlue)
+                                                    \tweak font-size #-2.5
+                                                    \tweak style #'harmonic
+                                                    c'
+                                                    \tweak style #'harmonic
+                                                    dqs'
+                                                >32
+                                                {
+                                                    \revert Dots.staff-position
+                                                    \once \override Flag.stroke-style = #"grace"
+                                                      %! abjad.glissando(6)
+                                                    \revert Accidental.stencil
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteColumn.glissando-skip
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteHead.no-ledgers
+                                                      %! abjad.glissando(6)
+                                                    \undo \hide NoteHead
+                                                    <
+                                                        \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                        \tweak Accidental.font-size #-2.5
+                                                        \tweak color #(x11-color 'LightSlateBlue)
+                                                        \tweak font-size #-2.5
+                                                        \tweak style #'harmonic
+                                                        f'
+                                                        \tweak style #'harmonic
+                                                        gqf'
+                                                    >16
+                                                    )
+                                                }
+                                                \tweak text #tuplet-number::calc-fraction-text
+                                                \times 7/6
+                                                {
+                                                    r32
+                                                    \override Dots.staff-position = #2
+                                                    <
+                                                        \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                        \tweak Accidental.font-size #-2.5
+                                                        \tweak color #(x11-color 'LightSlateBlue)
+                                                        \tweak font-size #-2.5
+                                                        \tweak style #'harmonic
+                                                        f'
+                                                        \tweak style #'harmonic
+                                                        gqf'
+                                                    >32
+                                                        _ #(make-dynamic-script (markup #:whiteout #:italic "mfp"))
+                                                    (
+                                                    - \abjad-zero-padding-glissando
+                                                    \glissando
+                                                    <
+                                                        \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                        \tweak Accidental.font-size #-2.5
+                                                        \tweak color #(x11-color 'LightSlateBlue)
+                                                        \tweak font-size #-2.5
+                                                        \tweak style #'harmonic
+                                                        as'
+                                                        \tweak style #'harmonic
+                                                        b'
+                                                    >32
+                                                    - \abjad-zero-padding-glissando
+                                                    \glissando
+                                                }
+                                            }
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 14/12
+                                            {
+                                                <
+                                                    \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                    \tweak Accidental.font-size #-2.5
+                                                    \tweak color #(x11-color 'LightSlateBlue)
+                                                    \tweak font-size #-2.5
+                                                    \tweak style #'harmonic
+                                                    gqs'
+                                                    \tweak style #'harmonic
+                                                    a'
+                                                >8
+                                                  %! abjad.glissando(7)
+                                                - \abjad-zero-padding-glissando
+                                                  %! abjad.glissando(7)
+                                                \glissando
+                                                ~
+                                                  %! abjad.glissando(1)
+                                                \hide NoteHead
+                                                  %! abjad.glissando(1)
+                                                \override Accidental.stencil = ##f
+                                                  %! abjad.glissando(1)
+                                                \override NoteColumn.glissando-skip = ##t
+                                                  %! abjad.glissando(1)
+                                                \override NoteHead.no-ledgers = ##t
+                                                <
+                                                    \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                    \tweak Accidental.font-size #-2.5
+                                                    \tweak color #(x11-color 'LightSlateBlue)
+                                                    \tweak font-size #-2.5
+                                                    \tweak style #'harmonic
+                                                    gqs'
+                                                    \tweak style #'harmonic
+                                                    a'
+                                                >32
+                                                  %! abjad.glissando(6)
+                                                \revert Accidental.stencil
+                                                  %! abjad.glissando(6)
+                                                \revert NoteColumn.glissando-skip
+                                                  %! abjad.glissando(6)
+                                                \revert NoteHead.no-ledgers
+                                                  %! abjad.glissando(6)
+                                                \undo \hide NoteHead
+                                                <
+                                                    \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                    \tweak Accidental.font-size #-2.5
+                                                    \tweak color #(x11-color 'LightSlateBlue)
+                                                    \tweak font-size #-2.5
+                                                    \tweak style #'harmonic
+                                                    b'
+                                                    \tweak style #'harmonic
+                                                    cqs''
+                                                >16..
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                <
+                                                    \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                    \tweak Accidental.font-size #-2.5
+                                                    \tweak color #(x11-color 'LightSlateBlue)
+                                                    \tweak font-size #-2.5
+                                                    \tweak style #'harmonic
+                                                    aqs'
+                                                    \tweak style #'harmonic
+                                                    bf'
+                                                >16..
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                            }
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 5/6
+                                            {
+                                                \afterGrace
+                                                <
+                                                    \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                    \tweak Accidental.font-size #-2.5
+                                                    \tweak color #(x11-color 'LightSlateBlue)
+                                                    \tweak font-size #-2.5
+                                                    \tweak style #'harmonic
+                                                    c''
+                                                    \tweak style #'harmonic
+                                                    df''
+                                                >8..
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                {
+                                                    \revert Dots.staff-position
+                                                    \once \override Flag.stroke-style = #"grace"
+                                                    <
+                                                        \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                        \tweak Accidental.font-size #-2.5
+                                                        \tweak color #(x11-color 'LightSlateBlue)
+                                                        \tweak font-size #-2.5
+                                                        \tweak style #'harmonic
+                                                        bqs'
+                                                        \tweak style #'harmonic
+                                                        c''
+                                                    >16
+                                                    )
+                                                }
+                                                r8..
+                                                \override Dots.staff-position = #2
+                                                <
+                                                    \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                    \tweak Accidental.font-size #-2.5
+                                                    \tweak color #(x11-color 'LightSlateBlue)
+                                                    \tweak font-size #-2.5
+                                                    \tweak style #'harmonic
+                                                    ef''
+                                                    \tweak style #'harmonic
+                                                    f''
+                                                >4
+                                                    _ #(make-dynamic-script (markup #:whiteout #:italic "mfp"))
+                                                (
+                                                  %! abjad.glissando(7)
+                                                - \abjad-zero-padding-glissando
+                                                  %! abjad.glissando(7)
+                                                \glissando
+                                                ~
+                                                  %! abjad.glissando(1)
+                                                \hide NoteHead
+                                                  %! abjad.glissando(1)
+                                                \override Accidental.stencil = ##f
+                                                  %! abjad.glissando(1)
+                                                \override NoteColumn.glissando-skip = ##t
+                                                  %! abjad.glissando(1)
+                                                \override NoteHead.no-ledgers = ##t
+                                                \afterGrace
+                                                <
+                                                    \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                    \tweak Accidental.font-size #-2.5
+                                                    \tweak color #(x11-color 'LightSlateBlue)
+                                                    \tweak font-size #-2.5
+                                                    \tweak style #'harmonic
+                                                    ef''
+                                                    \tweak style #'harmonic
+                                                    f''
+                                                >16
+                                                {
+                                                    \revert Dots.staff-position
+                                                    \once \override Flag.stroke-style = #"grace"
+                                                      %! abjad.glissando(6)
+                                                    \revert Accidental.stencil
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteColumn.glissando-skip
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteHead.no-ledgers
+                                                      %! abjad.glissando(6)
+                                                    \undo \hide NoteHead
+                                                    <
+                                                        \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                        \tweak Accidental.font-size #-2.5
+                                                        \tweak color #(x11-color 'LightSlateBlue)
+                                                        \tweak font-size #-2.5
+                                                        \tweak style #'harmonic
+                                                        aqf''
+                                                        \tweak style #'harmonic
+                                                        bf''
+                                                    >16
+                                                    )
+                                                }
+                                            }
                                         }
-                                    }
-                                    \tweak text #tuplet-number::calc-fraction-text
-                                    \times 14/12
-                                    {
-                                        c'8
-                                        ~
-                                        c'32
-                                        c'16..
-                                        c'16..
-                                    }
-                                    \tweak text #tuplet-number::calc-fraction-text
-                                    \times 5/6
-                                    {
-                                        c'8..
-                                        r8..
-                                        c'4
-                                        ~
-                                        c'16
-                                    }
+                                        \context Voice = "ricochet 2 upper voice"
+                                        {
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \voiceOne
+                                                \override Voice.TupletNumber.stencil = ##f
+                                                \override Voice.TupletBracket.stencil = ##f
+                                                \override Voice.Rest.transparent = ##t
+                                                \override Voice.Accidental.stencil = ##f
+                                                \override Voice.NoteHead.transparent = ##t
+                                                \override Voice.NoteHead.no-ledgers = ##t
+                                                \override Voice.Dots.stencil = ##f
+                                                \override Voice.Flag.stencil = ##f
+                                                \once \override Beam.grow-direction = #right
+                                                d'''64 * 1/2
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                d'''64 * 7/16
+                                                d'''64 * 3/8
+                                                d'''64 * 5/16
+                                                d'''64 * 5/16
+                                                d'''64 * 1/4
+                                                d'''64 * 1/4
+                                                d'''64 * 3/16
+                                                d'''64 * 3/16
+                                                d'''64 * 3/16
+                                                ]
+                                            }
+                                            s1 * 3/64
+                                            r32
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 9/8
+                                            {
+                                                \tweak text #tuplet-number::calc-fraction-text
+                                                \times 1/1
+                                                {
+                                                    \my-hack-slash
+                                                    \once \override NoteHead.X-extent = #'(0 . 0)
+                                                    \once \override Beam.grow-direction = #right
+                                                    d'''64 * 15/8
+                                                    ^ \markup { \fontsize #-1 { balz. } }
+                                                    [
+                                                    d'''64 * 21/16
+                                                    d'''64 * 13/16
+                                                    ]
+                                                }
+                                                s1 * 1/16
+                                            }
+                                            r32.
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 9/8
+                                            {
+                                                \tweak text #tuplet-number::calc-fraction-text
+                                                \times 1/1
+                                                {
+                                                    \my-hack-slash
+                                                    \once \override NoteHead.X-extent = #'(0 . 0)
+                                                    \once \override Beam.grow-direction = #right
+                                                    eqf'''64 * 15/8
+                                                    ^ \markup { \fontsize #-1 { balz. } }
+                                                    [
+                                                    eqf'''64 * 21/16
+                                                    eqf'''64 * 13/16
+                                                    ]
+                                                }
+                                                s1 * 1/16
+                                            }
+                                            r32.
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \once \override Beam.grow-direction = #right
+                                                eqf'''64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                eqf'''64 * 21/16
+                                                eqf'''64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 1/32
+                                            s1 * 1/32
+                                            s1 * 1/16
+                                            r16
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 5/4
+                                            {
+                                                \tweak text #tuplet-number::calc-fraction-text
+                                                \times 1/1
+                                                {
+                                                    \my-hack-slash
+                                                    \once \override NoteHead.X-extent = #'(0 . 0)
+                                                    \once \override Beam.grow-direction = #right
+                                                    eqf'''64 * 15/8
+                                                    ^ \markup { \fontsize #-1 { balz. } }
+                                                    [
+                                                    eqf'''64 * 21/16
+                                                    eqf'''64 * 13/16
+                                                    ]
+                                                }
+                                                s1 * 1/32
+                                                s1 * 3/32
+                                                r16
+                                            }
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 5/4
+                                            {
+                                                \tweak text #tuplet-number::calc-fraction-text
+                                                \times 1/1
+                                                {
+                                                    \my-hack-slash
+                                                    \once \override NoteHead.X-extent = #'(0 . 0)
+                                                    \once \override Beam.grow-direction = #right
+                                                    cqs'''64 * 15/8
+                                                    ^ \markup { \fontsize #-1 { balz. } }
+                                                    [
+                                                    cqs'''64 * 21/16
+                                                    cqs'''64 * 13/16
+                                                    ]
+                                                }
+                                                s1 * 1/32
+                                                s1 * 3/32
+                                                r16
+                                            }
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \once \override Beam.grow-direction = #right
+                                                a64 * 1/2
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                a64 * 7/16
+                                                a64 * 3/8
+                                                a64 * 5/16
+                                                a64 * 5/16
+                                                a64 * 1/4
+                                                a64 * 1/4
+                                                a64 * 3/16
+                                                a64 * 3/16
+                                                a64 * 3/16
+                                                ]
+                                            }
+                                            s1 * 3/64
+                                            r32
+                                            r16
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \once \override Beam.grow-direction = #right
+                                                a64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                a64 * 21/16
+                                                a64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 3/64
+                                            s1 * 1/64
+                                            s1 * 1/16
+                                            s1 * 1/32
+                                            r16.
+                                            r8
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \once \override Beam.grow-direction = #right
+                                                bf64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                bf64 * 21/16
+                                                bf64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 1/16
+                                            r8
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \once \override Beam.grow-direction = #right
+                                                bf64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                bf64 * 21/16
+                                                bf64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 1/8
+                                            s1 * 1/16
+                                            s1 * 1/8
+                                            r4.
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 14/12
+                                            {
+                                                \tweak text #tuplet-number::calc-fraction-text
+                                                \times 1/1
+                                                {
+                                                    \my-hack-slash
+                                                    \once \override NoteHead.X-extent = #'(0 . 0)
+                                                    \once \override Beam.grow-direction = #right
+                                                    c'64 * 15/8
+                                                    ^ \markup { \fontsize #-1 { balz. } }
+                                                    [
+                                                    c'64 * 21/16
+                                                    c'64 * 13/16
+                                                    ]
+                                                }
+                                                s1 * 3/64
+                                                s1 * 1/8
+                                                s1 * 1/32
+                                                \tweak text #tuplet-number::calc-fraction-text
+                                                \times 7/6
+                                                {
+                                                    r32
+                                                    \tweak text #tuplet-number::calc-fraction-text
+                                                    \times 1/1
+                                                    {
+                                                        \my-hack-slash
+                                                        \once \override NoteHead.X-extent = #'(0 . 0)
+                                                        \once \override Beam.grow-direction = #right
+                                                        gqf'64 * 15/16
+                                                        ^ \markup { \fontsize #-1 { balz. } }
+                                                        [
+                                                        gqf'64 * 11/16
+                                                        gqf'64 * 3/8
+                                                        ]
+                                                    }
+                                                    s1 * 1/32
+                                                }
+                                            }
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 14/12
+                                            {
+                                                s1 * 1/8
+                                                s1 * 1/32
+                                                s1 * 7/64
+                                                s1 * 7/64
+                                            }
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 5/6
+                                            {
+                                                s1 * 7/32
+                                                r8..
+                                                \tweak text #tuplet-number::calc-fraction-text
+                                                \times 1/1
+                                                {
+                                                    \my-hack-slash
+                                                    \once \override NoteHead.X-extent = #'(0 . 0)
+                                                    \once \override Beam.grow-direction = #right
+                                                    f''64 * 15/8
+                                                    ^ \markup { \fontsize #-1 { balz. } }
+                                                    [
+                                                    f''64 * 21/16
+                                                    f''64 * 13/16
+                                                    ]
+                                                }
+                                                s1 * 1/4
+                                            }
+                                        }
+                                    >>
+                                    \oneVoice
                                 }
                             }
                         }
@@ -1165,7 +2235,7 @@
                                                 \tweak style #'harmonic
                                                 f,
                                             >16
-                                            \p
+                                                _ #(make-dynamic-script (markup #:whiteout #:italic "mfp"))
                                             [
                                             (
                                             - \abjad-zero-padding-glissando
@@ -1219,6 +2289,7 @@
                                                     \tweak style #'harmonic
                                                     f,
                                                 >8
+                                                    _ #(make-dynamic-script (markup #:whiteout #:italic "mfp"))
                                                 [
                                                 (
                                                 - \abjad-zero-padding-glissando
@@ -1267,6 +2338,7 @@
                                                     \tweak style #'harmonic
                                                     g,
                                                 >8
+                                                    _ #(make-dynamic-script (markup #:whiteout #:italic "mfp"))
                                                 [
                                                 (
                                                 - \abjad-zero-padding-glissando
@@ -1313,6 +2385,7 @@
                                                 \tweak style #'harmonic
                                                 g,
                                             >8
+                                                _ #(make-dynamic-script (markup #:whiteout #:italic "mfp"))
                                             (
                                               %! abjad.glissando(7)
                                             - \abjad-zero-padding-glissando
@@ -1421,6 +2494,7 @@
                                                     \tweak style #'harmonic
                                                     aqf,
                                                 >8
+                                                    _ #(make-dynamic-script (markup #:whiteout #:italic "mfp"))
                                                 [
                                                 (
                                                   %! abjad.glissando(7)
@@ -1506,6 +2580,7 @@
                                                         \tweak style #'harmonic
                                                         fqs
                                                     >32
+                                                        _ #(make-dynamic-script (markup #:whiteout #:italic "mfp"))
                                                     (
                                                     - \abjad-zero-padding-glissando
                                                     \glissando
@@ -1640,6 +2715,7 @@
                                                     \tweak style #'harmonic
                                                     d'
                                                 >8..
+                                                    _ #(make-dynamic-script (markup #:whiteout #:italic "mfp"))
                                                 (
                                                 - \abjad-zero-padding-glissando
                                                 \glissando
