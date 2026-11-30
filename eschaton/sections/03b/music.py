@@ -375,6 +375,28 @@ for voice_name in [
 
 # pitching and attachments
 
+# piano pitching
+
+trinton.make_music(
+    lambda _: trinton.select_target(_, (1, 3)),
+    evans.PitchHandler([["c'''''", "b''''", "as''''"]]),
+    trinton.ottava_command(
+        octave=2, selector=trinton.select_leaves_by_index([0, -1], pitched=True)
+    ),
+    trinton.attachment_command(
+        attachments=[
+            abjad.Articulation("stopped"),
+            abjad.Arpeggio(),
+        ],
+        selector=trinton.logical_ties(first=True, pitched=True, grace=False),
+    ),
+    trinton.change_notehead_command(
+        notehead="cross", selector=trinton.pleaves(grace=False)
+    ),
+    trinton.tremolo_command(selector=trinton.pleaves()),
+    voice=score["piano 1 voice"],
+)
+
 # percussion 1 pitching
 
 trinton.make_music(
@@ -413,8 +435,8 @@ trinton.make_music(
             "e''",
             "f'",
             "b'",
+            "e''",
             "a''",
-            "b'",
             "b'",
             "f''",
             "d''",
@@ -496,6 +518,137 @@ trinton.make_music(
         selector=trinton.select_leaves_by_index([0], pitched=True, grace=False),
     ),
     voice=score["percussion 1 voice"],
+)
+
+# percussion 2 pitching
+
+trinton.make_music(
+    lambda _: trinton.select_target(_, (1, 3)),
+    evans.PitchHandler(pitch_list=["ef'''"]),
+    trinton.IntermittentVoiceHandler(
+        evans.RhythmHandler(
+            evans.tuplet(
+                [(1, -2, 1, -2, 1, -1), (1, -1, 1, -1, 1, -1), (1, -1, 1, -2, 1, -2)]
+            )
+        ),
+        direction=abjad.DOWN,
+        voice_name="handle voice",
+        temp_name="temp 1",
+        preprocessor=trinton.fuse_eighths_preprocessor(
+            (
+                4,
+                3,
+                4,
+            )
+        ),
+    ),
+    voice=score["percussion 2 voice"],
+)
+
+trinton.make_music(
+    lambda _: trinton.select_target(_, (1, 3)),
+    trinton.tremolo_command(selector=trinton.pleaves()),
+    trinton.hooked_spanner_command(
+        string=trinton.boxed_markup(
+            string=r"(Bristle-stick tremolo)",
+            column="\column",
+            font_name="Bodoni72 Book Italic",
+            fontsize=0,
+            string_only=True,
+        ),
+        full_string=True,
+        padding=13,
+        style="dashed-line-with-hook",
+        selector=trinton.select_leaves_by_index([0, -1], pitched=True),
+        right_padding=4,
+        command="One",
+    ),
+    voice=score["percussion 2 voice temp 1"],
+)
+
+trinton.make_music(
+    lambda _: trinton.select_target(_, (1, 3)),
+    trinton.rewrite_meter_command(boundary_depth=-2),
+    evans.PitchHandler(["a"]),
+    trinton.invisible_tuplet_brackets(),
+    trinton.invisible_rests(),
+    trinton.attachment_command(
+        attachments=[
+            abjad.LilyPondLiteral(
+                r"\override Voice.NoteHead.no-ledgers = ##t", site="before"
+            )
+        ],
+        selector=trinton.select_leaves_by_index([0]),
+    ),
+    trinton.tremolo_command(selector=trinton.pleaves()),
+    trinton.change_notehead_command(notehead="cross", selector=trinton.pleaves()),
+    voice=score["handle voice"],
+)
+
+trinton.make_music(
+    lambda _: trinton.select_target(_, (7, 9)),
+    library.moaning_graces(),
+    evans.PitchHandler(
+        ["f", "b", "e'", "e'", "c''", "g'", "f''", "b'", "b''", "f''", "b''", "a'''"],
+    ),
+    library.contiguous_slurs(),
+    trinton.linear_attachment_command(
+        attachments=[
+            abjad.bundle(
+                trinton.boxed_markup(
+                    string=r"w/ soft yarn mallets",
+                    column="\center-column",
+                    font_name="Bodoni72 Book Italic",
+                    fontsize=0,
+                    string_only=False,
+                ),
+                abjad.Tweak(r"- \tweak padding #11"),
+            ),
+        ],
+        selector=trinton.select_logical_ties_by_index(
+            [0], first=True, pitched=True, grace=False
+        ),
+        direction=abjad.UP,
+    ),
+    trinton.continuous_glissando(zero_padding=True, selector=trinton.pleaves()),
+    # trinton.annotate_leaves_locally(
+    #     # selector=trinton.pleaves()
+    #     selector=trinton.leaves(grace=False)
+    # ),
+    trinton.linear_attachment_command(
+        attachments=itertools.cycle([abjad.StartBeam(), abjad.StopBeam()]),
+        selector=trinton.select_leaves_by_index([0, 5, 6, 9], grace=False),
+    ),
+    trinton.linear_attachment_command(
+        attachments=[
+            abjad.BeamCount(left=2, right=1),
+            abjad.BeamCount(left=1, right=3),
+        ],
+        selector=trinton.select_leaves_by_index([2, 3], grace=False),
+    ),
+    trinton.linear_attachment_command(
+        attachments=itertools.cycle([abjad.StartPianoPedal(), abjad.StopPianoPedal()]),
+        selector=trinton.select_leaves_by_index([0, 3, 4, 11, 12, -1], pitched=True),
+    ),
+    trinton.hooked_spanner_command(
+        string=trinton.boxed_markup(
+            string=r"Motor ON 5%",
+            column="\center-column",
+            font_name="Bodoni72 Book Italic",
+            fontsize=0,
+            string_only=True,
+        ),
+        full_string=True,
+        padding=11,
+        style="dashed-line-with-hook",
+        selector=trinton.select_leaves_by_index([0, -1]),
+        right_padding=2,
+    ),
+    trinton.attachment_command(
+        attachments=[abjad.Dynamic("p")],
+        selector=trinton.select_leaves_by_index([0], pitched=True, grace=False),
+    ),
+    voice=score["percussion 2 voice"],
 )
 
 # violin pitching
@@ -729,6 +882,62 @@ trinton.make_music(
         ),
     ),
     voice=score["ricochet 2 lower voice"],
+)
+
+# viola pitching
+
+trinton.make_music(
+    lambda _: trinton.select_target(_, (1, 3)),
+    trinton.change_lines(
+        lines=1,
+        clef="percussion",
+    ),
+    trinton.attachment_command(
+        attachments=[
+            abjad.LilyPondLiteral(r"\override Staff.Clef.stencil = ##f", site="before")
+        ],
+        selector=trinton.select_leaves_by_index([0], pitched=True),
+    ),
+    trinton.change_notehead_command(
+        notehead="cross", selector=trinton.pleaves(grace=False)
+    ),
+    trinton.tremolo_command(selector=trinton.pleaves(grace=False)),
+    trinton.aftergrace_command(
+        invisible=True,
+        selector=trinton.select_logical_ties_by_index([-1], pitched=True, grace=False),
+    ),
+    trinton.hooked_spanner_command(
+        string=trinton.boxed_markup(
+            string="CLB on the bridge",
+            column="\column",
+            font_name="Bodoni72 Book Italic",
+            fontsize=0,
+            string_only=True,
+        ),
+        full_string=True,
+        padding=3.25,
+        style="dashed-line-with-hook",
+        selector=trinton.select_logical_ties_by_index(
+            [0, -1], pitched=True, first=True
+        ),
+        right_padding=1,
+    ),
+    voice=score["viola voice"],
+)
+
+trinton.make_music(
+    lambda _: trinton.select_target(_, (4, 9)),
+    trinton.change_lines(
+        lines=5,
+        clef="alto",
+    ),
+    trinton.attachment_command(
+        attachments=[
+            abjad.LilyPondLiteral(r"\revert Staff.Clef.stencil", site="before")
+        ],
+        selector=trinton.select_leaves_by_index([0], pitched=True),
+    ),
+    voice=score["viola voice"],
 )
 
 # cello pitching

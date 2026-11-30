@@ -757,13 +757,13 @@
                                           %! abjad.glissando(6)
                                         \undo \hide NoteHead
                                         \afterGrace
-                                        a''16..
+                                        e''16..
                                         - \abjad-zero-padding-glissando
                                         \glissando
                                         {
                                             \revert Dots.staff-position
                                             \once \override Flag.stroke-style = #"grace"
-                                            b'16
+                                            a''16
                                             )
                                         }
                                         \tweak text #tuplet-number::calc-fraction-text
@@ -855,29 +855,116 @@
                             {
                                 \context Voice = "percussion 2 voice"
                                 {
-                                    \set Staff.instrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book") { Percussion II }
-                                      %! +SCORE
-                                %%% \set Staff.shortInstrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book Italic") { Perc. II }
-                                    c'16
-                                    r16
-                                    r16
-                                    c'16
-                                    r8
-                                    c'16
-                                    r16
-                                    c'16
-                                    r16
-                                    c'16
-                                    r16
-                                    c'16
-                                    r16
-                                    c'16
-                                    r16
-                                    c'16
-                                    r16
-                                    r16
-                                    c'16
-                                    r8
+                                    <<
+                                        \context Voice = "percussion 2 voice temp 1"
+                                        {
+                                            \set Staff.instrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book") { Percussion II }
+                                              %! +SCORE
+                                        %%% \set Staff.shortInstrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book Italic") { Perc. II }
+                                            \voiceOne
+                                            ef'''16
+                                            :128
+                                            - \tweak padding #13
+                                            - \abjad-dashed-line-with-hook
+                                            - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { (Bristle-stick tremolo) } \hspace #0.5 }
+                                            - \tweak bound-details.right.padding -4
+                                            \startTextSpanOne
+                                            r16
+                                            r16
+                                            ef'''16
+                                            :128
+                                            r8
+                                            ef'''16
+                                            :128
+                                            r16
+                                            ef'''16
+                                            :128
+                                            r16
+                                            ef'''16
+                                            :128
+                                            r16
+                                            ef'''16
+                                            :128
+                                            r16
+                                            ef'''16
+                                            :128
+                                            r16
+                                            ef'''16
+                                            :128
+                                            r16
+                                            r16
+                                            ef'''16
+                                            :128
+                                            \stopTextSpanOne
+                                            r8
+                                        }
+                                        \context Voice = "handle voice"
+                                        {
+                                            \override Voice.NoteHead.no-ledgers = ##t
+                                            \voiceTwo
+                                            \tweak style #'cross
+                                            a16
+                                            :128
+                                            \once \override Dots.transparent = ##t
+                                            \once \override Rest.transparent = ##t
+                                            r16
+                                            \once \override Dots.transparent = ##t
+                                            \once \override Rest.transparent = ##t
+                                            r16
+                                            \tweak style #'cross
+                                            a16
+                                            :128
+                                            \once \override Dots.transparent = ##t
+                                            \once \override Rest.transparent = ##t
+                                            r8
+                                            \tweak style #'cross
+                                            a16
+                                            :128
+                                            \once \override Dots.transparent = ##t
+                                            \once \override Rest.transparent = ##t
+                                            r16
+                                            \tweak style #'cross
+                                            a16
+                                            :128
+                                            \once \override Dots.transparent = ##t
+                                            \once \override Rest.transparent = ##t
+                                            r16
+                                            \tweak style #'cross
+                                            a16
+                                            :128
+                                            \once \override Dots.transparent = ##t
+                                            \once \override Rest.transparent = ##t
+                                            r16
+                                            \tweak style #'cross
+                                            a16
+                                            :128
+                                            \once \override Dots.transparent = ##t
+                                            \once \override Rest.transparent = ##t
+                                            r16
+                                            \tweak style #'cross
+                                            a16
+                                            :128
+                                            \once \override Dots.transparent = ##t
+                                            \once \override Rest.transparent = ##t
+                                            r16
+                                            \tweak style #'cross
+                                            a16
+                                            :128
+                                            \once \override Dots.transparent = ##t
+                                            \once \override Rest.transparent = ##t
+                                            r16
+                                            \once \override Dots.transparent = ##t
+                                            \once \override Rest.transparent = ##t
+                                            r16
+                                            \tweak style #'cross
+                                            a16
+                                            :128
+                                            \once \override Dots.transparent = ##t
+                                            \once \override Rest.transparent = ##t
+                                            r8
+                                        }
+                                    >>
+                                    \oneVoice
                                     r4.
                                     r4
                                     r4.
@@ -886,34 +973,138 @@
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 14/12
                                     {
-                                        c'8
+                                        \override Dots.staff-position = #2
+                                        f8
+                                        \p
+                                        - \tweak padding #11
+                                        ^ \markup \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { w/ soft yarn mallets }
+                                        [
+                                        (
+                                          %! abjad.glissando(7)
+                                        - \abjad-zero-padding-glissando
+                                          %! abjad.glissando(7)
+                                        \glissando
+                                        - \tweak padding #11
+                                        - \abjad-dashed-line-with-hook
+                                        - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { Motor ON 5% } \hspace #0.5 }
+                                        - \tweak bound-details.right.padding -2
+                                        \startTextSpan
+                                        \sustainOn
                                         ~
-                                        c'32
-                                        c'16..
+                                          %! abjad.glissando(1)
+                                        \hide NoteHead
+                                          %! abjad.glissando(1)
+                                        \override Accidental.stencil = ##f
+                                          %! abjad.glissando(1)
+                                        \override NoteColumn.glissando-skip = ##t
+                                          %! abjad.glissando(1)
+                                        \override NoteHead.no-ledgers = ##t
+                                        f32
+                                        \set stemLeftBeamCount = 2
+                                        \set stemRightBeamCount = 1
+                                          %! abjad.glissando(6)
+                                        \revert Accidental.stencil
+                                          %! abjad.glissando(6)
+                                        \revert NoteColumn.glissando-skip
+                                          %! abjad.glissando(6)
+                                        \revert NoteHead.no-ledgers
+                                          %! abjad.glissando(6)
+                                        \undo \hide NoteHead
+                                        \afterGrace
+                                        b16..
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        {
+                                            \revert Dots.staff-position
+                                            \once \override Flag.stroke-style = #"grace"
+                                            e'16
+                                            )
+                                            \sustainOff
+                                        }
                                         \tweak text #tuplet-number::calc-fraction-text
                                         \times 7/6
                                         {
+                                            \set stemLeftBeamCount = 1
+                                            \set stemRightBeamCount = 3
                                             r32
-                                            c'32
-                                            c'32
+                                            \override Dots.staff-position = #2
+                                            e'32
+                                            (
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            \sustainOn
+                                            c''32
+                                            ]
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
                                         }
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 14/12
                                     {
-                                        c'16..
-                                        c'16..
-                                        c'8
+                                        g'16..
+                                        [
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        f''16..
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        b'8
+                                          %! abjad.glissando(7)
+                                        - \abjad-zero-padding-glissando
+                                          %! abjad.glissando(7)
+                                        \glissando
                                         ~
-                                        c'32
+                                          %! abjad.glissando(1)
+                                        \hide NoteHead
+                                          %! abjad.glissando(1)
+                                        \override Accidental.stencil = ##f
+                                          %! abjad.glissando(1)
+                                        \override NoteColumn.glissando-skip = ##t
+                                          %! abjad.glissando(1)
+                                        \override NoteHead.no-ledgers = ##t
+                                        b'32
+                                        ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 5/6
                                     {
-                                        c'8..
+                                          %! abjad.glissando(6)
+                                        \revert Accidental.stencil
+                                          %! abjad.glissando(6)
+                                        \revert NoteColumn.glissando-skip
+                                          %! abjad.glissando(6)
+                                        \revert NoteHead.no-ledgers
+                                          %! abjad.glissando(6)
+                                        \undo \hide NoteHead
+                                        \afterGrace
+                                        b''8..
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        {
+                                            \revert Dots.staff-position
+                                            \once \override Flag.stroke-style = #"grace"
+                                            f''16
+                                            )
+                                            \sustainOff
+                                        }
                                         r4
                                         r16
-                                        c'8..
+                                        \override Dots.staff-position = #2
+                                        \afterGrace
+                                        b''8..
+                                        (
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \sustainOn
+                                        {
+                                            \revert Dots.staff-position
+                                            \once \override Flag.stroke-style = #"grace"
+                                            a'''16
+                                            )
+                                            \stopTextSpan
+                                            \sustainOff
+                                        }
                                     }
                                 }
                             }
@@ -978,24 +1169,86 @@
                             {
                                 \context Voice = "piano 1 voice"
                                 {
+                                    \ottava 2
                                     \set GrandStaff.instrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book") { Piano }
                                       %! +SCORE
                                 %%% \set GrandStaff.shortInstrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book Italic") { Pno. }
-                                    c'16
+                                    <
+                                        \tweak style #'cross
+                                        as''''
+                                        \tweak style #'cross
+                                        b''''
+                                        \tweak style #'cross
+                                        c'''''
+                                    >16
+                                    :128
+                                    - \stopped
+                                    \arpeggio
                                     r16
-                                    c'16
+                                    <
+                                        \tweak style #'cross
+                                        as''''
+                                        \tweak style #'cross
+                                        b''''
+                                        \tweak style #'cross
+                                        c'''''
+                                    >16
+                                    :128
+                                    - \stopped
+                                    \arpeggio
                                     r16
                                     r16
-                                    c'16
+                                    <
+                                        \tweak style #'cross
+                                        as''''
+                                        \tweak style #'cross
+                                        b''''
+                                        \tweak style #'cross
+                                        c'''''
+                                    >16
+                                    :128
+                                    - \stopped
+                                    \arpeggio
                                     r8
-                                    c'16
+                                    <
+                                        \tweak style #'cross
+                                        as''''
+                                        \tweak style #'cross
+                                        b''''
+                                        \tweak style #'cross
+                                        c'''''
+                                    >16
+                                    :128
+                                    - \stopped
+                                    \arpeggio
                                     r16
                                     r8
-                                    c'16
+                                    <
+                                        \tweak style #'cross
+                                        as''''
+                                        \tweak style #'cross
+                                        b''''
+                                        \tweak style #'cross
+                                        c'''''
+                                    >16
+                                    :128
+                                    - \stopped
+                                    \arpeggio
                                     r16
                                     r8
                                     r16
-                                    c'16
+                                    <
+                                        \tweak style #'cross
+                                        as''''
+                                        \tweak style #'cross
+                                        b''''
+                                        \tweak style #'cross
+                                        c'''''
+                                    >16
+                                    :128
+                                    - \stopped
+                                    \arpeggio
+                                    \ottava 0
                                     r4
                                     r4.
                                     r4
@@ -2264,28 +2517,65 @@
                             {
                                 \context Voice = "viola voice"
                                 {
+                                    \staff-line-count 1
+                                      %! +SCORE
+                                %%% \override Staff.BarLine.bar-extent = #'(-0.01 . 0.01)
+                                    \override Staff.Clef.stencil = ##f
                                     \set Staff.instrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book") { Viola }
                                       %! +SCORE
                                 %%% \set Staff.shortInstrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book Italic") { Vla. }
+                                    \clef "percussion"
+                                    \tweak style #'cross
                                     c'16
+                                    :128
+                                    - \tweak padding #3.25
+                                    - \abjad-dashed-line-with-hook
+                                    - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { CLB on the bridge } \hspace #0.5 }
+                                    - \tweak bound-details.right.padding -1
+                                    \startTextSpan
                                     r16
                                     r8
+                                    \tweak style #'cross
                                     c'16
+                                    :128
                                     r16
                                     r8
                                     r16
+                                    \tweak style #'cross
                                     c'16
+                                    :128
                                     r4
+                                    \tweak style #'cross
                                     c'16
+                                    :128
                                     r16
+                                    \tweak style #'cross
                                     c'16
+                                    :128
                                     r16
                                     r16
+                                    \afterGrace
+                                    \tweak style #'cross
                                     c'16
+                                    :128
+                                    {
+                                        \once \override Stem.stencil = ##f
+                                        \once \override Flag.stencil = ##f
+                                        \once \override NoteHead.no-ledgers = ##t
+                                        \once \override Accidental.stencil = ##f
+                                        \once \override NoteHead.transparent = ##t
+                                        c'16
+                                        \stopTextSpan
+                                    }
                                     r8
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 6/5
                                     {
+                                        \staff-line-count 5
+                                          %! +SCORE
+                                    %%% \revert Staff.BarLine.bar-extent
+                                        \revert Staff.Clef.stencil
+                                        \clef "alto"
                                         c'32.
                                         c'32.
                                         \times 2/3
