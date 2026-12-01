@@ -4,24 +4,41 @@
         {
             \time 4/8
             s1 * 1/2
+            \noBreak
             \time 3/8
             s1 * 3/8
+            \break
+              %! +SCORE
+        %%% \once \override Score.NonMusicalPaperColumn.line-break-system-details = #'((alignment-distances . (4.5 20 20 20 20 20 30 20 20)))
             \time 4/8
             s1 * 1/2
+            \noBreak
             \time 5/8
             s1 * 5/8
+            \break
             \once \override Score.TimeSignature.stencil = ##f
             \time 5/8
             s1 * 5/8
+            \noBreak
             \time 3/8
             s1 * 3/8
+            \once \override Score.BarLine.transparent = ##f
+            \break
+            \once \override Score.BarLine.glyph-name = ".|:" 
+            \tweak text " ×5 " \startMeasureSpanner
+            \bar ".|:"
             \time 7/16
             s1 * 7/16
+            \noBreak
             \once \override Score.TimeSignature.stencil = ##f
             \time 7/16
             s1 * 7/16
+            \noBreak
             \time 5/8
             s1 * 5/8
+            \bar ":|."
+            \pageBreak
+            \stopMeasureSpanner
         }
         \tag #'group1
         {
@@ -42,107 +59,826 @@
                                         \set Staff.instrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book") { Flute }
                                           %! +SCORE
                                     %%% \set Staff.shortInstrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book Italic") { Fl. }
-                                        c'16.
-                                        c'16
+                                        \tweak style #'la
+                                        af'16.
+                                        - \tweak X-extent ##f
+                                        - \tweak padding 0
+                                        ^ \markup {
+                                                    \hspace #-0.5
+                                                    \override #'(font-name . "ekmelos")
+                                                    \fontsize #7
+                                                    {
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                    }
+                                                }
+                                        [
+                                        (
+                                        - \tweak padding #12.5
+                                        - \abjad-dashed-line-with-hook
+                                        - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { Air } \hspace #0.5 }
+                                        - \tweak bound-details.right.padding 2
+                                        \startTextSpan
+                                        \tweak style #'la
+                                        bqf'16
+                                        )
+                                        ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 6/5
                                     {
                                         r32
-                                        c'32
-                                        c'32
-                                        c'16
+                                        [
+                                        \tweak style #'la
+                                        bqf'32
+                                        - \tweak X-extent ##f
+                                        - \tweak padding 0
+                                        ^ \markup {
+                                                    \hspace #-0.5
+                                                    \override #'(font-name . "ekmelos")
+                                                    \fontsize #7
+                                                    {
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                    }
+                                                }
+                                        (
+                                        \tweak style #'la
+                                        aqf'32
+                                        )
+                                        cqs''16
+                                        \mf
+                                        \stopTextSpan
+                                        ]
+                                        (
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 6/5
                                     {
-                                        c'16
-                                        c'16.
+                                        bf'16
+                                        [
+                                        bqf'16.
+                                        ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 8/7
                                     {
-                                        c'8
+                                        c''8
+                                        )
                                         r16.
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 5/7
                                     {
-                                        c'4
+                                        \tweak style #'la
+                                        b'4
+                                        \pp
+                                        - \tweak X-extent ##f
+                                        - \tweak padding 0
+                                        ^ \markup {
+                                                    \hspace #-0.5
+                                                    \override #'(font-name . "ekmelos")
+                                                    \fontsize #7
+                                                    {
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                    }
+                                                }
+                                        - \tweak padding #11.75
+                                        - \abjad-dashed-line-with-hook
+                                        - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { Air } \hspace #0.5 }
+                                        - \tweak bound-details.right.padding 2
+                                        \startTextSpan
+                                        \tweak style #'la
+                                        bf'16
+                                        - \tweak X-extent ##f
+                                        - \tweak padding 0
+                                        ^ \markup {
+                                                    \hspace #-0.5
+                                                    \override #'(font-name . "ekmelos")
+                                                    \fontsize #7
+                                                    {
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                    }
+                                                }
+                                        [
+                                        (
+                                        \tweak style #'la
                                         c'16
-                                        c'16
-                                        c'16
+                                        \tweak style #'la
+                                        bqf'16
+                                        ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 5/7
                                     {
-                                        c'8.
-                                        c'4
+                                        \tweak style #'la
+                                        dqf'8.
+                                        )
+                                        \tweak style #'la
+                                        a'4
+                                        (
                                     }
-                                    c'8
+                                    \tweak style #'la
+                                    cs'8
+                                    [
                                     ~
-                                    c'16
-                                    c'16
+                                    \tweak style #'la
+                                    cs'16
+                                    \tweak style #'la
+                                    af'16
                                     ~
-                                    c'8
+                                    \tweak style #'la
+                                    af'8
+                                    )
+                                    ]
                                     \times 2/3
                                     {
                                         r8
-                                        c'8
-                                        c'8
+                                        \stopTextSpan
+                                        \tweak style #'la
+                                        ef'8
+                                        - \tweak X-extent ##f
+                                        - \tweak padding 0
+                                        ^ \markup {
+                                                    \hspace #-0.5
+                                                    \override #'(font-name . "ekmelos")
+                                                    \fontsize #7
+                                                    {
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                    }
+                                                }
+                                        [
+                                        - \tweak padding #10.75
+                                        - \abjad-dashed-line-with-hook
+                                        - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { Air } \hspace #0.5 }
+                                        - \tweak bound-details.right.padding 2
+                                        \startTextSpan
+                                        _ (
+                                        \tweak style #'la
+                                        gqs'8
+                                        ]
                                     }
                                     \times 8/11
                                     {
-                                        c'8
-                                        c'8
-                                        c'16.
+                                        \tweak style #'la
+                                        cs'8
+                                        - \tweak X-extent ##f
+                                        - \tweak padding 0
+                                        ^ \markup {
+                                                    \hspace #-0.5
+                                                    \override #'(font-name . "ekmelos")
+                                                    \fontsize #7
+                                                    {
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe610
+                                                            }
+                                                            \hspace #-0.77
+                                                            {
+                                                                \char ##xe611
+                                                            }
+                                                    }
+                                                }
+                                        [
+                                        \tweak style #'la
+                                        aqs'8
+                                        \tweak style #'la
+                                        dqs'16.
+                                        ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 12/11
                                     {
-                                        c'8
+                                        \tweak style #'la
+                                        gqs'8
+                                        )
+                                        [
                                         r8
-                                        c'16.
+                                        \stopTextSpan
+                                        eqs''16.
+                                        \mp
+                                        ]
+                                        (
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 12/11
                                     {
-                                        c'32
-                                        c'32
-                                        c'32
-                                        c'8
-                                        c'8
+                                        f''32
+                                        [
+                                        dqs'''32
+                                        g'''32
+                                        )
+                                        ef'''8
+                                        (
+                                        f'''8
+                                        )
+                                        ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 14/12
                                     {
-                                        c'16..
-                                        c'16..
+                                        e'''16..
+                                        [
+                                        (
+                                        \set stemLeftBeamCount = 2
+                                        \set stemRightBeamCount = 1
+                                        fqs'''16..
+                                        )
                                         \tweak text #tuplet-number::calc-fraction-text
                                         \times 5/6
                                         {
+                                            \set stemLeftBeamCount = 1
+                                            \set stemRightBeamCount = 2
                                             r16
-                                            c'16
-                                            c'16
+                                            fqs'''16
+                                            (
+                                            e'''16
+                                            ]
                                         }
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 14/12
                                     {
-                                        c'16..
-                                        c'8
+                                        f'''16..
+                                        [
+                                        ef'''8
                                         ~
-                                        c'32
-                                        c'16..
+                                        ef'''32
+                                        g'''16..
+                                        ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 5/6
                                     {
-                                        c'4
+                                        dqs'''4
                                         ~
-                                        c'16
+                                        dqs'''16
+                                        )
                                         r8..
-                                        c'8..
+                                        f'''8..
                                     }
                                 }
                             }
@@ -1550,6 +2286,7 @@
                                                     eqf'''
                                                 >16.
                                                     _ #(make-dynamic-script (markup #:whiteout #:italic "mfp"))
+                                                - \tweak Beam.positions #'(-3 . -7)
                                                 [
                                                 (
                                                 - \abjad-zero-padding-glissando
@@ -1981,7 +2718,7 @@
                                                 (
                                                 - \abjad-zero-padding-glissando
                                                 \glissando
-                                                - \tweak padding #11.5
+                                                - \tweak padding #13
                                                 - \abjad-dashed-line-with-hook
                                                 - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { 1/2 CLT } \hspace #0.5 }
                                                 - \tweak bound-details.right.padding -2
@@ -2572,84 +3309,179 @@
                                     \times 6/5
                                     {
                                         \staff-line-count 5
+                                        \big-half-harmonic
                                           %! +SCORE
                                     %%% \revert Staff.BarLine.bar-extent
                                         \revert Staff.Clef.stencil
                                         \clef "alto"
-                                        c'32.
-                                        c'32.
+                                        cqs32.
+                                        \pp
+                                        ^ \punta-to-talon
+                                        _ \markup 0
+                                        [
+                                        (
+                                        - \tweak padding #13.25
+                                        - \abjad-dashed-line-with-hook
+                                        - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { MST } \hspace #0.5 }
+                                        - \tweak bound-details.right.padding 2
+                                        \startTextSpan
+                                        \big-half-harmonic
+                                        \set stemLeftBeamCount = 3
+                                        \set stemRightBeamCount = 1
+                                        bf32.
+                                        _ \markup 1
+                                        )
+                                        \override Staff.TupletBracket.padding = #3.5
                                         \times 2/3
                                         {
+                                            \set stemLeftBeamCount = 1
+                                            \set stemRightBeamCount = 3
                                             r32
+                                            _ \markup 2
+                                            \big-half-harmonic
+                                            bqf32
+                                            - \tweak padding #0.75
+                                            ^ \talon-to-punta
+                                            _ \markup 3
+                                            (
+                                            \big-half-harmonic
                                             c'32
-                                            c'32
+                                            _ \markup 4
+                                            ]
                                         }
                                     }
+                                    \revert Staff.TupletBracket.padding
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 6/5
                                     {
+                                        \big-half-harmonic
+                                        b32.
+                                        _ \markup 5
+                                        [
+                                        \big-half-harmonic
+                                        bf16
+                                        _ \markup 6
+                                        \big-half-harmonic
                                         c'32.
-                                        c'16
-                                        c'32.
+                                        _ \markup 7
+                                        ]
                                     }
+                                    \override Staff.TupletBracket.padding = #3.5
                                     \times 4/5
                                     {
-                                        c'8
+                                        \big-half-harmonic
+                                        bqf8
+                                        _ \markup 8
+                                        )
+                                        [
                                         r16.
-                                        c'16.
+                                        _ \markup 9
+                                        \big-half-harmonic
+                                        dqf16.
+                                        ^ \punta-to-talon
+                                        _ \markup 10
+                                        ]
+                                        (
                                     }
+                                    \revert Staff.TupletBracket.padding
                                     \times 4/5
                                     {
                                         \times 2/3
                                         {
-                                            c'16
-                                            c'16
-                                            c'16
+                                            \big-half-harmonic
+                                            a16
+                                            _ \markup 11
+                                            [
+                                            \big-half-harmonic
+                                            cs'16
+                                            _ \markup 12
+                                            \big-half-harmonic
+                                            af'16
+                                            _ \markup 13
                                         }
-                                        c'8.
+                                        \big-half-harmonic
+                                        ef'8.
+                                        _ \markup 14
+                                        ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 6/5
                                     {
-                                        c'8.
+                                        \big-half-harmonic
+                                        gqs'8.
+                                        _ \markup 15
+                                        )
                                         r8
+                                        _ \markup 16
+                                        \stopTextSpan
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 6/5
                                     {
-                                        c'8.
-                                        c'8
+                                        cs''8.
+                                        _ \markup 17
+                                        [
+                                        aqs'8
+                                        _ \markup 18
+                                        ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 14/12
                                     {
-                                        c'16..
-                                        c'16..
+                                        dqs''16..
+                                        _ \markup 19
+                                        [
+                                        (
+                                        \set stemLeftBeamCount = 2
+                                        \set stemRightBeamCount = 1
+                                        gqs''16..
+                                        _ \markup 20
+                                        )
                                         \tweak text #tuplet-number::calc-fraction-text
                                         \times 5/6
                                         {
+                                            \set stemLeftBeamCount = 1
+                                            \set stemRightBeamCount = 2
                                             r16
-                                            c'16
-                                            c'16
+                                            _ \markup 21
+                                            eqs''16
+                                            _ \markup 22
+                                            (
+                                            f''16
+                                            _ \markup 23
+                                            ]
                                         }
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 14/12
                                     {
-                                        c'16..
-                                        c'8
+                                        dqs''16..
+                                        _ \markup 24
+                                        )
+                                        [
+                                        g''8
+                                        _ \markup 25
+                                        (
                                         ~
-                                        c'32
-                                        c'16..
+                                        g''32
+                                        _ \markup 26
+                                        ef''16..
+                                        _ \markup 27
+                                        ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 5/6
                                     {
-                                        c'4
+                                        f''4
+                                        _ \markup 28
                                         ~
-                                        c'16
+                                        f''16
+                                        _ \markup 29
+                                        )
                                         r8..
-                                        c'8..
+                                        _ \markup 30
+                                        e'''8..
+                                        _ \markup 31
                                     }
                                 }
                             }
