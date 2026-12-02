@@ -361,6 +361,91 @@ for voice_name in [
 
 # pitching and attachments
 
+# guitar pitching
+
+trinton.make_music(
+    lambda _: trinton.select_target(_, (6,)),
+    evans.RhythmHandler(evans.tuplet([(-1, 1, -1, 1, -1), (-1, 1, -1, 1), (-1,)])),
+    rmakers.rewrite_dots,
+    trinton.treat_tuplets(),
+    trinton.respell_tuplets_command(rewrite_brackets=False),
+    trinton.rewrite_meter_command(boundary_depth=-1),
+    voice=score["guitar voice"],
+    preprocessor=trinton.fuse_sixteenths_preprocessor((2, 3, 100)),
+)
+
+# harp pitching
+
+trinton.make_music(
+    lambda _: trinton.select_target(_, (6,)),
+    evans.RhythmHandler(
+        evans.tuplet([(-1, 1, -1, 1, -1, 1), (-1, 1, -1, 1, -1), (-1,)])
+    ),
+    rmakers.rewrite_dots,
+    trinton.treat_tuplets(),
+    trinton.respell_tuplets_command(rewrite_brackets=False),
+    trinton.rewrite_meter_command(boundary_depth=-1),
+    voice=score["harp voice"],
+    preprocessor=trinton.fuse_sixteenths_preprocessor((2, 3, 100)),
+)
+
+# piano pitching
+
+trinton.make_music(
+    lambda _: trinton.select_target(_, (6,)),
+    evans.RhythmHandler(evans.tuplet([(-1, 1, -2, 1, -2), (-1, 1, -2, 1, -2), (-1,)])),
+    rmakers.rewrite_dots,
+    trinton.treat_tuplets(),
+    trinton.respell_tuplets_command(rewrite_brackets=False),
+    trinton.rewrite_meter_command(boundary_depth=-1),
+    voice=score["piano 1 voice"],
+    preprocessor=trinton.fuse_sixteenths_preprocessor((2, 3, 100)),
+)
+
+# contrabass pitching
+
+trinton.make_music(
+    lambda _: trinton.select_target(_, (1, 9)),
+    library.bow_contact_staff(
+        selector=trinton.select_logical_ties_by_index(
+            [0, -2, -1], first=True, grace=False
+        )
+    ),
+    trinton.attachment_command(
+        attachments=[abjad.Clef("bass")],
+        selector=trinton.select_logical_ties_by_index(
+            [-1], first=True, pitched=True, grace=False
+        ),
+    ),
+    trinton.aftergrace_command(
+        slash=True,
+        selector=trinton.select_logical_ties_by_index(
+            [-3, -2, -1], first=True, pitched=True, grace=False
+        ),
+    ),
+    trinton.pitch_with_selector_command(
+        pitch_list=["c'''", "c'"],
+        selector=trinton.logical_ties(exclude=[-2, -1], pitched=True),
+    ),
+    # trinton.annotate_leaves_locally(selector=trinton.logical_ties(first=True, pitched=True)),
+    trinton.continuous_glissando(zero_padding=True, selector=trinton.pleaves()),
+    trinton.hooked_spanner_command(
+        string=trinton.boxed_markup(
+            string=r"CLT on the side of the bridge",
+            column="\center-column",
+            font_name="Bodoni72 Book Italic",
+            fontsize=0,
+            string_only=True,
+        ),
+        full_string=True,
+        padding=9,
+        style="dashed-line-with-hook",
+        selector=trinton.select_logical_ties_by_index([0, -2], first=True, grace=False),
+        right_padding=-2,
+    ),
+    voice=score["contrabass voice"],
+    beam_meter=True,
+)
 
 # globals
 
