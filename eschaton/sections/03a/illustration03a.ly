@@ -738,7 +738,6 @@
                                         ef'16
                                         )
                                         [
-                                        \override TupletNumber.text = \markup { 3:2 }
                                         \times 2/3
                                         {
                                             \set stemLeftBeamCount = 1
@@ -793,7 +792,6 @@
                                             \stopTextSpan
                                             ]
                                         }
-                                        \revert TupletNumber.text
                                     }
                                 }
                             }
@@ -1344,7 +1342,6 @@
                                         c'32
                                         :256
                                         )
-                                        \override TupletNumber.text = \markup { 3:2 }
                                         \times 2/3
                                         {
                                             \set stemLeftBeamCount = 1
@@ -1359,7 +1356,6 @@
                                             :256
                                             ]
                                         }
-                                        \revert TupletNumber.text
                                     }
                                     \times 4/5
                                     {
@@ -1577,8 +1573,9 @@
                                             \voiceOne
                                             ef'''8
                                             :64
+                                            - \accent
                                             \p
-                                            - \tweak padding #15.5
+                                            - \tweak padding #16.5
                                             - \abjad-dashed-line-with-hook
                                             - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \box \fontsize #0 { \column { \line { Bristle-stick tremolo: Place LH brush bristles on key } \line { RH brush tremolo between bristles on key and handle on LH brush's handle. }  } } \hspace #0.5 }
                                             - \tweak bound-details.right.padding -2
@@ -1588,65 +1585,79 @@
                                             r16
                                             ef'''8
                                             :64
+                                            - \accent
                                             r8
                                             ef'''8
                                             :64
+                                            - \accent
                                             r16
                                             r8
                                             r16
                                             ef'''8
                                             :64
+                                            - \accent
                                             r8
                                             ef'''8
                                             :64
+                                            - \accent
                                             r16
                                             ef'''16
                                             :128
+                                            - \accent
                                             ~
                                             ef'''16
                                             :128
                                             r8.
                                             ef'''8
                                             :64
+                                            - \accent
                                             r4
                                             ef'''8
                                             :64
+                                            - \accent
                                             r4.
                                             \times 4/5
                                             {
                                                 r16
                                                 ef'''8
                                                 :64
+                                                - \accent
                                                 r4
                                                 r16
                                                 ef'''8
                                                 :64
+                                                - \accent
                                             }
                                             \times 4/5
                                             {
                                                 r8.
                                                 ef'''8
                                                 :64
+                                                - \accent
                                                 r4
                                                 ef'''16
                                                 :128
+                                                - \accent
                                             }
                                             r4
                                             r32
                                             ef'''16.
                                             :128
+                                            - \accent
                                             ~
                                             ef'''32
                                             :256
                                             r16
                                             ef'''32
                                             :256
+                                            - \accent
                                             \tweak text #tuplet-number::calc-fraction-text
                                             \times 8/7
                                             {
                                                 r8.
                                                 ef'''32
                                                 :256
+                                                - \accent
                                                 \stopTextSpanOne
                                             }
                                         }
@@ -2110,6 +2121,7 @@
                                         c'''''
                                     >8
                                     :64
+                                    - \accent
                                     - \stopped
                                     \arpeggio
                                     \p
@@ -2125,6 +2137,7 @@
                                         c'''''
                                     >8
                                     :64
+                                    - \accent
                                     - \stopped
                                     \arpeggio
                                     r8
@@ -2137,6 +2150,7 @@
                                         c'''''
                                     >8
                                     :64
+                                    - \accent
                                     - \stopped
                                     \arpeggio
                                     r16
@@ -2151,6 +2165,7 @@
                                         c'''''
                                     >8
                                     :64
+                                    - \accent
                                     - \stopped
                                     \arpeggio
                                     r8
@@ -2163,6 +2178,7 @@
                                         c'''''
                                     >8
                                     :64
+                                    - \accent
                                     - \stopped
                                     \arpeggio
                                     r16
@@ -2175,6 +2191,7 @@
                                         c'''''
                                     >16
                                     :128
+                                    - \accent
                                     - \stopped
                                     \arpeggio
                                     \sustainOn
@@ -2199,6 +2216,7 @@
                                         c'''''
                                     >8
                                     :64
+                                    - \accent
                                     - \stopped
                                     \arpeggio
                                     \sustainOn
@@ -2213,6 +2231,7 @@
                                         c'''''
                                     >8
                                     :64
+                                    - \accent
                                     - \stopped
                                     \arpeggio
                                     \sustainOn
@@ -2229,6 +2248,7 @@
                                             c'''''
                                         >8
                                         :64
+                                        - \accent
                                         - \stopped
                                         \arpeggio
                                         r4
@@ -2241,6 +2261,7 @@
                                             c'''''
                                         >8
                                         :64
+                                        - \accent
                                         - \stopped
                                         \arpeggio
                                         r8
@@ -2256,6 +2277,7 @@
                                             c'''''
                                         >8
                                         :64
+                                        - \accent
                                         - \stopped
                                         \arpeggio
                                         r4
@@ -2268,6 +2290,7 @@
                                             c'''''
                                         >8
                                         :64
+                                        - \accent
                                         - \stopped
                                         \arpeggio
                                         r8
@@ -2281,6 +2304,7 @@
                                         c'''''
                                     >8
                                     :64
+                                    - \accent
                                     - \stopped
                                     \arpeggio
                                     r16
@@ -2293,6 +2317,7 @@
                                         c'''''
                                     >16
                                     :128
+                                    - \accent
                                     - \stopped
                                     \arpeggio
                                     ~
@@ -2318,6 +2343,7 @@
                                             c'''''
                                         >16
                                         :128
+                                        - \accent
                                         - \stopped
                                         \arpeggio
                                         r32
@@ -2330,6 +2356,7 @@
                                             c'''''
                                         >8
                                         :64
+                                        - \accent
                                         - \stopped
                                         \arpeggio
                                         \ottava 0
@@ -2530,8 +2557,9 @@
                                     \tweak style #'cross
                                     c'8
                                     :64
+                                    - \accent
                                     \p
-                                    - \tweak padding 4.75
+                                    - \tweak padding 3.75
                                     ^ \markup \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { w/ standard bow }
                                     - \tweak padding #3.25
                                     - \abjad-dashed-line-with-hook
@@ -2544,24 +2572,29 @@
                                     \tweak style #'cross
                                     c'8
                                     :64
+                                    - \accent
                                     r8
                                     \tweak style #'cross
                                     c'8
                                     :64
+                                    - \accent
                                     r16
                                     r8
                                     r16
                                     \tweak style #'cross
                                     c'8
                                     :64
+                                    - \accent
                                     r8
                                     \tweak style #'cross
                                     c'8
                                     :64
+                                    - \accent
                                     r16
                                     \tweak style #'cross
                                     c'16
                                     :128
+                                    - \accent
                                     ~
                                     \tweak style #'cross
                                     c'16
@@ -2570,11 +2603,13 @@
                                     \tweak style #'cross
                                     c'8
                                     :64
+                                    - \accent
                                     r4
                                     \afterGrace
                                     \tweak style #'cross
                                     c'8
                                     :64
+                                    - \accent
                                     {
                                         \once \override Stem.stencil = ##f
                                         \once \override Flag.stencil = ##f
@@ -2596,6 +2631,7 @@
                                         \tweak style #'cross
                                         c'8
                                         :64
+                                        - \accent
                                         - \tweak padding #3.25
                                         - \abjad-dashed-line-with-hook
                                         - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { CLB on the bridge } \hspace #0.5 }
@@ -2606,6 +2642,7 @@
                                         \tweak style #'cross
                                         c'8
                                         :64
+                                        - \accent
                                         r16
                                     }
                                     \times 4/5
@@ -2614,18 +2651,21 @@
                                         \tweak style #'cross
                                         c'8
                                         :64
+                                        - \accent
                                         r8
                                         r32
                                         r8
                                         \tweak style #'cross
                                         c'8
                                         :64
+                                        - \accent
                                     }
                                     r8
                                     r32
                                     \tweak style #'cross
                                     c'16.
                                     :128
+                                    - \accent
                                     ~
                                     \tweak style #'cross
                                     c'32
@@ -2634,6 +2674,7 @@
                                     \tweak style #'cross
                                     c'32
                                     :256
+                                    - \accent
                                     ~
                                     \tweak style #'cross
                                     c'16.
@@ -2646,10 +2687,12 @@
                                         \tweak style #'cross
                                         c'16
                                         :128
+                                        - \accent
                                         r32
                                         \tweak style #'cross
                                         c'64
                                         :512
+                                        - \accent
                                         \stopTextSpan
                                     }
                                 }

@@ -963,11 +963,15 @@ trinton.make_music(
             string_only=True,
         ),
         full_string=True,
-        padding=15.5,
+        padding=16.5,
         style="dashed-line-with-hook",
         selector=trinton.select_leaves_by_index([0, -1], pitched=True),
         right_padding=2,
         command="One",
+    ),
+    trinton.attachment_command(
+        attachments=[abjad.Articulation(">")],
+        selector=trinton.logical_ties(first=True, pitched=True, grace=False),
     ),
     voice=score["percussion 2 voice temp 1"],
 )
@@ -1360,6 +1364,10 @@ trinton.make_music(
         selector=trinton.select_leaves_by_index([14, 16, 17, 18, 19, 20]),
     ),
     trinton.tremolo_command(selector=trinton.pleaves()),
+    trinton.attachment_command(
+        attachments=[abjad.Articulation(">")],
+        selector=trinton.logical_ties(first=True, pitched=True, grace=False),
+    ),
     voice=score["piano 1 voice"],
     preprocessor=trinton.fuse_preprocessor((2, 2, 1, 1, 1, 1, 1, 1, 1)),
 )
@@ -1576,7 +1584,7 @@ trinton.make_music(
                     fontsize=0,
                     string_only=False,
                 ),
-                abjad.Tweak(r"- \tweak padding 4.75"),
+                abjad.Tweak(r"- \tweak padding 3.75"),
             ),
         ],
         selector=trinton.select_leaves_by_index([0]),
@@ -1597,6 +1605,10 @@ trinton.make_music(
             [0, -1], pitched=True, first=True
         ),
         right_padding=1,
+    ),
+    trinton.attachment_command(
+        attachments=[abjad.Articulation(">")],
+        selector=trinton.logical_ties(first=True, pitched=True, grace=False),
     ),
     voice=score["viola voice"],
     preprocessor=trinton.fuse_preprocessor((2, 2, 1, 1, 1)),
@@ -1647,6 +1659,10 @@ trinton.make_music(
             [0, -1], pitched=True, first=True
         ),
         right_padding=2,
+    ),
+    trinton.attachment_command(
+        attachments=[abjad.Articulation(">")],
+        selector=trinton.logical_ties(first=True, pitched=True, grace=False),
     ),
     voice=score["viola voice"],
     preprocessor=trinton.fuse_eighths_preprocessor((4, 4, 4, 1, 1)),

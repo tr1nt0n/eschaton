@@ -2,33 +2,63 @@
     <<
         \context TimeSignatureContext = "Global Context"
         {
+              %! +SCORE
+        %%% \once \override Score.NonMusicalPaperColumn.line-break-system-details = #'((alignment-distances . (0 29 24 26 23 25 21 25 26)))
             \time 4/8
             s1 * 1/2
+              %! +SCORE
+        %%% - \tweak padding #14
+              %! +SCORE
+        %%% - \tweak transparent ##t
+              %! +SCORE
+        %%% ^ \markup { S }
             \noBreak
             \time 3/8
             s1 * 3/8
             \break
               %! +SCORE
-        %%% \once \override Score.NonMusicalPaperColumn.line-break-system-details = #'((alignment-distances . (4.5 20 20 20 20 20 30 20 20)))
+        %%% \once \override Score.NonMusicalPaperColumn.line-break-system-details = #'((alignment-distances . (6 20 18 26 22 22 36 23 28)))
             \time 4/8
             s1 * 1/2
+              %! +SCORE
+        %%% - \tweak padding #12.5
+              %! +SCORE
+        %%% - \tweak transparent ##t
+              %! +SCORE
+        %%% ^ \markup { S }
             \noBreak
             \time 5/8
             s1 * 5/8
             \break
+              %! +SCORE
+        %%% \once \override Score.NonMusicalPaperColumn.line-break-system-details = #'((alignment-distances . (0 30 30 30 30 30 30)))
             \once \override Score.TimeSignature.stencil = ##f
             \time 5/8
             s1 * 5/8
+              %! +SCORE
+        %%% - \tweak padding #18
+              %! +SCORE
+        %%% - \tweak transparent ##t
+              %! +SCORE
+        %%% ^ \markup { S }
             \noBreak
             \time 3/8
             s1 * 3/8
             \once \override Score.BarLine.transparent = ##f
             \break
             \once \override Score.BarLine.glyph-name = ".|:" 
+              %! +SCORE
+        %%% \once \override Score.NonMusicalPaperColumn.line-break-system-details = #'((alignment-distances . (1 17 22 18 30 29 26 28 30)))
             \tweak text " ×5 " \startMeasureSpanner
             \bar ".|:"
             \time 7/16
             s1 * 7/16
+              %! +SCORE
+        %%% - \tweak padding #14
+              %! +SCORE
+        %%% - \tweak transparent ##t
+              %! +SCORE
+        %%% ^ \markup { S }
             \noBreak
             \once \override Score.TimeSignature.stencil = ##f
             \time 7/16
@@ -903,35 +933,50 @@
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 14/12
                                     {
-                                        c'16..
-                                        c'8
+                                        gqs''16..
+                                        \pp
+                                        [
+                                        (
+                                        cs''8
                                         ~
-                                        c'32
+                                        \set stemLeftBeamCount = 3
+                                        \set stemRightBeamCount = 1
+                                        cs''32
+                                        )
                                         \tweak text #tuplet-number::calc-fraction-text
                                         \times 7/6
                                         {
+                                            \set stemLeftBeamCount = 1
+                                            \set stemRightBeamCount = 3
                                             r32
-                                            c'32
-                                            c'32
+                                            aqs''32
+                                            (
+                                            dqs'''32
+                                            ]
                                         }
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 14/12
                                     {
-                                        c'8
+                                        gqs''8
+                                        [
                                         ~
-                                        c'32
-                                        c'16..
-                                        c'16..
+                                        gqs''32
+                                        )
+                                        eqs'''16..
+                                        (
+                                        f''16..
+                                        ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 5/6
                                     {
-                                        c'8..
+                                        dqs''8..
+                                        )
                                         r8..
-                                        c'4
+                                        g''4
                                         ~
-                                        c'16
+                                        g''16
                                     }
                                 }
                             }
@@ -945,127 +990,282 @@
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 3/4
                                     {
+                                        \half-air
                                         \set Staff.instrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book") { Bass Clarinet }
                                           %! +SCORE
                                     %%% \set Staff.shortInstrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book Italic") { Bcl. }
-                                        c'16.
-                                        c'16.
+                                        aqs16.
+                                        :128
+                                        [
+                                        (
+                                        - \tweak padding #12
+                                        - \abjad-dashed-line-with-hook
+                                        - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { 1/2 air + fluttertongue } \hspace #0.5 }
+                                        - \tweak bound-details.right.padding 2
+                                        \startTextSpan
+                                        \half-air
+                                        \set stemLeftBeamCount = 2
+                                        \set stemRightBeamCount = 1
+                                        ef16.
+                                        :128
+                                        )
                                         \times 2/3
                                         {
+                                            \set stemLeftBeamCount = 1
+                                            \set stemRightBeamCount = 3
                                             r32
-                                            c'32
-                                            c'32
+                                            \half-air
+                                            bqs32
+                                            :256
+                                            (
+                                            \half-air
+                                            eqs32
+                                            :256
+                                            ]
                                         }
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 3/4
                                     {
-                                        c'16.
-                                        c'16
-                                        c'16.
+                                        \half-air
+                                        aqs16.
+                                        :128
+                                        )
+                                        [
+                                        gqf16
+                                        \mf
+                                        \stopTextSpan
+                                        (
+                                        g16.
+                                        ]
                                     }
-                                    c'32
+                                    eqs32
+                                    )
+                                    [
                                     r32.
-                                    c'32.
+                                    a32.
+                                    ]
+                                    (
                                     \times 8/11
                                     {
-                                        c'32
-                                        c'32
-                                        c'32
-                                        c'32
-                                        c'32.
+                                        f32
+                                        [
+                                        g32
+                                        fs32
+                                        gqs32
+                                        gqs32.
+                                        )
+                                        ]
                                     }
                                     \times 8/11
                                     {
                                         r32
-                                        c'32
-                                        c'32
-                                        c'32.
-                                        c'32
+                                        \half-air
+                                        fs32
+                                        :256
+                                        \pp
+                                        [
+                                        (
+                                        - \tweak padding #10.75
+                                        - \abjad-dashed-line-with-hook
+                                        - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { 1/2 air + fluttertongue } \hspace #0.5 }
+                                        - \tweak bound-details.right.padding 2
+                                        \startTextSpan
+                                        \half-air
+                                        g32
+                                        :256
+                                        \half-air
+                                        f32.
+                                        :256
+                                        \half-air
+                                        \set stemLeftBeamCount = 3
+                                        \set stemRightBeamCount = 1
+                                        a32
+                                        :256
                                     }
                                     \times 8/11
                                     {
-                                        c'32.
-                                        c'32
+                                        \half-air
+                                        \set stemLeftBeamCount = 1
+                                        \set stemRightBeamCount = 3
+                                        eqs'32.
+                                        :256
+                                        \half-air
+                                        g'32
+                                        :256
+                                        )
+                                        ]
                                         r32
-                                        c'32
-                                        c'32
+                                        \half-air
+                                        gqf'32
+                                        :256
+                                        [
+                                        (
+                                        \half-air
+                                        gqs'32
+                                        :256
+                                        ]
                                     }
-                                    c'8
-                                    c'8
+                                    \half-air
+                                    eqs'8
+                                    :64
+                                    )
+                                    [
+                                    \half-air
+                                    fqs'8
+                                    :64
+                                    ]
+                                    (
                                     ~
-                                    c'16
-                                    c'16
+                                    \half-air
+                                    fqs'16
+                                    :128
+                                    [
+                                    \half-air
+                                    ef'16
+                                    :128
                                     ~
-                                    c'8
-                                    c'16.
-                                    c'32
+                                    \half-air
+                                    ef'8
+                                    :64
+                                    ]
+                                    \half-air
+                                    gqs'16.
+                                    :128
+                                    [
+                                    \half-air
+                                    \set stemLeftBeamCount = 3
+                                    \set stemRightBeamCount = 1
+                                    f'32
+                                    :256
                                     ~
-                                    c'16
+                                    \half-air
+                                    \set stemLeftBeamCount = 1
+                                    \set stemRightBeamCount = 2
+                                    f'16
+                                    :128
+                                    )
                                     r32
-                                    c'32
-                                    c'32
-                                    c'16.
-                                    c'8
-                                    c'8
+                                    \half-air
+                                    \set stemLeftBeamCount = 3
+                                    \set stemRightBeamCount = 1
+                                    g'32
+                                    :256
+                                    (
+                                    \half-air
+                                    \set stemLeftBeamCount = 1
+                                    \set stemRightBeamCount = 3
+                                    ef'32
+                                    :256
+                                    \half-air
+                                    fs'16.
+                                    :128
+                                    ]
+                                    \half-air
+                                    eqf'8
+                                    :64
+                                    [
+                                    \half-air
+                                    eqs'8
+                                    :64
+                                    ]
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 8/7
                                     {
-                                        c'16.
+                                        \half-air
+                                        d'16.
+                                        :128
+                                        )
+                                        [
                                         r16
-                                        c'16
+                                        \half-air
+                                        f'16
+                                        :128
+                                        ]
+                                        (
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 6/7
                                     {
                                         \times 2/3
                                         {
-                                            c'16
-                                            c'16
-                                            c'16
+                                            \half-air
+                                            cs''16
+                                            :128
+                                            [
+                                            \half-air
+                                            ef''16
+                                            :128
+                                            \half-air
+                                            cqs''16
+                                            :128
                                         }
-                                        c'8
-                                        c'8.
+                                        \half-air
+                                        f''8
+                                        :64
+                                        \half-air
+                                        dqs''8.
+                                        :64
+                                        )
+                                        ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 6/7
                                     {
                                         r8
-                                        c'8.
-                                        c'8
+                                        \stopTextSpan
+                                        dqs''8.
+                                        \p
+                                        [
+                                        (
+                                        cs'''8
+                                        )
+                                        ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 14/12
                                     {
-                                        c'16..
-                                        c'8
+                                        d'''16..
+                                        [
+                                        (
+                                        c'''8
                                         ~
-                                        c'32
+                                        \set stemLeftBeamCount = 3
+                                        \set stemRightBeamCount = 1
+                                        c'''32
+                                        )
                                         \tweak text #tuplet-number::calc-fraction-text
                                         \times 7/6
                                         {
+                                            \set stemLeftBeamCount = 1
+                                            \set stemRightBeamCount = 3
                                             r32
-                                            c'32
-                                            c'32
+                                            e'''32
+                                            (
+                                            bqs''32
+                                            ]
                                         }
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 14/12
                                     {
-                                        c'8
+                                        d'''8
+                                        [
                                         ~
-                                        c'32
-                                        c'16..
-                                        c'16..
+                                        d'''32
+                                        dqf'''16..
+                                        gqs''16..
+                                        ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 5/6
                                     {
-                                        c'8..
+                                        bqs''8..
+                                        )
                                         r8..
-                                        c'4
+                                        aqs''4
                                         ~
-                                        c'16
+                                        aqs''16
                                     }
                                 }
                             }
@@ -1600,7 +1800,8 @@
                                             \voiceOne
                                             ef'''16
                                             :128
-                                            - \tweak padding #13
+                                            - \accent
+                                            - \tweak padding #14
                                             - \abjad-dashed-line-with-hook
                                             - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { (Bristle-stick tremolo) } \hspace #0.5 }
                                             - \tweak bound-details.right.padding -4
@@ -1609,28 +1810,36 @@
                                             r16
                                             ef'''16
                                             :128
+                                            - \accent
                                             r8
                                             ef'''16
                                             :128
+                                            - \accent
                                             r16
                                             ef'''16
                                             :128
+                                            - \accent
                                             r16
                                             ef'''16
                                             :128
+                                            - \accent
                                             r16
                                             ef'''16
                                             :128
+                                            - \accent
                                             r16
                                             ef'''16
                                             :128
+                                            - \accent
                                             r16
                                             ef'''16
                                             :128
+                                            - \accent
                                             r16
                                             r16
                                             ef'''16
                                             :128
+                                            - \accent
                                             \stopTextSpanOne
                                             r8
                                         }
@@ -1918,6 +2127,7 @@
                                         c'''''
                                     >16
                                     :128
+                                    - \accent
                                     - \stopped
                                     \arpeggio
                                     r16
@@ -1930,6 +2140,7 @@
                                         c'''''
                                     >16
                                     :128
+                                    - \accent
                                     - \stopped
                                     \arpeggio
                                     r16
@@ -1943,6 +2154,7 @@
                                         c'''''
                                     >16
                                     :128
+                                    - \accent
                                     - \stopped
                                     \arpeggio
                                     r8
@@ -1955,6 +2167,7 @@
                                         c'''''
                                     >16
                                     :128
+                                    - \accent
                                     - \stopped
                                     \arpeggio
                                     r16
@@ -1968,6 +2181,7 @@
                                         c'''''
                                     >16
                                     :128
+                                    - \accent
                                     - \stopped
                                     \arpeggio
                                     r16
@@ -1982,6 +2196,7 @@
                                         c'''''
                                     >16
                                     :128
+                                    - \accent
                                     - \stopped
                                     \arpeggio
                                     \ottava 0
@@ -2035,13 +2250,18 @@
                                         \context Voice = "ricochet 2 lower voice"
                                         {
                                             \override Dots.staff-position = #2
+                                            \staff-line-count 5
                                             \once \override Slur.positions = #'(-30 . -30)
+                                              %! +SCORE
+                                        %%% \revert Staff.BarLine.bar-extent
+                                            \revert Staff.Clef.stencil
                                             \set Staff.instrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book") { Violin }
                                               %! +SCORE
                                         %%% \set Staff.shortInstrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book Italic") { Vn. }
                                             \voiceTwo
                                             \override Voice.TupletBracket.direction = #UP
                                             \override Voice.TupletBracket.outside-staff-priority = #500
+                                            \clef "treble"
                                             <
                                                 \tweak Accidental.color #(x11-color 'LightSlateBlue)
                                                 \tweak Accidental.font-size #-2.5
@@ -3265,6 +3485,7 @@
                                     \tweak style #'cross
                                     c'16
                                     :128
+                                    - \accent
                                     - \tweak padding #3.25
                                     - \abjad-dashed-line-with-hook
                                     - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { CLB on the bridge } \hspace #0.5 }
@@ -3275,26 +3496,31 @@
                                     \tweak style #'cross
                                     c'16
                                     :128
+                                    - \accent
                                     r16
                                     r8
                                     r16
                                     \tweak style #'cross
                                     c'16
                                     :128
+                                    - \accent
                                     r4
                                     \tweak style #'cross
                                     c'16
                                     :128
+                                    - \accent
                                     r16
                                     \tweak style #'cross
                                     c'16
                                     :128
+                                    - \accent
                                     r16
                                     r16
                                     \afterGrace
                                     \tweak style #'cross
                                     c'16
                                     :128
+                                    - \accent
                                     {
                                         \once \override Stem.stencil = ##f
                                         \once \override Flag.stencil = ##f
@@ -3317,7 +3543,6 @@
                                         cqs32.
                                         \pp
                                         ^ \punta-to-talon
-                                        _ \markup 0
                                         [
                                         (
                                         - \tweak padding #13.25
@@ -3329,7 +3554,6 @@
                                         \set stemLeftBeamCount = 3
                                         \set stemRightBeamCount = 1
                                         bf32.
-                                        _ \markup 1
                                         )
                                         \override Staff.TupletBracket.padding = #3.5
                                         \times 2/3
@@ -3337,16 +3561,13 @@
                                             \set stemLeftBeamCount = 1
                                             \set stemRightBeamCount = 3
                                             r32
-                                            _ \markup 2
                                             \big-half-harmonic
                                             bqf32
                                             - \tweak padding #0.75
                                             ^ \talon-to-punta
-                                            _ \markup 3
                                             (
                                             \big-half-harmonic
                                             c'32
-                                            _ \markup 4
                                             ]
                                         }
                                     }
@@ -3356,14 +3577,11 @@
                                     {
                                         \big-half-harmonic
                                         b32.
-                                        _ \markup 5
                                         [
                                         \big-half-harmonic
                                         bf16
-                                        _ \markup 6
                                         \big-half-harmonic
                                         c'32.
-                                        _ \markup 7
                                         ]
                                     }
                                     \override Staff.TupletBracket.padding = #3.5
@@ -3371,15 +3589,12 @@
                                     {
                                         \big-half-harmonic
                                         bqf8
-                                        _ \markup 8
                                         )
                                         [
                                         r16.
-                                        _ \markup 9
                                         \big-half-harmonic
                                         dqf16.
                                         ^ \punta-to-talon
-                                        _ \markup 10
                                         ]
                                         (
                                     }
@@ -3390,18 +3605,14 @@
                                         {
                                             \big-half-harmonic
                                             a16
-                                            _ \markup 11
                                             [
                                             \big-half-harmonic
                                             cs'16
-                                            _ \markup 12
                                             \big-half-harmonic
                                             af'16
-                                            _ \markup 13
                                         }
                                         \big-half-harmonic
                                         ef'8.
-                                        _ \markup 14
                                         ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
@@ -3409,33 +3620,28 @@
                                     {
                                         \big-half-harmonic
                                         gqs'8.
-                                        _ \markup 15
                                         )
                                         r8
-                                        _ \markup 16
                                         \stopTextSpan
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 6/5
                                     {
                                         cs''8.
-                                        _ \markup 17
+                                        \p
                                         [
                                         aqs'8
-                                        _ \markup 18
                                         ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 14/12
                                     {
                                         dqs''16..
-                                        _ \markup 19
                                         [
                                         (
                                         \set stemLeftBeamCount = 2
                                         \set stemRightBeamCount = 1
                                         gqs''16..
-                                        _ \markup 20
                                         )
                                         \tweak text #tuplet-number::calc-fraction-text
                                         \times 5/6
@@ -3443,12 +3649,9 @@
                                             \set stemLeftBeamCount = 1
                                             \set stemRightBeamCount = 2
                                             r16
-                                            _ \markup 21
                                             eqs''16
-                                            _ \markup 22
                                             (
                                             f''16
-                                            _ \markup 23
                                             ]
                                         }
                                     }
@@ -3456,32 +3659,24 @@
                                     \times 14/12
                                     {
                                         dqs''16..
-                                        _ \markup 24
                                         )
                                         [
                                         g''8
-                                        _ \markup 25
                                         (
                                         ~
                                         g''32
-                                        _ \markup 26
                                         ef''16..
-                                        _ \markup 27
                                         ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 5/6
                                     {
                                         f''4
-                                        _ \markup 28
                                         ~
                                         f''16
-                                        _ \markup 29
                                         )
                                         r8..
-                                        _ \markup 30
                                         e'''8..
-                                        _ \markup 31
                                     }
                                 }
                             }
@@ -3496,6 +3691,10 @@
                                         \context Voice = "ricochet 3 lower voice"
                                         {
                                             \override Dots.staff-position = #2
+                                            \staff-line-count 5
+                                              %! +SCORE
+                                        %%% \revert Staff.BarLine.bar-extent
+                                            \revert Staff.Clef.stencil
                                             \set Staff.instrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book") { Violoncello }
                                               %! +SCORE
                                         %%% \set Staff.shortInstrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book Italic") { Vc. }

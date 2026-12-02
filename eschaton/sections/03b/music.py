@@ -616,6 +616,287 @@ trinton.make_music(
     voice=score["altoflute voice"],
 )
 
+# oboe pitching
+
+trinton.make_music(
+    lambda _: trinton.select_target(_, (7, 9)),
+    evans.PitchHandler(pitch.return_material_5_pitches(index=41)),
+    trinton.octavation(octave=1, selector=trinton.logical_ties(pitched=True)),
+    trinton.octavation(
+        octave=1,
+        selector=trinton.select_logical_ties_by_index(
+            [3, 5], pitched=True, grace=False
+        ),
+    ),
+    # trinton.annotate_leaves_locally(
+    #     # selector=trinton.logical_ties(first=True, pitched=True, grace=False),
+    #     selector=trinton.leaves(grace=False)
+    # ),
+    trinton.linear_attachment_command(
+        attachments=itertools.cycle([abjad.StartBeam(), abjad.StopBeam()]),
+        selector=trinton.select_leaves_by_index([0, 5, 6, 9], grace=False),
+    ),
+    trinton.linear_attachment_command(
+        attachments=[
+            abjad.BeamCount(left=3, right=1),
+            abjad.BeamCount(left=1, right=3),
+        ],
+        selector=trinton.select_leaves_by_index([2, 3]),
+    ),
+    trinton.linear_attachment_command(
+        attachments=itertools.cycle([abjad.StartSlur(), abjad.StopSlur()]),
+        selector=trinton.select_leaves_by_index(
+            [0, 2, 3, 6, 7, 9], pitched=True, grace=False
+        ),
+    ),
+    trinton.attachment_command(
+        attachments=[abjad.Dynamic("pp")],
+        selector=trinton.select_leaves_by_index([0], pitched=True, grace=False),
+    ),
+    voice=score["oboe voice"],
+)
+
+
+# clarinet pitching
+
+trinton.make_music(
+    lambda _: trinton.select_target(_, (1, 9)),
+    evans.PitchHandler(pitch.return_material_5_pitches(index=41)),
+    trinton.octavation(octave=-2, selector=trinton.logical_ties(pitched=True)),
+    trinton.octavation(
+        octave=1,
+        selector=trinton.select_logical_ties_by_index([36], pitched=True, grace=False),
+    ),
+    trinton.octavation(
+        octave=1,
+        selector=trinton.select_logical_ties_by_index(
+            list(range(18, 35)), pitched=True, grace=False
+        ),
+    ),
+    trinton.octavation(
+        octave=2,
+        selector=trinton.select_logical_ties_by_index(
+            [35, 37, 38, 39, 40, 42, 44, 46, 47, 48, 49], pitched=True, grace=False
+        ),
+    ),
+    trinton.octavation(
+        octave=3,
+        selector=trinton.select_logical_ties_by_index(
+            [41, 43, 45], pitched=True, grace=False
+        ),
+    ),
+    # trinton.attachment_command(
+    #     attachments=[
+    #         abjad.Clef("bass")
+    #     ],
+    #     selector=trinton.select_logical_ties_by_index([6], first=True, pitched=True, grace=False)
+    # ),
+    library.transposition(
+        instrument="bass clarinet", selector=trinton.logical_ties(pitched=True)
+    ),
+    # trinton.annotate_leaves_locally(
+    #     # selector=trinton.leaves(grace=False),
+    #     # selector=trinton.pleaves(grace=False),
+    #     selector=trinton.logical_ties(first=True, pitched=True, grace=False),
+    #     direction=abjad.DOWN
+    # ),
+    trinton.linear_attachment_command(
+        attachments=itertools.cycle([abjad.StartBeam(), abjad.StopBeam()]),
+        selector=trinton.select_leaves_by_index(
+            [
+                0,
+                4,
+                5,
+                7,
+                8,
+                10,
+                11,
+                15,
+                17,
+                22,
+                24,
+                25,
+                26,
+                27,
+                28,
+                30,
+                31,
+                37,
+                38,
+                39,
+                40,
+                42,
+                43,
+                47,
+                49,
+                50,
+                51,
+                56,
+                57,
+                60,
+            ],
+            grace=False,
+        ),
+    ),
+    trinton.linear_attachment_command(
+        attachments=[
+            abjad.BeamCount(left=2, right=1),
+            abjad.BeamCount(left=1, right=3),
+            abjad.BeamCount(left=3, right=1),
+            abjad.BeamCount(left=1, right=3),
+            abjad.BeamCount(left=3, right=1),
+            abjad.BeamCount(left=1, right=2),
+            abjad.BeamCount(left=3, right=1),
+            abjad.BeamCount(left=1, right=3),
+            abjad.BeamCount(left=3, right=1),
+            abjad.BeamCount(left=1, right=3),
+        ],
+        selector=trinton.select_leaves_by_index(
+            [
+                1,
+                2,
+                20,
+                21,
+                32,
+                33,
+                35,
+                36,
+                53,
+                54,
+            ],
+            grace=False,
+        ),
+    ),
+    trinton.linear_attachment_command(
+        attachments=itertools.cycle([abjad.StartSlur(), abjad.StopSlur()]),
+        selector=trinton.select_leaves_by_index(
+            [
+                0,
+                1,
+                2,
+                4,
+                5,
+                7,
+                8,
+                13,
+                14,
+                19,
+                20,
+                22,
+                23,
+                29,
+                30,
+                35,
+                36,
+                41,
+                42,
+                43,
+                44,
+                46,
+                47,
+                53,
+            ],
+            grace=False,
+            pitched=True,
+        ),
+    ),
+    trinton.attachment_command(
+        attachments=[abjad.LilyPondLiteral(r"\half-air", site="before")],
+        selector=trinton.pleaves(
+            exclude=[
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                48,
+                49,
+                50,
+                51,
+                52,
+                53,
+                54,
+                55,
+            ]
+        ),
+    ),
+    trinton.tremolo_command(
+        selector=trinton.pleaves(
+            exclude=[
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                48,
+                49,
+                50,
+                51,
+                52,
+                53,
+                54,
+                55,
+            ]
+        )
+    ),
+    trinton.hooked_spanner_command(
+        string=trinton.boxed_markup(
+            string="1/2 air + fluttertongue",
+            column="\column",
+            font_name="Bodoni72 Book Italic",
+            fontsize=0,
+            string_only=True,
+        ),
+        full_string=True,
+        padding=12,
+        style="dashed-line-with-hook",
+        selector=trinton.select_leaves_by_index([0, 6], grace=False),
+        right_padding=-2,
+    ),
+    trinton.hooked_spanner_command(
+        string=trinton.boxed_markup(
+            string="1/2 air + fluttertongue",
+            column="\column",
+            font_name="Bodoni72 Book Italic",
+            fontsize=0,
+            string_only=True,
+        ),
+        full_string=True,
+        padding=10.75,
+        style="dashed-line-with-hook",
+        selector=trinton.select_leaves_by_index([17, 48], grace=False),
+        right_padding=-2,
+    ),
+    trinton.linear_attachment_command(
+        attachments=itertools.cycle(
+            [abjad.Dynamic("mf"), abjad.Dynamic("pp"), abjad.Dynamic("p")]
+        ),
+        selector=trinton.select_logical_ties_by_index(
+            [5, 14, 39], first=True, pitched=True
+        ),
+    ),
+    voice=score["bassclarinet voice"],
+)
 
 # piano pitching
 
@@ -634,6 +915,10 @@ trinton.make_music(
     ),
     trinton.change_notehead_command(
         notehead="cross", selector=trinton.pleaves(grace=False)
+    ),
+    trinton.attachment_command(
+        attachments=[abjad.Articulation(">")],
+        selector=trinton.logical_ties(first=True, pitched=True, grace=False),
     ),
     trinton.tremolo_command(selector=trinton.pleaves()),
     voice=score["piano 1 voice"],
@@ -790,6 +1075,10 @@ trinton.make_music(
 trinton.make_music(
     lambda _: trinton.select_target(_, (1, 3)),
     trinton.tremolo_command(selector=trinton.pleaves()),
+    trinton.attachment_command(
+        attachments=[abjad.Articulation(">")],
+        selector=trinton.logical_ties(first=True, pitched=True, grace=False),
+    ),
     trinton.hooked_spanner_command(
         string=trinton.boxed_markup(
             string=r"(Bristle-stick tremolo)",
@@ -799,7 +1088,7 @@ trinton.make_music(
             string_only=True,
         ),
         full_string=True,
-        padding=13,
+        padding=14,
         style="dashed-line-with-hook",
         selector=trinton.select_leaves_by_index([0, -1], pitched=True),
         right_padding=4,
@@ -1002,6 +1291,16 @@ trinton.make_music(
         ],
         selector=trinton.pleaves(grace=True),
     ),
+    trinton.change_lines(
+        lines=5,
+        clef="treble",
+    ),
+    trinton.attachment_command(
+        attachments=[
+            abjad.LilyPondLiteral(r"\revert Staff.Clef.stencil", site="before")
+        ],
+        selector=trinton.select_leaves_by_index([0], pitched=True),
+    ),
     library.contiguous_slurs(),
     # trinton.annotate_leaves_locally(
     #     # selector=trinton.logical_ties(first=True, pitched=True, grace=False)
@@ -1152,6 +1451,10 @@ trinton.make_music(
         invisible=True,
         selector=trinton.select_logical_ties_by_index([-1], pitched=True, grace=False),
     ),
+    trinton.attachment_command(
+        attachments=[abjad.Articulation(">")],
+        selector=trinton.logical_ties(first=True, pitched=True, grace=False),
+    ),
     trinton.hooked_spanner_command(
         string=trinton.boxed_markup(
             string="CLB on the bridge",
@@ -1192,12 +1495,12 @@ trinton.make_music(
         octave=2,
         selector=trinton.select_logical_ties_by_index([24], pitched=True, grace=False),
     ),
-    trinton.annotate_leaves_locally(
-        selector=trinton.leaves(grace=False),
-        # selector=trinton.pleaves(grace=False),
-        # selector=trinton.logical_ties(first=True, pitched=True, grace=False),
-        direction=abjad.DOWN,
-    ),
+    # trinton.annotate_leaves_locally(
+    #     selector=trinton.leaves(grace=False),
+    #     # selector=trinton.pleaves(grace=False),
+    #     # selector=trinton.logical_ties(first=True, pitched=True, grace=False),
+    #     direction=abjad.DOWN,
+    # ),
     trinton.change_lines(
         lines=5,
         clef="alto",
@@ -1286,7 +1589,7 @@ trinton.make_music(
         selector=trinton.select_tuplets_by_index([1, 2, 3, 4]),
     ),
     trinton.linear_attachment_command(
-        attachments=[abjad.Dynamic("pp"), abjad.Dynamic("mp")],
+        attachments=[abjad.Dynamic("pp"), abjad.Dynamic("p")],
         selector=trinton.select_logical_ties_by_index(
             [0, 14], first=True, pitched=True
         ),
@@ -1353,11 +1656,21 @@ trinton.make_music(
             # ["af'", "bf'"]
         ],
     ),
+    trinton.change_lines(
+        lines=5,
+        clef="treble",
+    ),
+    trinton.attachment_command(
+        attachments=[
+            abjad.LilyPondLiteral(r"\revert Staff.Clef.stencil", site="before")
+        ],
+        selector=trinton.select_leaves_by_index([0], pitched=True),
+    ),
     # trinton.annotate_leaves_locally(selector=trinton.logical_ties(first=True, pitched=True, grace=False)),
     trinton.linear_attachment_command(
-        attachments=[abjad.Clef("treble"), abjad.Clef("bass")],
+        attachments=[abjad.Clef("bass")],
         selector=trinton.select_logical_ties_by_index(
-            [0, 18], first=True, pitched=True, grace=False
+            [18], first=True, pitched=True, grace=False
         ),
     ),
     rhythm.harmonic_glissando_ricochet(
@@ -2110,11 +2423,11 @@ for measure in [9]:
 # spacing
 
 trinton.make_music(
-    lambda _: trinton.select_target(_, (3,)),
+    lambda _: trinton.select_target(_, (1,)),
     trinton.attachment_command(
         attachments=[
             abjad.LilyPondLiteral(
-                r"\once \override Score.NonMusicalPaperColumn.line-break-system-details = #'((alignment-distances . (4.5 20 20 20 20 20 30 20 20)))",
+                r"\once \override Score.NonMusicalPaperColumn.line-break-system-details = #'((alignment-distances . (0 29 24 26 23 25 21 25 26)))",
                 site="absolute_before",
             ),
         ],
@@ -2124,23 +2437,118 @@ trinton.make_music(
     voice=score["Global Context"],
 )
 
-# for measure in [1, 3, 5, 7, 9]:
-#     trinton.make_music(
-#         lambda _: trinton.select_target(_, (measure,)),
-#         trinton.attachment_command(
-#             attachments=[
-#                 abjad.bundle(
-#                     abjad.Markup(r"\markup { S }"),
-#                     r"- \tweak transparent ##t",
-#                     r"- \tweak padding #18",
-#                 ),
-#             ],
-#             selector=trinton.select_leaves_by_index([0]),
-#             tag=abjad.Tag("+SCORE"),
-#             direction=abjad.UP,
-#         ),
-#         voice=score["Global Context"],
-#     )
+trinton.make_music(
+    lambda _: trinton.select_target(_, (1,)),
+    trinton.attachment_command(
+        attachments=[
+            abjad.bundle(
+                abjad.Markup(r"\markup { S }"),
+                r"- \tweak transparent ##t",
+                r"- \tweak padding #14",
+            ),
+        ],
+        selector=trinton.select_leaves_by_index([0]),
+        tag=abjad.Tag("+SCORE"),
+        direction=abjad.UP,
+    ),
+    voice=score["Global Context"],
+)
+
+trinton.make_music(
+    lambda _: trinton.select_target(_, (3,)),
+    trinton.attachment_command(
+        attachments=[
+            abjad.LilyPondLiteral(
+                r"\once \override Score.NonMusicalPaperColumn.line-break-system-details = #'((alignment-distances . (6 20 18 26 22 22 36 23 28)))",
+                site="absolute_before",
+            ),
+        ],
+        selector=trinton.select_leaves_by_index([0]),
+        tag=abjad.Tag("+SCORE"),
+    ),
+    voice=score["Global Context"],
+)
+
+trinton.make_music(
+    lambda _: trinton.select_target(_, (3,)),
+    trinton.attachment_command(
+        attachments=[
+            abjad.bundle(
+                abjad.Markup(r"\markup { S }"),
+                r"- \tweak transparent ##t",
+                r"- \tweak padding #12.5",
+            ),
+        ],
+        selector=trinton.select_leaves_by_index([0]),
+        tag=abjad.Tag("+SCORE"),
+        direction=abjad.UP,
+    ),
+    voice=score["Global Context"],
+)
+
+trinton.make_music(
+    lambda _: trinton.select_target(_, (5,)),
+    trinton.attachment_command(
+        attachments=[
+            abjad.LilyPondLiteral(
+                r"\once \override Score.NonMusicalPaperColumn.line-break-system-details = #'((alignment-distances . (0 30 30 30 30 30 30)))",
+                site="absolute_before",
+            ),
+        ],
+        selector=trinton.select_leaves_by_index([0]),
+        tag=abjad.Tag("+SCORE"),
+    ),
+    voice=score["Global Context"],
+)
+
+trinton.make_music(
+    lambda _: trinton.select_target(_, (5,)),
+    trinton.attachment_command(
+        attachments=[
+            abjad.bundle(
+                abjad.Markup(r"\markup { S }"),
+                r"- \tweak transparent ##t",
+                r"- \tweak padding #18",
+            ),
+        ],
+        selector=trinton.select_leaves_by_index([0]),
+        tag=abjad.Tag("+SCORE"),
+        direction=abjad.UP,
+    ),
+    voice=score["Global Context"],
+)
+
+trinton.make_music(
+    lambda _: trinton.select_target(_, (7,)),
+    trinton.attachment_command(
+        attachments=[
+            abjad.LilyPondLiteral(
+                r"\once \override Score.NonMusicalPaperColumn.line-break-system-details = #'((alignment-distances . (1 17 22 18 30 29 26 28 30)))",
+                site="absolute_before",
+            ),
+        ],
+        selector=trinton.select_leaves_by_index([0]),
+        tag=abjad.Tag("+SCORE"),
+    ),
+    voice=score["Global Context"],
+)
+
+trinton.make_music(
+    lambda _: trinton.select_target(_, (7,)),
+    trinton.attachment_command(
+        attachments=[
+            abjad.bundle(
+                abjad.Markup(r"\markup { S }"),
+                r"- \tweak transparent ##t",
+                r"- \tweak padding #14",
+            ),
+        ],
+        selector=trinton.select_leaves_by_index([0]),
+        tag=abjad.Tag("+SCORE"),
+        direction=abjad.UP,
+    ),
+    voice=score["Global Context"],
+)
 
 # trinton.make_music(
 #     lambda _: trinton.select_target(_, (11,)),
