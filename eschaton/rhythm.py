@@ -28,6 +28,7 @@ def rhythm_1(
                 tuplet_ratio = (2, -1)
             else:
                 tuplet_ratio = (-1, 2)
+
         if stage == 3:
             if invert_rest is True:
                 tuplet_ratio = (3, -1)
@@ -604,3 +605,51 @@ def return_section_1_figures(accent=None, index=0, stage=1):
             final_final_tuplet_list.append(new_tuplet)
 
         return final_final_tuplet_list
+
+
+def turn_to_runs(selector=trinton.logical_ties(pitched=True, grace=False)):
+    def runs(argument):
+        selections = selector(argument)
+        ties = abjad.select.logical_ties(selections)
+
+        for tie in ties:
+            tie_duration = abjad.get.duration(
+                abjad.select.leaves(tie), preprolated=True
+            )
+            tie_numerator = tie_duration.numerator
+
+            if tie_numerator < 3:
+                attack_amount = tie_numerator * 4
+            else:
+                attack_amount = tie_numerator * 2
+
+            tuplet_ratio = [1 for _ in range(0, attack_amount)]
+            tuplet_ratio = tuple(tuplet_ratio)
+
+            tuplets = rmakers.tuplet([tie_duration], [tuplet_ratio])
+
+            container = abjad.Container()
+            container.extend(tuplets)
+
+            rmakers.rewrite_dots(abjad.select.tuplets(container))
+            rmakers.rewrite_sustained(abjad.select.tuplets(container))
+            rmakers.rewrite_rest_filled(abjad.select.tuplets(container))
+            for tuplet in abjad.select.tuplets(container):
+                prolation = tuplet.implied_prolation
+                numerator = prolation.denominator
+                denominator = prolation.numerator
+                if (
+                    isinstance(abjad.get.parentage(tuplet).parent, abjad.Tuplet)
+                    and numerator == 3
+                    and denominator == 2
+                ):
+                    pass
+                else:
+                    trinton.respell_tuplets([tuplet], rewrite_brackets=False)
+            rmakers.trivialize(abjad.select.tuplets(container))
+            rmakers.extract_trivial(abjad.select.tuplets(container))
+
+            rhythm_selections = abjad.mutate.eject_contents(container)
+            abjad.mutate.replace(tie, rhythm_selections)
+
+    return runs
