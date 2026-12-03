@@ -940,7 +940,7 @@ trinton.make_music(
     ),
     trinton.hooked_spanner_command(
         string=trinton.boxed_markup(
-            string=r"Bisbig. very close to frame",
+            string=r"Bisbig. very close to neck",
             column="\center-column",
             font_name="Bodoni72 Book Italic",
             fontsize=0,
@@ -954,7 +954,7 @@ trinton.make_music(
     ),
     trinton.hooked_spanner_command(
         string=trinton.boxed_markup(
-            string=r"Bisbig. very close to frame",
+            string=r"Bisbig. very close to neck",
             column="\center-column",
             font_name="Bodoni72 Book Italic",
             fontsize=0,
@@ -968,7 +968,7 @@ trinton.make_music(
     ),
     trinton.hooked_spanner_command(
         string=trinton.boxed_markup(
-            string=[r"Bisbig.", r"very close to frame"],
+            string=[r"Bisbig.", r"very close to neck"],
             column="\column",
             font_name="Bodoni72 Book Italic",
             fontsize=0,

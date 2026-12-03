@@ -18,26 +18,36 @@
         {
             \time 3/8
             s1 * 3/8
+            \noBreak
             \time 5/16
             s1 * 5/16
+            \noBreak
             \once \override Score.TimeSignature.stencil = ##f
             \time 5/16
             s1 * 5/16
+            \break
             \time 6/16
             s1 * 3/8
+            \noBreak
             \time 2/8
             s1 * 1/4
+            \noBreak
             \time 5/8
             s1 * 5/8
+            \break
             \time 7/8
             s1 * 7/8
+            \break
             \time 5/16
             s1 * 5/16
+            \noBreak
             \once \override Score.TimeSignature.stencil = ##f
             \time 5/16
             s1 * 5/16
+            \noBreak
             \time 5/8
             s1 * 5/8
+            \pageBreak
         }
         \tag #'group1
         {
@@ -232,100 +242,335 @@
                                 {
                                     \times 2/3
                                     {
+                                        \override Accidental.stencil = ##f
+                                        \override Staff.BarLine.bar-extent = #'(-4.5 . 4.5)
+                                        \override Staff.Clef.stencil = #ly:text-interface::print
+                                        \override Staff.Clef.text = \bow-clef
+                                        \override Glissando.bound-details.left.padding = #0.5
+                                        \override Glissando.bound-details.right.padding = #0.5
+                                        \override Staff.NoteHead.no-ledgers = ##t
+                                        \staff-line-count 3
+                                        \override Staff.StaffSymbol.line-positions = #'(9 0 -9)
                                         \set Staff.instrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book") { Percussion I }
                                           %! +SCORE
                                         \set Staff.shortInstrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book Italic") { Perc. I }
+                                        \clef "treble"
                                         r16
+                                        \override Dots.staff-position = #2
+                                        \override Staff.Stem.stemlet-length = 0.75
+                                        \tweak style #'cross
+                                        c'''32
+                                        _ #(make-dynamic-script
+                                            (markup
+                                                #:whiteout
+                                                #:line (
+                                                    #:general-align Y -2 #:normal-text #:larger "“"
+                                                    #:hspace -0.1
+                                                    #:dynamic "p"
+                                                    #:hspace -0.25
+                                                    #:general-align Y -2 #:normal-text #:larger "”"
+                                                    )
+                                                )
+                                            )
+                                        [
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        - \tweak padding #7
+                                        - \abjad-dashed-line-with-hook
+                                        - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { w/ bow, CLT on stopped E-flat 4 key } \hspace #0.5 }
+                                        - \tweak bound-details.right.padding -1
+                                        \startTextSpan
+                                        \tweak style #'cross
                                         c'32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \tweak style #'cross
+                                        c'''32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \revert Dots.staff-position
+                                        \revert Staff.Stem.stemlet-length
+                                        \tweak style #'cross
                                         c'32
-                                        c'32
-                                        c'32
+                                        ]
                                     }
                                     \times 2/3
                                     {
                                         r16
+                                        \override Dots.staff-position = #2
+                                        \override Staff.Stem.stemlet-length = 0.75
+                                        \tweak style #'cross
+                                        c'''32
+                                        [
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \tweak style #'cross
                                         c'32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \tweak style #'cross
+                                        c'''32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \revert Dots.staff-position
+                                        \revert Staff.Stem.stemlet-length
+                                        \tweak style #'cross
                                         c'32
-                                        c'32
-                                        c'32
+                                        ]
                                     }
                                     \times 2/3
                                     {
                                         r16
+                                        \override Dots.staff-position = #2
+                                        \override Staff.Stem.stemlet-length = 0.75
+                                        \tweak style #'cross
+                                        c'''32
+                                        [
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \tweak style #'cross
                                         c'32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \tweak style #'cross
+                                        c'''32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \revert Dots.staff-position
+                                        \revert Staff.Stem.stemlet-length
+                                        \tweak style #'cross
                                         c'32
-                                        c'32
-                                        c'32
+                                        ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 5/6
                                     {
                                         r8
+                                        \override Dots.staff-position = #2
+                                        \override Staff.Stem.stemlet-length = 0.75
+                                        \tweak style #'cross
+                                        c'''16
+                                        [
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \tweak style #'cross
                                         c'16
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \tweak style #'cross
+                                        c'''16
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \revert Dots.staff-position
+                                        \revert Staff.Stem.stemlet-length
+                                        \tweak style #'cross
                                         c'16
-                                        c'16
-                                        c'16
+                                        ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 5/6
                                     {
                                         r8
+                                        \override Dots.staff-position = #2
+                                        \override Staff.Stem.stemlet-length = 0.75
+                                        \tweak style #'cross
+                                        c'''16
+                                        [
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \tweak style #'cross
                                         c'16
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \tweak style #'cross
+                                        c'''16
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \revert Dots.staff-position
+                                        \revert Staff.Stem.stemlet-length
+                                        \tweak style #'cross
                                         c'16
-                                        c'16
-                                        c'16
+                                        ]
                                     }
                                     r16
+                                    \override Dots.staff-position = #2
+                                    \override Staff.Stem.stemlet-length = 0.75
+                                    \tweak style #'cross
+                                    c'''32
+                                    [
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \tweak style #'cross
                                     c'32
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \tweak style #'cross
+                                    c'''32
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \revert Dots.staff-position
+                                    \revert Staff.Stem.stemlet-length
+                                    \tweak style #'cross
                                     c'32
-                                    c'32
-                                    c'32
+                                    ]
                                     r16
+                                    \override Dots.staff-position = #2
+                                    \override Staff.Stem.stemlet-length = 0.75
+                                    \tweak style #'cross
+                                    c'''32
+                                    [
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \tweak style #'cross
                                     c'32
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \tweak style #'cross
+                                    c'''32
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \revert Dots.staff-position
+                                    \revert Staff.Stem.stemlet-length
+                                    \tweak style #'cross
                                     c'32
-                                    c'32
-                                    c'32
+                                    ]
                                     \times 2/3
                                     {
                                         r16
+                                        \override Dots.staff-position = #2
+                                        \override Staff.Stem.stemlet-length = 0.75
+                                        \tweak style #'cross
+                                        c'''32
+                                        [
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \tweak style #'cross
                                         c'32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \tweak style #'cross
+                                        c'''32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \revert Dots.staff-position
+                                        \revert Staff.Stem.stemlet-length
+                                        \tweak style #'cross
                                         c'32
-                                        c'32
-                                        c'32
+                                        ]
                                     }
                                     \times 2/3
                                     {
                                         r16
+                                        \override Dots.staff-position = #2
+                                        \override Staff.Stem.stemlet-length = 0.75
+                                        \tweak style #'cross
+                                        c'''32
+                                        [
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \tweak style #'cross
                                         c'32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \tweak style #'cross
+                                        c'''32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \revert Staff.Stem.stemlet-length
+                                        \tweak style #'cross
                                         c'32
-                                        c'32
-                                        c'32
+                                        ]
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 5/6
                                     {
-                                        c'2
+                                        \afterGrace
+                                        \tweak style #'cross
+                                        c'''2
+                                        (
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        {
+                                            \revert Dots.staff-position
+                                            \once \override Flag.stroke-style = #"grace"
+                                            \tweak style #'cross
+                                            c'16
+                                            )
+                                        }
                                         r4
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 3/4
                                     {
-                                        c'2.
+                                        \override Dots.staff-position = #2
+                                        \afterGrace
+                                        \tweak style #'cross
+                                        c'''2.
+                                        (
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        {
+                                            \revert Dots.staff-position
+                                            \once \override Flag.stroke-style = #"grace"
+                                            \tweak style #'cross
+                                            c'16
+                                            )
+                                        }
                                         r4
                                     }
-                                    c'8
+                                    \override Dots.staff-position = #2
+                                    \tweak style #'cross
+                                    c'''8
+                                    (
+                                      %! abjad.glissando(7)
+                                    - \abjad-zero-padding-glissando
+                                      %! abjad.glissando(7)
+                                    \glissando
                                     ~
-                                    c'8.
+                                      %! abjad.glissando(1)
+                                    \hide NoteHead
+                                      %! abjad.glissando(1)
+                                    \override Accidental.stencil = ##f
+                                      %! abjad.glissando(1)
+                                    \override NoteColumn.glissando-skip = ##t
+                                      %! abjad.glissando(1)
+                                    \override NoteHead.no-ledgers = ##t
+                                    \tweak style #'cross
+                                    c'''8.
                                     ~
-                                    c'8
+                                    \tweak style #'cross
+                                    c'''8
                                     ~
-                                    c'8.
+                                    \tweak style #'cross
+                                    c'''8.
                                     ~
-                                    c'8
+                                    \tweak style #'cross
+                                    c'''8
                                     ~
-                                    c'4.
+                                    \tweak style #'cross
+                                    c'''4.
                                     ~
-                                    c'4
+                                    \afterGrace
+                                    \tweak style #'cross
+                                    c'''4
+                                    {
+                                        \revert Dots.staff-position
+                                        \once \override Flag.stroke-style = #"grace"
+                                          %! abjad.glissando(6)
+                                        \revert Accidental.stencil
+                                          %! abjad.glissando(6)
+                                        \revert NoteColumn.glissando-skip
+                                          %! abjad.glissando(6)
+                                        \revert NoteHead.no-ledgers
+                                          %! abjad.glissando(6)
+                                        \undo \hide NoteHead
+                                        \tweak style #'cross
+                                        c'16
+                                        )
+                                        \stopTextSpan
+                                    }
                                 }
                             }
                         }
@@ -335,113 +580,402 @@
                             {
                                 \context Voice = "percussion 2 voice"
                                 {
+                                    \override Accidental.stencil = ##f
+                                    \override Staff.BarLine.bar-extent = #'(-4.5 . 4.5)
+                                    \override Staff.Clef.stencil = #ly:text-interface::print
+                                    \override Staff.Clef.text = \bow-clef
+                                    \override Glissando.bound-details.left.padding = #0.5
+                                    \override Glissando.bound-details.right.padding = #0.5
+                                    \override Staff.NoteHead.no-ledgers = ##t
+                                    \staff-line-count 3
+                                    \override Staff.StaffSymbol.line-positions = #'(9 0 -9)
                                     \set Staff.instrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book") { Percussion II }
                                       %! +SCORE
                                     \set Staff.shortInstrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book Italic") { Perc. II }
+                                    \clef "treble"
                                     r32
+                                    \override Dots.staff-position = #2
+                                    \override Staff.Stem.stemlet-length = 0.75
+                                    \tweak style #'cross
+                                    c'''64
+                                    _ #(make-dynamic-script
+                                        (markup
+                                            #:whiteout
+                                            #:line (
+                                                #:general-align Y -2 #:normal-text #:larger "“"
+                                                #:hspace -0.1
+                                                #:dynamic "p"
+                                                #:hspace -0.25
+                                                #:general-align Y -2 #:normal-text #:larger "”"
+                                                )
+                                            )
+                                        )
+                                    [
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    - \tweak padding #7
+                                    - \abjad-dashed-line-with-hook
+                                    - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { w/ bow, CLT on stopped E-flat 4 key } \hspace #0.5 }
+                                    - \tweak bound-details.right.padding -1
+                                    \startTextSpan
+                                    \tweak style #'cross
                                     c'64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \tweak style #'cross
+                                    c'''64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \tweak style #'cross
                                     c'64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \tweak style #'cross
+                                    c'''64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \revert Dots.staff-position
+                                    \revert Staff.Stem.stemlet-length
+                                    \tweak style #'cross
                                     c'64
-                                    c'64
-                                    c'64
-                                    c'64
+                                    ]
                                     r32
+                                    \override Dots.staff-position = #2
+                                    \override Staff.Stem.stemlet-length = 0.75
+                                    \tweak style #'cross
+                                    c'''64
+                                    [
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \tweak style #'cross
                                     c'64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \tweak style #'cross
+                                    c'''64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \tweak style #'cross
                                     c'64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \tweak style #'cross
+                                    c'''64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \revert Dots.staff-position
+                                    \revert Staff.Stem.stemlet-length
+                                    \tweak style #'cross
                                     c'64
-                                    c'64
-                                    c'64
-                                    c'64
+                                    ]
                                     r32
+                                    \override Dots.staff-position = #2
+                                    \override Staff.Stem.stemlet-length = 0.75
+                                    \tweak style #'cross
+                                    c'''64
+                                    [
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \tweak style #'cross
                                     c'64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \tweak style #'cross
+                                    c'''64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \tweak style #'cross
                                     c'64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \tweak style #'cross
+                                    c'''64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \revert Dots.staff-position
+                                    \revert Staff.Stem.stemlet-length
+                                    \tweak style #'cross
                                     c'64
-                                    c'64
-                                    c'64
-                                    c'64
+                                    ]
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 5/4
                                     {
                                         r16
+                                        \override Dots.staff-position = #2
+                                        \override Staff.Stem.stemlet-length = 0.75
+                                        \tweak style #'cross
+                                        c'''32
+                                        [
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \tweak style #'cross
                                         c'32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \tweak style #'cross
+                                        c'''32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \tweak style #'cross
                                         c'32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \tweak style #'cross
+                                        c'''32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \revert Dots.staff-position
+                                        \revert Staff.Stem.stemlet-length
+                                        \tweak style #'cross
                                         c'32
-                                        c'32
-                                        c'32
-                                        c'32
+                                        ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 5/4
                                     {
                                         r16
+                                        \override Dots.staff-position = #2
+                                        \override Staff.Stem.stemlet-length = 0.75
+                                        \tweak style #'cross
+                                        c'''32
+                                        [
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \tweak style #'cross
                                         c'32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \tweak style #'cross
+                                        c'''32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \tweak style #'cross
                                         c'32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \tweak style #'cross
+                                        c'''32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \revert Dots.staff-position
+                                        \revert Staff.Stem.stemlet-length
+                                        \tweak style #'cross
                                         c'32
-                                        c'32
-                                        c'32
-                                        c'32
+                                        ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 3/4
                                     {
                                         r16
+                                        \override Dots.staff-position = #2
+                                        \override Staff.Stem.stemlet-length = 0.75
+                                        \tweak style #'cross
+                                        c'''32
+                                        [
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \tweak style #'cross
                                         c'32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \tweak style #'cross
+                                        c'''32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \tweak style #'cross
                                         c'32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \tweak style #'cross
+                                        c'''32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \revert Dots.staff-position
+                                        \revert Staff.Stem.stemlet-length
+                                        \tweak style #'cross
                                         c'32
-                                        c'32
-                                        c'32
-                                        c'32
+                                        ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 3/4
                                     {
                                         r16
+                                        \override Dots.staff-position = #2
+                                        \override Staff.Stem.stemlet-length = 0.75
+                                        \tweak style #'cross
+                                        c'''32
+                                        [
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \tweak style #'cross
                                         c'32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \tweak style #'cross
+                                        c'''32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \tweak style #'cross
                                         c'32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \tweak style #'cross
+                                        c'''32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \revert Dots.staff-position
+                                        \revert Staff.Stem.stemlet-length
+                                        \tweak style #'cross
                                         c'32
-                                        c'32
-                                        c'32
-                                        c'32
+                                        ]
                                     }
                                     r32
+                                    \override Dots.staff-position = #2
+                                    \override Staff.Stem.stemlet-length = 0.75
+                                    \tweak style #'cross
+                                    c'''64
+                                    [
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \tweak style #'cross
                                     c'64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \tweak style #'cross
+                                    c'''64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \tweak style #'cross
                                     c'64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \tweak style #'cross
+                                    c'''64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \revert Dots.staff-position
+                                    \revert Staff.Stem.stemlet-length
+                                    \tweak style #'cross
                                     c'64
-                                    c'64
-                                    c'64
-                                    c'64
+                                    ]
                                     r32
+                                    \override Dots.staff-position = #2
+                                    \override Staff.Stem.stemlet-length = 0.75
+                                    \tweak style #'cross
+                                    c'''64
+                                    [
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \tweak style #'cross
                                     c'64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \tweak style #'cross
+                                    c'''64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \tweak style #'cross
                                     c'64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \tweak style #'cross
+                                    c'''64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \revert Staff.Stem.stemlet-length
+                                    \tweak style #'cross
                                     c'64
-                                    c'64
-                                    c'64
-                                    c'64
+                                    ]
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 5/6
                                     {
-                                        c'2
+                                        \afterGrace
+                                        \tweak style #'cross
+                                        c'''2
+                                        (
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        {
+                                            \revert Dots.staff-position
+                                            \once \override Flag.stroke-style = #"grace"
+                                            \tweak style #'cross
+                                            c'16
+                                            )
+                                        }
                                         r4
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 3/4
                                     {
-                                        c'2.
+                                        \override Dots.staff-position = #2
+                                        \afterGrace
+                                        \tweak style #'cross
+                                        c'''2.
+                                        (
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        {
+                                            \revert Dots.staff-position
+                                            \once \override Flag.stroke-style = #"grace"
+                                            \tweak style #'cross
+                                            c'16
+                                            )
+                                        }
                                         r4
                                     }
-                                    c'8
+                                    \override Dots.staff-position = #2
+                                    \tweak style #'cross
+                                    c'''8
+                                    (
+                                      %! abjad.glissando(7)
+                                    - \abjad-zero-padding-glissando
+                                      %! abjad.glissando(7)
+                                    \glissando
                                     ~
-                                    c'8.
+                                      %! abjad.glissando(1)
+                                    \hide NoteHead
+                                      %! abjad.glissando(1)
+                                    \override Accidental.stencil = ##f
+                                      %! abjad.glissando(1)
+                                    \override NoteColumn.glissando-skip = ##t
+                                      %! abjad.glissando(1)
+                                    \override NoteHead.no-ledgers = ##t
+                                    \tweak style #'cross
+                                    c'''8.
                                     ~
-                                    c'8
+                                    \tweak style #'cross
+                                    c'''8
                                     ~
-                                    c'8.
+                                    \tweak style #'cross
+                                    c'''8.
                                     ~
-                                    c'8
+                                    \tweak style #'cross
+                                    c'''8
                                     ~
-                                    c'4.
+                                    \tweak style #'cross
+                                    c'''4.
                                     ~
-                                    c'4
+                                    \afterGrace
+                                    \tweak style #'cross
+                                    c'''4
+                                    {
+                                        \revert Dots.staff-position
+                                        \once \override Flag.stroke-style = #"grace"
+                                          %! abjad.glissando(6)
+                                        \revert Accidental.stencil
+                                          %! abjad.glissando(6)
+                                        \revert NoteColumn.glissando-skip
+                                          %! abjad.glissando(6)
+                                        \revert NoteHead.no-ledgers
+                                          %! abjad.glissando(6)
+                                        \undo \hide NoteHead
+                                        \tweak style #'cross
+                                        c'16
+                                        )
+                                        \stopTextSpan
+                                    }
                                 }
                             }
                         }
@@ -466,25 +1000,184 @@
                             \times 4/5
                             {
                                 r32
-                                c'32
+                                [
+                                <
+                                    \tweak style #'harmonic
+                                    ef''
+                                    \tweak style #'harmonic
+                                    a''
+                                    \tweak style #'harmonic
+                                    b''
+                                    \tweak style #'harmonic
+                                    ef'''
+                                >32
+                                - \accent
+                                \pp
                                 r32
-                                c'32
+                                <
+                                    \tweak style #'harmonic
+                                    ef''
+                                    \tweak style #'harmonic
+                                    a''
+                                    \tweak style #'harmonic
+                                    b''
+                                    \tweak style #'harmonic
+                                    ef'''
+                                >32
+                                - \accent
+                                \set stemLeftBeamCount = 3
+                                \set stemRightBeamCount = 1
                                 r32
                             }
+                            \set stemLeftBeamCount = 1
+                            \set stemRightBeamCount = 3
                             r32.
-                            c'32.
+                            <d' g' b' e''>32.
+                            - \accent
+                            - \open
+                            \set stemLeftBeamCount = 3
+                            \set stemRightBeamCount = 1
                             r32
+                            \set stemLeftBeamCount = 1
+                            \set stemRightBeamCount = 4
                             r64
-                            c'32.
+                            <
+                                \tweak style #'harmonic
+                                ef''
+                                \tweak style #'harmonic
+                                a''
+                                \tweak style #'harmonic
+                                b''
+                                \tweak style #'harmonic
+                                ef'''
+                            >32.
+                            - \accent
                             r16
+                            ]
                             r4
-                            r2..
-                            r8.
-                            r8
-                            r8.
-                            r8
                             r4.
-                            r4
+                            r8
+                            [
+                            r16
+                            <
+                                \tweak style #'harmonic
+                                ef''
+                                \tweak style #'harmonic
+                                a''
+                                \tweak style #'harmonic
+                                b''
+                                \tweak style #'harmonic
+                                ef'''
+                            >16
+                            - \accent
+                            ]
+                            r16
+                            [
+                            <
+                                \tweak style #'harmonic
+                                ef''
+                                \tweak style #'harmonic
+                                a''
+                                \tweak style #'harmonic
+                                b''
+                                \tweak style #'harmonic
+                                ef'''
+                            >16
+                            - \accent
+                            r8
+                            ]
+                            r8.
+                            r8
+                            \override Dots.staff-position = #2
+                            <
+                                \tweak style #'harmonic
+                                ef''
+                                \tweak style #'harmonic
+                                a''
+                                \tweak style #'harmonic
+                                b''
+                                \tweak style #'harmonic
+                                ef'''
+                            >8.
+                            :64
+                            (
+                              %! abjad.glissando(7)
+                            - \abjad-zero-padding-glissando
+                              %! abjad.glissando(7)
+                            \glissando
+                            - \tweak padding #12.5
+                            - \abjad-solid-line-with-arrow
+                            - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { MST } \hspace #0.5 }
+                            - \tweak bound-details.right.text \markup \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { MSP }
+                            \startTextSpanOne
+                            - \tweak padding #9.5
+                            - \abjad-dashed-line-with-hook
+                            - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { Rasg. } \hspace #0.5 }
+                            - \tweak bound-details.right.padding -2
+                            \startTextSpanTwo
+                            ~
+                              %! abjad.glissando(1)
+                            \hide NoteHead
+                              %! abjad.glissando(1)
+                            \override Accidental.stencil = ##f
+                              %! abjad.glissando(1)
+                            \override NoteColumn.glissando-skip = ##t
+                              %! abjad.glissando(1)
+                            \override NoteHead.no-ledgers = ##t
+                            <
+                                \tweak style #'harmonic
+                                ef''
+                                \tweak style #'harmonic
+                                a''
+                                \tweak style #'harmonic
+                                b''
+                                \tweak style #'harmonic
+                                ef'''
+                            >8
+                            :64
+                            ~
+                            <
+                                \tweak style #'harmonic-mixed
+                                ef''
+                                \tweak style #'harmonic-mixed
+                                a''
+                                \tweak style #'harmonic-mixed
+                                b''
+                                \tweak style #'harmonic-mixed
+                                ef'''
+                            >4.
+                            :32
+                            ~
+                            \afterGrace
+                            <
+                                \tweak style #'harmonic-mixed
+                                ef''
+                                \tweak style #'harmonic-mixed
+                                a''
+                                \tweak style #'harmonic-mixed
+                                b''
+                                \tweak style #'harmonic-mixed
+                                ef'''
+                            >4
+                            :32
+                            {
+                                \revert Dots.staff-position
+                                \once \override Flag.stroke-style = #"grace"
+                                  %! abjad.glissando(6)
+                                \revert Accidental.stencil
+                                  %! abjad.glissando(6)
+                                \revert NoteColumn.glissando-skip
+                                  %! abjad.glissando(6)
+                                \revert NoteHead.no-ledgers
+                                  %! abjad.glissando(6)
+                                \undo \hide NoteHead
+                                <d' g' b' e''>16
+                                :128
+                                - \open
+                                )
+                                \stopTextSpanOne
+                                \stopTextSpanTwo
+                            }
                         }
                     }
                 }
@@ -507,30 +1200,186 @@
                             \times 4/6
                             {
                                 r32
-                                c'32
+                                [
+                                \ottava 1
+                                <
+                                    \tweak style #'cross
+                                    a'''
+                                    \tweak style #'cross
+                                    b'''
+                                    \tweak style #'cross
+                                    ef''''
+                                >32
+                                - \accent
+                                - \stopped
+                                \pp
                                 r32
-                                c'32
+                                <
+                                    \tweak style #'cross
+                                    a'''
+                                    \tweak style #'cross
+                                    b'''
+                                    \tweak style #'cross
+                                    ef''''
+                                >32
+                                - \accent
+                                - \stopped
                                 r32
-                                c'32
+                                \set stemLeftBeamCount = 3
+                                \set stemRightBeamCount = 1
+                                <a''' b''' ef''''>32
+                                - \accent
                             }
                             \tweak text #tuplet-number::calc-fraction-text
                             \times 6/5
                             {
+                                \set stemLeftBeamCount = 1
+                                \set stemRightBeamCount = 3
                                 r32
-                                c'32
+                                <
+                                    \tweak style #'cross
+                                    a'''
+                                    \tweak style #'cross
+                                    b'''
+                                    \tweak style #'cross
+                                    ef''''
+                                >32
+                                - \accent
+                                - \stopped
                                 r32
-                                c'32
+                                <
+                                    \tweak style #'cross
+                                    a'''
+                                    \tweak style #'cross
+                                    b'''
+                                    \tweak style #'cross
+                                    ef''''
+                                >32
+                                - \accent
+                                - \stopped
+                                \set stemLeftBeamCount = 3
+                                \set stemRightBeamCount = 1
                                 r32
                             }
                             r16
+                            ]
                             r4
-                            r2..
-                            r8.
+                            r2
+                            \tweak text #tuplet-number::calc-fraction-text
+                            \times 8/7
+                            {
+                                r32
+                                [
+                                <
+                                    \tweak style #'cross
+                                    a'''
+                                    \tweak style #'cross
+                                    b'''
+                                    \tweak style #'cross
+                                    ef''''
+                                >32
+                                - \accent
+                                - \stopped
+                                r16
+                                <
+                                    \tweak style #'cross
+                                    a'''
+                                    \tweak style #'cross
+                                    b'''
+                                    \tweak style #'cross
+                                    ef''''
+                                >32
+                                - \accent
+                                - \stopped
+                                r16
+                                ]
+                            }
                             r8
                             r8.
                             r8
-                            r4.
-                            r4
+                            \override Dots.staff-position = #2
+                            <
+                                \tweak style #'cross
+                                a'''
+                                \tweak style #'cross
+                                b'''
+                                \tweak style #'cross
+                                ef''''
+                            >8.
+                            :64
+                            - \stopped
+                              %! abjad.glissando(7)
+                            - \abjad-zero-padding-glissando
+                              %! abjad.glissando(7)
+                            \glissando
+                            - \tweak padding #13.5
+                            - \abjad-dashed-line-with-hook
+                            - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { Bisbig. } \hspace #0.5 }
+                            - \tweak bound-details.right.padding -2
+                            \startTextSpanTwo
+                            - \tweak padding #16.5
+                            - \abjad-solid-line-with-arrow
+                            - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { Near the soundboard } \hspace #0.5 }
+                            - \tweak bound-details.right.text \markup \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { Near the neck }
+                            \startTextSpanOne
+                            _ (
+                            ~
+                              %! abjad.glissando(1)
+                            \hide NoteHead
+                              %! abjad.glissando(1)
+                            \override Accidental.stencil = ##f
+                              %! abjad.glissando(1)
+                            \override NoteColumn.glissando-skip = ##t
+                              %! abjad.glissando(1)
+                            \override NoteHead.no-ledgers = ##t
+                            <
+                                \tweak style #'cross
+                                a'''
+                                \tweak style #'cross
+                                b'''
+                                \tweak style #'cross
+                                ef''''
+                            >8
+                            :64
+                            ~
+                            <
+                                \tweak style #'cross
+                                a'''
+                                \tweak style #'cross
+                                b'''
+                                \tweak style #'cross
+                                ef''''
+                            >4.
+                            :32
+                            ~
+                            \afterGrace
+                            <
+                                \tweak style #'cross
+                                a'''
+                                \tweak style #'cross
+                                b'''
+                                \tweak style #'cross
+                                ef''''
+                            >4
+                            :32
+                            {
+                                \revert Dots.staff-position
+                                \once \override Flag.stroke-style = #"grace"
+                                  %! abjad.glissando(6)
+                                \revert Accidental.stencil
+                                  %! abjad.glissando(6)
+                                \revert NoteColumn.glissando-skip
+                                  %! abjad.glissando(6)
+                                \revert NoteHead.no-ledgers
+                                  %! abjad.glissando(6)
+                                \undo \hide NoteHead
+                                <a''' b''' ef''''>16
+                                :128
+                                )
+                                \stopTextSpanOne
+                                \stopTextSpanTwo
+                                \ottava 0
+                            }
                         }
                     }
                 }
@@ -558,29 +1407,167 @@
                                     \times 8/7
                                     {
                                         r64
-                                        c'64
+                                        [
+                                        \ottava 2
+                                        <
+                                            \tweak style #'cross
+                                            as''''
+                                            \tweak style #'cross
+                                            b''''
+                                            \tweak style #'cross
+                                            c'''''
+                                        >64
+                                        - \accent
+                                        - \stopped
+                                        \pp
                                         r32
-                                        c'64
+                                        <
+                                            \tweak style #'cross
+                                            as''''
+                                            \tweak style #'cross
+                                            b''''
+                                            \tweak style #'cross
+                                            c'''''
+                                        >64
+                                        - \accent
+                                        - \stopped
+                                        \set stemLeftBeamCount = 3
+                                        \set stemRightBeamCount = 1
                                         r32
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 6/7
                                     {
+                                        \set stemLeftBeamCount = 1
+                                        \set stemRightBeamCount = 3
                                         r32
-                                        c'32
+                                        <as'''' b'''' c'''''>32
+                                        - \accent
                                         r16
-                                        c'32
+                                        <
+                                            \tweak style #'cross
+                                            as''''
+                                            \tweak style #'cross
+                                            b''''
+                                            \tweak style #'cross
+                                            c'''''
+                                        >32
+                                        - \accent
+                                        - \stopped
+                                        \set stemLeftBeamCount = 2
+                                        \set stemRightBeamCount = 1
                                         r16
                                     }
                                     r16
+                                    ]
                                     r4
-                                    r2..
-                                    r8.
+                                    r2
+                                    \times 4/5
+                                    {
+                                        r16
+                                        [
+                                        <
+                                            \tweak style #'cross
+                                            as''''
+                                            \tweak style #'cross
+                                            b''''
+                                            \tweak style #'cross
+                                            c'''''
+                                        >16
+                                        - \accent
+                                        - \stopped
+                                        r16
+                                        <
+                                            \tweak style #'cross
+                                            as''''
+                                            \tweak style #'cross
+                                            b''''
+                                            \tweak style #'cross
+                                            c'''''
+                                        >16
+                                        - \accent
+                                        - \stopped
+                                        r16
+                                        ]
+                                    }
                                     r8
                                     r8.
                                     r8
-                                    r4.
-                                    r4
+                                    \override Dots.staff-position = #2
+                                    <
+                                        \tweak style #'cross
+                                        as''''
+                                        \tweak style #'cross
+                                        b''''
+                                        \tweak style #'cross
+                                        c'''''
+                                    >8.
+                                    :64
+                                    - \stopped
+                                    \arpeggio
+                                      %! abjad.glissando(7)
+                                    - \abjad-zero-padding-glissando
+                                      %! abjad.glissando(7)
+                                    \glissando
+                                    \sustainOn
+                                    _ (
+                                    ~
+                                      %! abjad.glissando(1)
+                                    \hide NoteHead
+                                      %! abjad.glissando(1)
+                                    \override Accidental.stencil = ##f
+                                      %! abjad.glissando(1)
+                                    \override NoteColumn.glissando-skip = ##t
+                                      %! abjad.glissando(1)
+                                    \override NoteHead.no-ledgers = ##t
+                                    <
+                                        \tweak style #'cross
+                                        as''''
+                                        \tweak style #'cross
+                                        b''''
+                                        \tweak style #'cross
+                                        c'''''
+                                    >8
+                                    :64
+                                    ~
+                                    <
+                                        \tweak style #'cross
+                                        as''''
+                                        \tweak style #'cross
+                                        b''''
+                                        \tweak style #'cross
+                                        c'''''
+                                    >4.
+                                    :32
+                                    ~
+                                    \afterGrace
+                                    <
+                                        \tweak style #'cross
+                                        as''''
+                                        \tweak style #'cross
+                                        b''''
+                                        \tweak style #'cross
+                                        c'''''
+                                    >4
+                                    :32
+                                    {
+                                        \revert Dots.staff-position
+                                        \once \override Flag.stroke-style = #"grace"
+                                          %! abjad.glissando(6)
+                                        \revert Accidental.stencil
+                                          %! abjad.glissando(6)
+                                        \revert NoteColumn.glissando-skip
+                                          %! abjad.glissando(6)
+                                        \revert NoteHead.no-ledgers
+                                          %! abjad.glissando(6)
+                                        \undo \hide NoteHead
+                                        <a''! bf''! b''!>16
+                                        :128
+                                        \arpeggio
+                                        )
+                                        \sustainOff
+                                        \ottava 0
+                                    }
                                 }
                             }
                         }
@@ -625,85 +1612,1168 @@
                                       %! +SCORE
                                     \set Staff.shortInstrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book Italic") { Vn. }
                                     r32
-                                    c'16.
+                                    [
+                                    ef'''16.
+                                    \p
+                                    ^ \markup {
+                                                    \hspace #-2.2
+                                                    \score {
+                                                        \new Staff \with {
+                                                          \remove "Time_signature_engraver"
+                                                        }
+                                                        {
+                                                            \clef "percussion"
+                                                            \override Staff.Clef.stencil = #ly:text-interface::print
+                                                            \override Staff.Clef.text = \vibrato-clef
+                                                            \override Staff.Clef.X-extent = ##f
+                                                            \override Staff.StaffSymbol.line-positions = #'(4.75 0 -4.75)
+                                                            \override Staff.StaffSymbol.line-count = #3
+                                                            \override Staff.NoteHead.transparent = ##t
+                                                            \override Staff.Stem.stencil = ##f
+                                                            \override Staff.Flag.stencil = ##f
+                                                            \override Staff.Dots.stencil = ##f
+                                                            \override Staff.TupletBracket.stencil = ##f
+                                                            \override Staff.TupletNumber.stencil = ##f
+                                                            \fancy-gliss
+                                       #'(
+                                          (0 0 0.5 5 1 0)
+                                          (1 0 1.5 -5 2 0)
+                                          (2 0 2.5 4 3 0)
+                                          (3 0 3.5 -4 4 0)
+                                          (4 0 4.5 2 5 0)
+                                          (5 0 5.5 -2 6 0)
+                                          (6 0 6.5 4 7 0)
+                                          (7 0 7.5 -4 8 0)
+                                          (8 0 8.5 2 9 0)
+                                          (9 0 9.5 -2 10 0)
+                                          (10 0 10.5 1 11 0)
+                                          (11 0 11.5 -1 12 0)
+                                     )
+                                     #-2
+                                                            \tweak text #tuplet-number::calc-fraction-text
+                                    \times 1/1
+                                    {
+                                        \once \override Dots.staff-position = #2
+                                        \afterGrace
+                                        c'16.
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        {
+                                            \once \override Accidental.stencil = ##f
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.transparent = ##t
+                                            \hide NoteHead
+                                            \override Accidental.stencil = ##f
+                                            \override NoteColumn.glissando-skip = ##t
+                                            \override NoteHead.no-ledgers = ##t
+                                            \revert Accidental.stencil
+                                            \revert NoteColumn.glissando-skip
+                                            \revert NoteHead.no-ledgers
+                                            \undo \hide NoteHead
+                                            c'16
+                                        }
+                                    }
+                                                        }
+                                                        \layout {
+                                                          ragged-right = ##t
+                                                          indent = 0\cm
+                                                        }
+                                                      }
+                                                    }
+                                    ]
                                     r32
-                                    c'16.
+                                    [
+                                    ef'''16.
+                                    ^ \markup {
+                                                    \hspace #-2.2
+                                                    \score {
+                                                        \new Staff \with {
+                                                          \remove "Time_signature_engraver"
+                                                        }
+                                                        {
+                                                            \clef "percussion"
+                                                            \override Staff.Clef.stencil = #ly:text-interface::print
+                                                            \override Staff.Clef.text = \vibrato-clef
+                                                            \override Staff.Clef.X-extent = ##f
+                                                            \override Staff.StaffSymbol.line-positions = #'(4.75 0 -4.75)
+                                                            \override Staff.StaffSymbol.line-count = #3
+                                                            \override Staff.NoteHead.transparent = ##t
+                                                            \override Staff.Stem.stencil = ##f
+                                                            \override Staff.Flag.stencil = ##f
+                                                            \override Staff.Dots.stencil = ##f
+                                                            \override Staff.TupletBracket.stencil = ##f
+                                                            \override Staff.TupletNumber.stencil = ##f
+                                                            \fancy-gliss
+                                       #'(
+                                          (0 0 0.5 2 1 0)
+                                          (1 0 1.5 -2 2 0)
+                                          (2 0 2.5 3 3 0)
+                                          (3 0 3.5 -3 4 0)
+                                          (4 0 4.5 5 5 0)
+                                          (5 0 5.5 -5 6 0)
+                                          (6 0 6.5 4 7 0)
+                                          (7 0 7.5 -4 8 0)
+                                     )
+                                     #-2
+                                                            \tweak text #tuplet-number::calc-fraction-text
+                                    \times 1/1
+                                    {
+                                        \once \override Dots.staff-position = #2
+                                        \afterGrace
+                                        c'16.
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        {
+                                            \once \override Accidental.stencil = ##f
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.transparent = ##t
+                                            \hide NoteHead
+                                            \override Accidental.stencil = ##f
+                                            \override NoteColumn.glissando-skip = ##t
+                                            \override NoteHead.no-ledgers = ##t
+                                            \revert Accidental.stencil
+                                            \revert NoteColumn.glissando-skip
+                                            \revert NoteHead.no-ledgers
+                                            \undo \hide NoteHead
+                                            c'16
+                                        }
+                                    }
+                                                        }
+                                                        \layout {
+                                                          ragged-right = ##t
+                                                          indent = 0\cm
+                                                        }
+                                                      }
+                                                    }
+                                    ]
                                     r32
-                                    c'16.
+                                    [
+                                    ef'''16.
+                                    ^ \markup {
+                                                    \hspace #-2.2
+                                                    \score {
+                                                        \new Staff \with {
+                                                          \remove "Time_signature_engraver"
+                                                        }
+                                                        {
+                                                            \clef "percussion"
+                                                            \override Staff.Clef.stencil = #ly:text-interface::print
+                                                            \override Staff.Clef.text = \vibrato-clef
+                                                            \override Staff.Clef.X-extent = ##f
+                                                            \override Staff.StaffSymbol.line-positions = #'(4.75 0 -4.75)
+                                                            \override Staff.StaffSymbol.line-count = #3
+                                                            \override Staff.NoteHead.transparent = ##t
+                                                            \override Staff.Stem.stencil = ##f
+                                                            \override Staff.Flag.stencil = ##f
+                                                            \override Staff.Dots.stencil = ##f
+                                                            \override Staff.TupletBracket.stencil = ##f
+                                                            \override Staff.TupletNumber.stencil = ##f
+                                                            \fancy-gliss
+                                       #'(
+                                          (0 0 0.5 2 1 0)
+                                          (1 0 1.5 -2 2 0)
+                                          (2 0 2.5 4 3 0)
+                                          (3 0 3.5 -4 4 0)
+                                     )
+                                     #-2
+                                                            \tweak text #tuplet-number::calc-fraction-text
+                                    \times 1/1
+                                    {
+                                        \once \override Dots.staff-position = #2
+                                        \afterGrace
+                                        c'16.
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        {
+                                            \once \override Accidental.stencil = ##f
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.transparent = ##t
+                                            \hide NoteHead
+                                            \override Accidental.stencil = ##f
+                                            \override NoteColumn.glissando-skip = ##t
+                                            \override NoteHead.no-ledgers = ##t
+                                            \revert Accidental.stencil
+                                            \revert NoteColumn.glissando-skip
+                                            \revert NoteHead.no-ledgers
+                                            \undo \hide NoteHead
+                                            c'16
+                                        }
+                                    }
+                                                        }
+                                                        \layout {
+                                                          ragged-right = ##t
+                                                          indent = 0\cm
+                                                        }
+                                                      }
+                                                    }
+                                    ]
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 5/4
                                     {
                                         r16
-                                        c'8.
+                                        [
+                                        ef'''8.
+                                        ^ \markup {
+                                                        \hspace #-2.2
+                                                        \score {
+                                                            \new Staff \with {
+                                                              \remove "Time_signature_engraver"
+                                                            }
+                                                            {
+                                                                \clef "percussion"
+                                                                \override Staff.Clef.stencil = #ly:text-interface::print
+                                                                \override Staff.Clef.text = \vibrato-clef
+                                                                \override Staff.Clef.X-extent = ##f
+                                                                \override Staff.StaffSymbol.line-positions = #'(4.75 0 -4.75)
+                                                                \override Staff.StaffSymbol.line-count = #3
+                                                                \override Staff.NoteHead.transparent = ##t
+                                                                \override Staff.Stem.stencil = ##f
+                                                                \override Staff.Flag.stencil = ##f
+                                                                \override Staff.Dots.stencil = ##f
+                                                                \override Staff.TupletBracket.stencil = ##f
+                                                                \override Staff.TupletNumber.stencil = ##f
+                                                                \fancy-gliss
+                                           #'(
+                                              (0 0 0.5 2 1 0)
+                                              (1 0 1.5 -2 2 0)
+                                              (2 0 2.5 1 3 0)
+                                              (3 0 3.5 -1 4 0)
+                                              (4 0 4.5 2 5 0)
+                                              (5 0 5.5 -2 6 0)
+                                              (6 0 6.5 3 7 0)
+                                              (7 0 7.5 -3 8 0)
+                                         )
+                                         #-2
+                                                                \tweak text #tuplet-number::calc-fraction-text
+                                        \times 1/1
+                                        {
+                                            \once \override Dots.staff-position = #2
+                                            \afterGrace
+                                            c'8...
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                \hide NoteHead
+                                                \override Accidental.stencil = ##f
+                                                \override NoteColumn.glissando-skip = ##t
+                                                \override NoteHead.no-ledgers = ##t
+                                                \revert Accidental.stencil
+                                                \revert NoteColumn.glissando-skip
+                                                \revert NoteHead.no-ledgers
+                                                \undo \hide NoteHead
+                                                c'16
+                                            }
+                                        }
+                                                            }
+                                                            \layout {
+                                                              ragged-right = ##t
+                                                              indent = 0\cm
+                                                            }
+                                                          }
+                                                        }
+                                        ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 5/4
                                     {
                                         r16
-                                        c'8.
+                                        [
+                                        ef'''8.
+                                        ^ \markup {
+                                                        \hspace #-2.2
+                                                        \score {
+                                                            \new Staff \with {
+                                                              \remove "Time_signature_engraver"
+                                                            }
+                                                            {
+                                                                \clef "percussion"
+                                                                \override Staff.Clef.stencil = #ly:text-interface::print
+                                                                \override Staff.Clef.text = \vibrato-clef
+                                                                \override Staff.Clef.X-extent = ##f
+                                                                \override Staff.StaffSymbol.line-positions = #'(4.75 0 -4.75)
+                                                                \override Staff.StaffSymbol.line-count = #3
+                                                                \override Staff.NoteHead.transparent = ##t
+                                                                \override Staff.Stem.stencil = ##f
+                                                                \override Staff.Flag.stencil = ##f
+                                                                \override Staff.Dots.stencil = ##f
+                                                                \override Staff.TupletBracket.stencil = ##f
+                                                                \override Staff.TupletNumber.stencil = ##f
+                                                                \fancy-gliss
+                                           #'(
+                                              (0 0 0.5 5 1 0)
+                                              (1 0 1.5 -5 2 0)
+                                              (2 0 2.5 4 3 0)
+                                              (3 0 3.5 -4 4 0)
+                                              (4 0 4.5 2 5 0)
+                                              (5 0 5.5 -2 6 0)
+                                              (6 0 6.5 4 7 0)
+                                              (7 0 7.5 -4 8 0)
+                                              (8 0 8.5 2 9 0)
+                                              (9 0 9.5 -2 10 0)
+                                              (10 0 10.5 1 11 0)
+                                              (11 0 11.5 -1 12 0)
+                                              (12 0 12.5 2 13 0)
+                                              (13 0 13.5 -2 14 0)
+                                              (14 0 14.5 3 15 0)
+                                              (15 0 15.5 -3 16 0)
+                                         )
+                                         #-2
+                                                                \tweak text #tuplet-number::calc-fraction-text
+                                        \times 1/1
+                                        {
+                                            \once \override Dots.staff-position = #2
+                                            \afterGrace
+                                            c'8...
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                \hide NoteHead
+                                                \override Accidental.stencil = ##f
+                                                \override NoteColumn.glissando-skip = ##t
+                                                \override NoteHead.no-ledgers = ##t
+                                                \revert Accidental.stencil
+                                                \revert NoteColumn.glissando-skip
+                                                \revert NoteHead.no-ledgers
+                                                \undo \hide NoteHead
+                                                c'16
+                                            }
+                                        }
+                                                            }
+                                                            \layout {
+                                                              ragged-right = ##t
+                                                              indent = 0\cm
+                                                            }
+                                                          }
+                                                        }
+                                        ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 3/4
                                     {
                                         r16
-                                        c'8.
+                                        [
+                                        eqf'''8.
+                                        ^ \markup {
+                                                        \hspace #-2.2
+                                                        \score {
+                                                            \new Staff \with {
+                                                              \remove "Time_signature_engraver"
+                                                            }
+                                                            {
+                                                                \clef "percussion"
+                                                                \override Staff.Clef.stencil = #ly:text-interface::print
+                                                                \override Staff.Clef.text = \vibrato-clef
+                                                                \override Staff.Clef.X-extent = ##f
+                                                                \override Staff.StaffSymbol.line-positions = #'(4.75 0 -4.75)
+                                                                \override Staff.StaffSymbol.line-count = #3
+                                                                \override Staff.NoteHead.transparent = ##t
+                                                                \override Staff.Stem.stencil = ##f
+                                                                \override Staff.Flag.stencil = ##f
+                                                                \override Staff.Dots.stencil = ##f
+                                                                \override Staff.TupletBracket.stencil = ##f
+                                                                \override Staff.TupletNumber.stencil = ##f
+                                                                \fancy-gliss
+                                           #'(
+                                              (0 0 0.5 5 1 0)
+                                              (1 0 1.5 -5 2 0)
+                                              (2 0 2.5 4 3 0)
+                                              (3 0 3.5 -4 4 0)
+                                              (4 0 4.5 2 5 0)
+                                              (5 0 5.5 -2 6 0)
+                                              (6 0 6.5 4 7 0)
+                                              (7 0 7.5 -4 8 0)
+                                         )
+                                         #-2
+                                                                \tweak text #tuplet-number::calc-fraction-text
+                                        \times 3/4
+                                        {
+                                            \once \override Dots.staff-position = #2
+                                            \afterGrace
+                                            c'8.
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                \hide NoteHead
+                                                \override Accidental.stencil = ##f
+                                                \override NoteColumn.glissando-skip = ##t
+                                                \override NoteHead.no-ledgers = ##t
+                                                \revert Accidental.stencil
+                                                \revert NoteColumn.glissando-skip
+                                                \revert NoteHead.no-ledgers
+                                                \undo \hide NoteHead
+                                                c'16
+                                            }
+                                        }
+                                                            }
+                                                            \layout {
+                                                              ragged-right = ##t
+                                                              indent = 0\cm
+                                                            }
+                                                          }
+                                                        }
+                                        ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 3/4
                                     {
                                         r16
-                                        c'8.
+                                        [
+                                        d'''8.
+                                        ^ \markup {
+                                                        \hspace #-2.2
+                                                        \score {
+                                                            \new Staff \with {
+                                                              \remove "Time_signature_engraver"
+                                                            }
+                                                            {
+                                                                \clef "percussion"
+                                                                \override Staff.Clef.stencil = #ly:text-interface::print
+                                                                \override Staff.Clef.text = \vibrato-clef
+                                                                \override Staff.Clef.X-extent = ##f
+                                                                \override Staff.StaffSymbol.line-positions = #'(4.75 0 -4.75)
+                                                                \override Staff.StaffSymbol.line-count = #3
+                                                                \override Staff.NoteHead.transparent = ##t
+                                                                \override Staff.Stem.stencil = ##f
+                                                                \override Staff.Flag.stencil = ##f
+                                                                \override Staff.Dots.stencil = ##f
+                                                                \override Staff.TupletBracket.stencil = ##f
+                                                                \override Staff.TupletNumber.stencil = ##f
+                                                                \fancy-gliss
+                                           #'(
+                                              (0 0 0.5 2 1 0)
+                                              (1 0 1.5 -2 2 0)
+                                              (2 0 2.5 1 3 0)
+                                              (3 0 3.5 -1 4 0)
+                                              (4 0 4.5 2 5 0)
+                                              (5 0 5.5 -2 6 0)
+                                              (6 0 6.5 3 7 0)
+                                              (7 0 7.5 -3 8 0)
+                                              (8 0 8.5 5 9 0)
+                                              (9 0 9.5 -5 10 0)
+                                              (10 0 10.5 4 11 0)
+                                              (11 0 11.5 -4 12 0)
+                                              (12 0 12.5 2 13 0)
+                                              (13 0 13.5 -2 14 0)
+                                              (14 0 14.5 4 15 0)
+                                              (15 0 15.5 -4 16 0)
+                                         )
+                                         #-2
+                                                                \tweak text #tuplet-number::calc-fraction-text
+                                        \times 3/4
+                                        {
+                                            \once \override Dots.staff-position = #2
+                                            \afterGrace
+                                            c'8.
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                \hide NoteHead
+                                                \override Accidental.stencil = ##f
+                                                \override NoteColumn.glissando-skip = ##t
+                                                \override NoteHead.no-ledgers = ##t
+                                                \revert Accidental.stencil
+                                                \revert NoteColumn.glissando-skip
+                                                \revert NoteHead.no-ledgers
+                                                \undo \hide NoteHead
+                                                c'16
+                                            }
+                                        }
+                                                            }
+                                                            \layout {
+                                                              ragged-right = ##t
+                                                              indent = 0\cm
+                                                            }
+                                                          }
+                                                        }
+                                        ]
                                     }
                                     r32
-                                    c'16.
+                                    [
+                                    ef'''16.
+                                    ^ \markup {
+                                                    \hspace #-2.2
+                                                    \score {
+                                                        \new Staff \with {
+                                                          \remove "Time_signature_engraver"
+                                                        }
+                                                        {
+                                                            \clef "percussion"
+                                                            \override Staff.Clef.stencil = #ly:text-interface::print
+                                                            \override Staff.Clef.text = \vibrato-clef
+                                                            \override Staff.Clef.X-extent = ##f
+                                                            \override Staff.StaffSymbol.line-positions = #'(4.75 0 -4.75)
+                                                            \override Staff.StaffSymbol.line-count = #3
+                                                            \override Staff.NoteHead.transparent = ##t
+                                                            \override Staff.Stem.stencil = ##f
+                                                            \override Staff.Flag.stencil = ##f
+                                                            \override Staff.Dots.stencil = ##f
+                                                            \override Staff.TupletBracket.stencil = ##f
+                                                            \override Staff.TupletNumber.stencil = ##f
+                                                            \fancy-gliss
+                                       #'(
+                                          (0 0 0.5 5 1 0)
+                                          (1 0 1.5 -5 2 0)
+                                          (2 0 2.5 4 3 0)
+                                          (3 0 3.5 -4 4 0)
+                                          (4 0 4.5 2 5 0)
+                                          (5 0 5.5 -2 6 0)
+                                     )
+                                     #-2
+                                                            \tweak text #tuplet-number::calc-fraction-text
+                                    \times 1/1
+                                    {
+                                        \once \override Dots.staff-position = #2
+                                        \afterGrace
+                                        c'16.
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        {
+                                            \once \override Accidental.stencil = ##f
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.transparent = ##t
+                                            \hide NoteHead
+                                            \override Accidental.stencil = ##f
+                                            \override NoteColumn.glissando-skip = ##t
+                                            \override NoteHead.no-ledgers = ##t
+                                            \revert Accidental.stencil
+                                            \revert NoteColumn.glissando-skip
+                                            \revert NoteHead.no-ledgers
+                                            \undo \hide NoteHead
+                                            c'16
+                                        }
+                                    }
+                                                        }
+                                                        \layout {
+                                                          ragged-right = ##t
+                                                          indent = 0\cm
+                                                        }
+                                                      }
+                                                    }
+                                    ]
                                     r32
-                                    c'16.
+                                    [
+                                    df'''16.
+                                    ^ \markup {
+                                                    \hspace #-2.2
+                                                    \score {
+                                                        \new Staff \with {
+                                                          \remove "Time_signature_engraver"
+                                                        }
+                                                        {
+                                                            \clef "percussion"
+                                                            \override Staff.Clef.stencil = #ly:text-interface::print
+                                                            \override Staff.Clef.text = \vibrato-clef
+                                                            \override Staff.Clef.X-extent = ##f
+                                                            \override Staff.StaffSymbol.line-positions = #'(4.75 0 -4.75)
+                                                            \override Staff.StaffSymbol.line-count = #3
+                                                            \override Staff.NoteHead.transparent = ##t
+                                                            \override Staff.Stem.stencil = ##f
+                                                            \override Staff.Flag.stencil = ##f
+                                                            \override Staff.Dots.stencil = ##f
+                                                            \override Staff.TupletBracket.stencil = ##f
+                                                            \override Staff.TupletNumber.stencil = ##f
+                                                            \fancy-gliss
+                                       #'(
+                                          (0 0 0.5 4 1 0)
+                                          (1 0 1.5 -4 2 0)
+                                          (2 0 2.5 2 3 0)
+                                          (3 0 3.5 -2 4 0)
+                                     )
+                                     #-2
+                                                            \tweak text #tuplet-number::calc-fraction-text
+                                    \times 1/1
+                                    {
+                                        \once \override Dots.staff-position = #2
+                                        \afterGrace
+                                        c'16.
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        {
+                                            \once \override Accidental.stencil = ##f
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.transparent = ##t
+                                            \hide NoteHead
+                                            \override Accidental.stencil = ##f
+                                            \override NoteColumn.glissando-skip = ##t
+                                            \override NoteHead.no-ledgers = ##t
+                                            \revert Accidental.stencil
+                                            \revert NoteColumn.glissando-skip
+                                            \revert NoteHead.no-ledgers
+                                            \undo \hide NoteHead
+                                            c'16
+                                        }
+                                    }
+                                                        }
+                                                        \layout {
+                                                          ragged-right = ##t
+                                                          indent = 0\cm
+                                                        }
+                                                      }
+                                                    }
+                                    ]
                                     r32
-                                    c'32
+                                    [
+                                    \big-half-harmonic
+                                    f'''32
+                                    - \accent
+                                    - \tweak padding #9
+                                    - \abjad-dashed-line-with-hook
+                                    - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { Pizz. } \hspace #0.5 }
+                                    - \tweak bound-details.right.padding -4.5
+                                    \startTextSpan
                                     r32
-                                    c'32
+                                    \big-half-harmonic
+                                    cqs'''32
+                                    - \accent
+                                    ]
                                     r16
-                                    c'16
+                                    [
+                                    \big-half-harmonic
+                                    ef'''16
+                                    - \accent
+                                    ]
                                     r16.
-                                    c'32
+                                    [
+                                    \big-half-harmonic
+                                    dqs'''32
+                                    - \accent
+                                    ]
                                     ~
-                                    c'16
+                                    \big-half-harmonic
+                                    dqs'''16
+                                    [
                                     r16
+                                    ]
                                     r32
-                                    c'16.
+                                    [
+                                    \big-half-harmonic
+                                    aqf''16.
+                                    - \accent
+                                    \stopTextSpan
+                                    ]
                                     \times 2/3
                                     {
                                         r8
-                                        c'4
+                                        cqs''4
+                                        ^ \markup {
+                                                        \hspace #-2.2
+                                                        \score {
+                                                            \new Staff \with {
+                                                              \remove "Time_signature_engraver"
+                                                            }
+                                                            {
+                                                                \clef "percussion"
+                                                                \override Staff.Clef.stencil = #ly:text-interface::print
+                                                                \override Staff.Clef.text = \vibrato-clef
+                                                                \override Staff.Clef.X-extent = ##f
+                                                                \override Staff.StaffSymbol.line-positions = #'(4.75 0 -4.75)
+                                                                \override Staff.StaffSymbol.line-count = #3
+                                                                \override Staff.NoteHead.transparent = ##t
+                                                                \override Staff.Stem.stencil = ##f
+                                                                \override Staff.Flag.stencil = ##f
+                                                                \override Staff.Dots.stencil = ##f
+                                                                \override Staff.TupletBracket.stencil = ##f
+                                                                \override Staff.TupletNumber.stencil = ##f
+                                                                \fancy-gliss
+                                           #'(
+                                              (0 0 0.5 2 1 0)
+                                              (1 0 1.5 -2 2 0)
+                                              (2 0 2.5 1 3 0)
+                                              (3 0 3.5 -1 4 0)
+                                              (4 0 4.5 2 5 0)
+                                              (5 0 5.5 -2 6 0)
+                                              (6 0 6.5 3 7 0)
+                                              (7 0 7.5 -3 8 0)
+                                              (8 0 8.5 5 9 0)
+                                              (9 0 9.5 -5 10 0)
+                                              (10 0 10.5 4 11 0)
+                                              (11 0 11.5 -4 12 0)
+                                              (12 0 12.5 2 13 0)
+                                              (13 0 13.5 -2 14 0)
+                                              (14 0 14.5 4 15 0)
+                                              (15 0 15.5 -4 16 0)
+                                              (16 0 16.5 2 17 0)
+                                              (17 0 17.5 -2 18 0)
+                                              (18 0 18.5 1 19 0)
+                                              (19 0 19.5 -1 20 0)
+                                              (20 0 20.5 2 21 0)
+                                              (21 0 21.5 -2 22 0)
+                                              (22 0 22.5 3 23 0)
+                                              (23 0 23.5 -3 24 0)
+                                         )
+                                         #-2
+                                                                \tweak edge-height #'(0.7 . 0)
+                                        \times 2/3
+                                        {
+                                            \once \override Dots.staff-position = #2
+                                            \afterGrace
+                                            c'4
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                \hide NoteHead
+                                                \override Accidental.stencil = ##f
+                                                \override NoteColumn.glissando-skip = ##t
+                                                \override NoteHead.no-ledgers = ##t
+                                                \revert Accidental.stencil
+                                                \revert NoteColumn.glissando-skip
+                                                \revert NoteHead.no-ledgers
+                                                \undo \hide NoteHead
+                                                c'16
+                                            }
+                                        }
+                                                            }
+                                                            \layout {
+                                                              ragged-right = ##t
+                                                              indent = 0\cm
+                                                            }
+                                                          }
+                                                        }
                                     }
                                     r16
-                                    c'16
+                                    [
+                                    bqf'16
+                                    ^ \markup {
+                                                    \hspace #-2.2
+                                                    \score {
+                                                        \new Staff \with {
+                                                          \remove "Time_signature_engraver"
+                                                        }
+                                                        {
+                                                            \clef "percussion"
+                                                            \override Staff.Clef.stencil = #ly:text-interface::print
+                                                            \override Staff.Clef.text = \vibrato-clef
+                                                            \override Staff.Clef.X-extent = ##f
+                                                            \override Staff.StaffSymbol.line-positions = #'(4.75 0 -4.75)
+                                                            \override Staff.StaffSymbol.line-count = #3
+                                                            \override Staff.NoteHead.transparent = ##t
+                                                            \override Staff.Stem.stencil = ##f
+                                                            \override Staff.Flag.stencil = ##f
+                                                            \override Staff.Dots.stencil = ##f
+                                                            \override Staff.TupletBracket.stencil = ##f
+                                                            \override Staff.TupletNumber.stencil = ##f
+                                                            \fancy-gliss
+                                       #'(
+                                          (0 0 0.5 5 1 0)
+                                          (1 0 1.5 -5 2 0)
+                                          (2 0 2.5 4 3 0)
+                                          (3 0 3.5 -4 4 0)
+                                          (4 0 4.5 2 5 0)
+                                          (5 0 5.5 -2 6 0)
+                                          (6 0 6.5 4 7 0)
+                                          (7 0 7.5 -4 8 0)
+                                          (8 0 8.5 2 9 0)
+                                          (9 0 9.5 -2 10 0)
+                                          (10 0 10.5 1 11 0)
+                                          (11 0 11.5 -1 12 0)
+                                     )
+                                     #-2
+                                                            \tweak text #tuplet-number::calc-fraction-text
+                                    \times 1/1
+                                    {
+                                        \once \override Dots.staff-position = #2
+                                        \afterGrace
+                                        c'8
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        {
+                                            \once \override Accidental.stencil = ##f
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.transparent = ##t
+                                            \hide NoteHead
+                                            \override Accidental.stencil = ##f
+                                            \override NoteColumn.glissando-skip = ##t
+                                            \override NoteHead.no-ledgers = ##t
+                                            \revert Accidental.stencil
+                                            \revert NoteColumn.glissando-skip
+                                            \revert NoteHead.no-ledgers
+                                            \undo \hide NoteHead
+                                            c'16
+                                        }
+                                    }
+                                                        }
+                                                        \layout {
+                                                          ragged-right = ##t
+                                                          indent = 0\cm
+                                                        }
+                                                      }
+                                                    }
                                     ~
-                                    c'16
+                                    bqf'16
                                     r16
-                                    c'8
+                                    d''8
+                                    ^ \markup {
+                                                    \hspace #-2.2
+                                                    \score {
+                                                        \new Staff \with {
+                                                          \remove "Time_signature_engraver"
+                                                        }
+                                                        {
+                                                            \clef "percussion"
+                                                            \override Staff.Clef.stencil = #ly:text-interface::print
+                                                            \override Staff.Clef.text = \vibrato-clef
+                                                            \override Staff.Clef.X-extent = ##f
+                                                            \override Staff.StaffSymbol.line-positions = #'(4.75 0 -4.75)
+                                                            \override Staff.StaffSymbol.line-count = #3
+                                                            \override Staff.NoteHead.transparent = ##t
+                                                            \override Staff.Stem.stencil = ##f
+                                                            \override Staff.Flag.stencil = ##f
+                                                            \override Staff.Dots.stencil = ##f
+                                                            \override Staff.TupletBracket.stencil = ##f
+                                                            \override Staff.TupletNumber.stencil = ##f
+                                                            \fancy-gliss
+                                       #'(
+                                          (0 0 0.5 2 1 0)
+                                          (1 0 1.5 -2 2 0)
+                                          (2 0 2.5 3 3 0)
+                                          (3 0 3.5 -3 4 0)
+                                          (4 0 4.5 5 5 0)
+                                          (5 0 5.5 -5 6 0)
+                                          (6 0 6.5 4 7 0)
+                                          (7 0 7.5 -4 8 0)
+                                          (8 0 8.5 2 9 0)
+                                          (9 0 9.5 -2 10 0)
+                                          (10 0 10.5 4 11 0)
+                                          (11 0 11.5 -4 12 0)
+                                          (12 0 12.5 2 13 0)
+                                          (13 0 13.5 -2 14 0)
+                                          (14 0 14.5 1 15 0)
+                                          (15 0 15.5 -1 16 0)
+                                          (16 0 16.5 2 17 0)
+                                          (17 0 17.5 -2 18 0)
+                                          (18 0 18.5 3 19 0)
+                                          (19 0 19.5 -3 20 0)
+                                          (20 0 20.5 5 21 0)
+                                          (21 0 21.5 -5 22 0)
+                                          (22 0 22.5 4 23 0)
+                                          (23 0 23.5 -4 24 0)
+                                     )
+                                     #-2
+                                                            \tweak text #tuplet-number::calc-fraction-text
+                                    \times 1/1
+                                    {
+                                        \once \override Dots.staff-position = #2
+                                        \afterGrace
+                                        c'8
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        {
+                                            \once \override Accidental.stencil = ##f
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.transparent = ##t
+                                            \hide NoteHead
+                                            \override Accidental.stencil = ##f
+                                            \override NoteColumn.glissando-skip = ##t
+                                            \override NoteHead.no-ledgers = ##t
+                                            \revert Accidental.stencil
+                                            \revert NoteColumn.glissando-skip
+                                            \revert NoteHead.no-ledgers
+                                            \undo \hide NoteHead
+                                            c'16
+                                        }
+                                    }
+                                                        }
+                                                        \layout {
+                                                          ragged-right = ##t
+                                                          indent = 0\cm
+                                                        }
+                                                      }
+                                                    }
+                                    ]
+                                    \<
                                     \times 2/3
                                     {
                                         r8
-                                        c'4
+                                        aqf'4
+                                        ^ \markup {
+                                                        \hspace #-2.2
+                                                        \score {
+                                                            \new Staff \with {
+                                                              \remove "Time_signature_engraver"
+                                                            }
+                                                            {
+                                                                \clef "percussion"
+                                                                \override Staff.Clef.stencil = #ly:text-interface::print
+                                                                \override Staff.Clef.text = \vibrato-clef
+                                                                \override Staff.Clef.X-extent = ##f
+                                                                \override Staff.StaffSymbol.line-positions = #'(4.75 0 -4.75)
+                                                                \override Staff.StaffSymbol.line-count = #3
+                                                                \override Staff.NoteHead.transparent = ##t
+                                                                \override Staff.Stem.stencil = ##f
+                                                                \override Staff.Flag.stencil = ##f
+                                                                \override Staff.Dots.stencil = ##f
+                                                                \override Staff.TupletBracket.stencil = ##f
+                                                                \override Staff.TupletNumber.stencil = ##f
+                                                                \fancy-gliss
+                                           #'(
+                                              (0 0 0.5 2 1 0)
+                                              (1 0 1.5 -2 2 0)
+                                              (2 0 2.5 4 3 0)
+                                              (3 0 3.5 -4 4 0)
+                                              (4 0 4.5 2 5 0)
+                                              (5 0 5.5 -2 6 0)
+                                              (6 0 6.5 1 7 0)
+                                              (7 0 7.5 -1 8 0)
+                                              (8 0 8.5 2 9 0)
+                                              (9 0 9.5 -2 10 0)
+                                              (10 0 10.5 3 11 0)
+                                              (11 0 11.5 -3 12 0)
+                                              (12 0 12.5 5 13 0)
+                                              (13 0 13.5 -5 14 0)
+                                              (14 0 14.5 4 15 0)
+                                              (15 0 15.5 -4 16 0)
+                                              (16 0 16.5 2 17 0)
+                                              (17 0 17.5 -2 18 0)
+                                              (18 0 18.5 4 19 0)
+                                              (19 0 19.5 -4 20 0)
+                                              (20 0 20.5 2 21 0)
+                                              (21 0 21.5 -2 22 0)
+                                              (22 0 22.5 1 23 0)
+                                              (23 0 23.5 -1 24 0)
+                                              (24 0 24.5 2 25 0)
+                                              (25 0 25.5 -2 26 0)
+                                              (26 0 26.5 3 27 0)
+                                              (27 0 27.5 -3 28 0)
+                                              (28 0 28.5 5 29 0)
+                                              (29 0 29.5 -5 30 0)
+                                         )
+                                         #-2
+                                                                \tweak edge-height #'(0.7 . 0)
+                                        \times 2/3
+                                        {
+                                            \once \override Dots.staff-position = #2
+                                            \afterGrace
+                                            c'4
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                \hide NoteHead
+                                                \override Accidental.stencil = ##f
+                                                \override NoteColumn.glissando-skip = ##t
+                                                \override NoteHead.no-ledgers = ##t
+                                                \revert Accidental.stencil
+                                                \revert NoteColumn.glissando-skip
+                                                \revert NoteHead.no-ledgers
+                                                \undo \hide NoteHead
+                                                c'16
+                                            }
+                                        }
+                                                            }
+                                                            \layout {
+                                                              ragged-right = ##t
+                                                              indent = 0\cm
+                                                            }
+                                                          }
+                                                        }
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 5/4
                                     {
                                         r16
-                                        c'8.
+                                        [
+                                        e'8.
+                                        ^ \markup {
+                                                        \hspace #-2.2
+                                                        \score {
+                                                            \new Staff \with {
+                                                              \remove "Time_signature_engraver"
+                                                            }
+                                                            {
+                                                                \clef "percussion"
+                                                                \override Staff.Clef.stencil = #ly:text-interface::print
+                                                                \override Staff.Clef.text = \vibrato-clef
+                                                                \override Staff.Clef.X-extent = ##f
+                                                                \override Staff.StaffSymbol.line-positions = #'(4.75 0 -4.75)
+                                                                \override Staff.StaffSymbol.line-count = #3
+                                                                \override Staff.NoteHead.transparent = ##t
+                                                                \override Staff.Stem.stencil = ##f
+                                                                \override Staff.Flag.stencil = ##f
+                                                                \override Staff.Dots.stencil = ##f
+                                                                \override Staff.TupletBracket.stencil = ##f
+                                                                \override Staff.TupletNumber.stencil = ##f
+                                                                \fancy-gliss
+                                           #'(
+                                              (0 0 0.5 4 1 0)
+                                              (1 0 1.5 -4 2 0)
+                                              (2 0 2.5 2 3 0)
+                                              (3 0 3.5 -2 4 0)
+                                              (4 0 4.5 4 5 0)
+                                              (5 0 5.5 -4 6 0)
+                                              (6 0 6.5 2 7 0)
+                                              (7 0 7.5 -2 8 0)
+                                              (8 0 8.5 1 9 0)
+                                              (9 0 9.5 -1 10 0)
+                                              (10 0 10.5 2 11 0)
+                                              (11 0 11.5 -2 12 0)
+                                              (12 0 12.5 3 13 0)
+                                              (13 0 13.5 -3 14 0)
+                                              (14 0 14.5 5 15 0)
+                                              (15 0 15.5 -5 16 0)
+                                              (16 0 16.5 4 17 0)
+                                              (17 0 17.5 -4 18 0)
+                                         )
+                                         #-2
+                                                                \tweak text #tuplet-number::calc-fraction-text
+                                        \times 1/1
+                                        {
+                                            \once \override Dots.staff-position = #2
+                                            \afterGrace
+                                            c'8...
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                \hide NoteHead
+                                                \override Accidental.stencil = ##f
+                                                \override NoteColumn.glissando-skip = ##t
+                                                \override NoteHead.no-ledgers = ##t
+                                                \revert Accidental.stencil
+                                                \revert NoteColumn.glissando-skip
+                                                \revert NoteHead.no-ledgers
+                                                \undo \hide NoteHead
+                                                c'16
+                                            }
+                                        }
+                                                            }
+                                                            \layout {
+                                                              ragged-right = ##t
+                                                              indent = 0\cm
+                                                            }
+                                                          }
+                                                        }
+                                        ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 5/4
                                     {
                                         r16
-                                        c'8.
+                                        [
+                                        a8.
+                                        ^ \markup {
+                                                        \hspace #-2.2
+                                                        \score {
+                                                            \new Staff \with {
+                                                              \remove "Time_signature_engraver"
+                                                            }
+                                                            {
+                                                                \clef "percussion"
+                                                                \override Staff.Clef.stencil = #ly:text-interface::print
+                                                                \override Staff.Clef.text = \vibrato-clef
+                                                                \override Staff.Clef.X-extent = ##f
+                                                                \override Staff.StaffSymbol.line-positions = #'(4.75 0 -4.75)
+                                                                \override Staff.StaffSymbol.line-count = #3
+                                                                \override Staff.NoteHead.transparent = ##t
+                                                                \override Staff.Stem.stencil = ##f
+                                                                \override Staff.Flag.stencil = ##f
+                                                                \override Staff.Dots.stencil = ##f
+                                                                \override Staff.TupletBracket.stencil = ##f
+                                                                \override Staff.TupletNumber.stencil = ##f
+                                                                \fancy-gliss
+                                           #'(
+                                              (0 0 0.5 4 1 0)
+                                              (1 0 1.5 -4 2 0)
+                                              (2 0 2.5 2 3 0)
+                                              (3 0 3.5 -2 4 0)
+                                              (4 0 4.5 1 5 0)
+                                              (5 0 5.5 -1 6 0)
+                                              (6 0 6.5 2 7 0)
+                                              (7 0 7.5 -2 8 0)
+                                              (8 0 8.5 3 9 0)
+                                              (9 0 9.5 -3 10 0)
+                                              (10 0 10.5 5 11 0)
+                                              (11 0 11.5 -5 12 0)
+                                              (12 0 12.5 4 13 0)
+                                              (13 0 13.5 -4 14 0)
+                                              (14 0 14.5 2 15 0)
+                                              (15 0 15.5 -2 16 0)
+                                              (16 0 16.5 4 17 0)
+                                              (17 0 17.5 -4 18 0)
+                                              (18 0 18.5 2 19 0)
+                                              (19 0 19.5 -2 20 0)
+                                              (20 0 20.5 1 21 0)
+                                              (21 0 21.5 -1 22 0)
+                                              (22 0 22.5 2 23 0)
+                                              (23 0 23.5 -2 24 0)
+                                              (24 0 24.5 3 25 0)
+                                              (25 0 25.5 -3 26 0)
+                                              (26 0 26.5 5 27 0)
+                                              (27 0 27.5 -5 28 0)
+                                         )
+                                         #-2
+                                                                \tweak text #tuplet-number::calc-fraction-text
+                                        \times 1/1
+                                        {
+                                            \once \override Dots.staff-position = #2
+                                            \afterGrace
+                                            c'8...
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                \hide NoteHead
+                                                \override Accidental.stencil = ##f
+                                                \override NoteColumn.glissando-skip = ##t
+                                                \override NoteHead.no-ledgers = ##t
+                                                \revert Accidental.stencil
+                                                \revert NoteColumn.glissando-skip
+                                                \revert NoteHead.no-ledgers
+                                                \undo \hide NoteHead
+                                                c'16
+                                            }
+                                        }
+                                                            }
+                                                            \layout {
+                                                              ragged-right = ##t
+                                                              indent = 0\cm
+                                                            }
+                                                          }
+                                                        }
+                                        ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 5/4
                                     {
                                         r8
-                                        c'4.
+                                        d'4.
+                                        - \open
+                                        \f
                                     }
                                 }
                             }
@@ -716,100 +2786,413 @@
                                 {
                                     \times 2/3
                                     {
+                                        \override Accidental.stencil = ##f
+                                        \override Staff.BarLine.bar-extent = #'(-4.5 . 4.5)
+                                        \override Staff.Clef.stencil = #ly:text-interface::print
+                                        \override Staff.Clef.text = \bow-clef
+                                        \override Glissando.bound-details.left.padding = #0.5
+                                        \override Glissando.bound-details.right.padding = #0.5
+                                        \override Staff.NoteHead.no-ledgers = ##t
+                                        \staff-line-count 3
+                                        \override Staff.StaffSymbol.line-positions = #'(9 0 -9)
                                         \set Staff.instrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book") { Viola }
                                           %! +SCORE
                                         \set Staff.shortInstrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book Italic") { Vla. }
+                                        \clef "treble"
                                         r16
+                                        - \tweak padding #6.5
+                                        - \abjad-dashed-line-with-hook
+                                        - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { CLT on the side of the bridge } \hspace #0.5 }
+                                        - \tweak bound-details.right.padding -2
+                                        \startTextSpan
+                                        \override Dots.staff-position = #2
+                                        \override Staff.Stem.stemlet-length = 0.75
+                                        c'''32
+                                        _ #(make-dynamic-script
+                                            (markup
+                                                #:whiteout
+                                                #:line (
+                                                    #:general-align Y -2 #:normal-text #:larger "“"
+                                                    #:hspace -0.1
+                                                    #:dynamic "mf"
+                                                    #:hspace -0.2
+                                                    #:general-align Y -2 #:normal-text #:larger "”"
+                                                    )
+                                                )
+                                            )
+                                        [
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
                                         c'32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        c'''32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \revert Dots.staff-position
+                                        \revert Staff.Stem.stemlet-length
                                         c'32
-                                        c'32
-                                        c'32
+                                        ]
                                     }
                                     \times 2/3
                                     {
                                         r16
+                                        \override Dots.staff-position = #2
+                                        \override Staff.Stem.stemlet-length = 0.75
+                                        c'''32
+                                        [
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
                                         c'32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        c'''32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \revert Dots.staff-position
+                                        \revert Staff.Stem.stemlet-length
                                         c'32
-                                        c'32
-                                        c'32
+                                        ]
                                     }
                                     \times 2/3
                                     {
                                         r16
+                                        \override Dots.staff-position = #2
+                                        \override Staff.Stem.stemlet-length = 0.75
+                                        c'''32
+                                        [
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
                                         c'32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        c'''32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \revert Dots.staff-position
+                                        \revert Staff.Stem.stemlet-length
                                         c'32
-                                        c'32
-                                        c'32
+                                        ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 5/6
                                     {
                                         r8
+                                        \override Dots.staff-position = #2
+                                        \override Staff.Stem.stemlet-length = 0.75
+                                        c'''16
+                                        [
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
                                         c'16
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        c'''16
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \revert Dots.staff-position
+                                        \revert Staff.Stem.stemlet-length
                                         c'16
-                                        c'16
-                                        c'16
+                                        ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 5/6
                                     {
                                         r8
+                                        \override Dots.staff-position = #2
+                                        \override Staff.Stem.stemlet-length = 0.75
+                                        c'''16
+                                        [
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
                                         c'16
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        c'''16
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \revert Dots.staff-position
+                                        \revert Staff.Stem.stemlet-length
                                         c'16
-                                        c'16
-                                        c'16
+                                        ]
                                     }
                                     r16
+                                    \override Dots.staff-position = #2
+                                    \override Staff.Stem.stemlet-length = 0.75
+                                    c'''32
+                                    [
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
                                     c'32
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    c'''32
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \revert Dots.staff-position
+                                    \revert Staff.Stem.stemlet-length
                                     c'32
-                                    c'32
-                                    c'32
+                                    ]
                                     r16
+                                    \override Dots.staff-position = #2
+                                    \override Staff.Stem.stemlet-length = 0.75
+                                    c'''32
+                                    [
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
                                     c'32
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    c'''32
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \revert Dots.staff-position
+                                    \revert Staff.Stem.stemlet-length
                                     c'32
-                                    c'32
-                                    c'32
+                                    ]
                                     \times 2/3
                                     {
                                         r16
+                                        \override Dots.staff-position = #2
+                                        \override Staff.Stem.stemlet-length = 0.75
+                                        c'''32
+                                        [
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
                                         c'32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        c'''32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \revert Dots.staff-position
+                                        \revert Staff.Stem.stemlet-length
                                         c'32
-                                        c'32
-                                        c'32
+                                        ]
                                     }
                                     \times 2/3
                                     {
                                         r16
+                                        \override Dots.staff-position = #2
+                                        \override Staff.Stem.stemlet-length = 0.75
+                                        c'''32
+                                        [
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
                                         c'32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        c'''32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \revert Staff.Stem.stemlet-length
                                         c'32
-                                        c'32
-                                        c'32
+                                        \stopTextSpan
+                                        ]
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \revert Accidental.stencil
+                                        \revert Staff.Clef.stencil
+                                        \revert Glissando.bound-details.left.padding
+                                        \revert Glissando.bound-details.right.padding
+                                        \revert Staff.NoteHead.no-ledgers
+                                        \revert Staff.StaffSymbol.line-positions
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 5/6
                                     {
-                                        c'2
+                                        \once \override Staff.Clef.X-extent = ##f
+                                        \once \override Staff.Clef.extra-offset = #'(0.5 . 0)
+                                        \staff-line-count 5
+                                        \clef "alto"
+                                        \afterGrace
+                                        <
+                                            \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                            \tweak Accidental.font-size #-2.5
+                                            \tweak color #(x11-color 'LightSlateBlue)
+                                            \tweak font-size #-2.5
+                                            \tweak style #'harmonic-mixed
+                                            bf''
+                                            \tweak style #'harmonic-mixed
+                                            cqs'''
+                                        >2
+                                        \p
+                                        (
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        - \tweak padding #10.25
+                                        - \abjad-dashed-line-with-hook
+                                        - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { IV, MSP } \hspace #0.5 }
+                                        - \tweak bound-details.right.padding -1
+                                        \startTextSpan
+                                        {
+                                            \revert Dots.staff-position
+                                            \once \override Flag.stroke-style = #"grace"
+                                            <
+                                                \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                \tweak Accidental.font-size #-2.5
+                                                \tweak color #(x11-color 'LightSlateBlue)
+                                                \tweak font-size #-2.5
+                                                \tweak style #'harmonic
+                                                cqs
+                                                \tweak style #'harmonic
+                                                cs
+                                            >16
+                                            )
+                                        }
+                                        \revert Staff.BarLine.bar-extent
                                         r4
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 3/4
                                     {
-                                        c'2.
+                                        \override Dots.staff-position = #2
+                                        \afterGrace
+                                        <
+                                            \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                            \tweak Accidental.font-size #-2.5
+                                            \tweak color #(x11-color 'LightSlateBlue)
+                                            \tweak font-size #-2.5
+                                            \tweak style #'harmonic-mixed
+                                            bf''
+                                            \tweak style #'harmonic-mixed
+                                            cqs'''
+                                        >2.
+                                        (
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        {
+                                            \revert Dots.staff-position
+                                            \once \override Flag.stroke-style = #"grace"
+                                            <
+                                                \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                \tweak Accidental.font-size #-2.5
+                                                \tweak color #(x11-color 'LightSlateBlue)
+                                                \tweak font-size #-2.5
+                                                \tweak style #'harmonic
+                                                cqs
+                                                \tweak style #'harmonic
+                                                cs
+                                            >16
+                                            )
+                                        }
                                         r4
                                     }
-                                    c'8
+                                    \override Dots.staff-position = #2
+                                    <
+                                        \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                        \tweak Accidental.font-size #-2.5
+                                        \tweak color #(x11-color 'LightSlateBlue)
+                                        \tweak font-size #-2.5
+                                        \tweak style #'harmonic
+                                        bf''
+                                        \tweak style #'harmonic
+                                        cqs'''
+                                    >8
+                                    (
+                                      %! abjad.glissando(7)
+                                    - \abjad-zero-padding-glissando
+                                      %! abjad.glissando(7)
+                                    \glissando
                                     ~
-                                    c'8.
+                                      %! abjad.glissando(1)
+                                    \hide NoteHead
+                                      %! abjad.glissando(1)
+                                    \override Accidental.stencil = ##f
+                                      %! abjad.glissando(1)
+                                    \override NoteColumn.glissando-skip = ##t
+                                      %! abjad.glissando(1)
+                                    \override NoteHead.no-ledgers = ##t
+                                    <
+                                        \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                        \tweak Accidental.font-size #-2.5
+                                        \tweak color #(x11-color 'LightSlateBlue)
+                                        \tweak font-size #-2.5
+                                        \tweak style #'harmonic
+                                        bf''
+                                        \tweak style #'harmonic
+                                        cqs'''
+                                    >8.
                                     ~
-                                    c'8
+                                    <
+                                        \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                        \tweak Accidental.font-size #-2.5
+                                        \tweak color #(x11-color 'LightSlateBlue)
+                                        \tweak font-size #-2.5
+                                        \tweak style #'harmonic
+                                        bf''
+                                        \tweak style #'harmonic
+                                        cqs'''
+                                    >8
                                     ~
-                                    c'8.
+                                    <
+                                        \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                        \tweak Accidental.font-size #-2.5
+                                        \tweak color #(x11-color 'LightSlateBlue)
+                                        \tweak font-size #-2.5
+                                        \tweak style #'harmonic
+                                        bf''
+                                        \tweak style #'harmonic
+                                        cqs'''
+                                    >8.
                                     ~
-                                    c'8
+                                    <
+                                        \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                        \tweak Accidental.font-size #-2.5
+                                        \tweak color #(x11-color 'LightSlateBlue)
+                                        \tweak font-size #-2.5
+                                        \tweak style #'harmonic
+                                        bf''
+                                        \tweak style #'harmonic
+                                        cqs'''
+                                    >8
                                     ~
-                                    c'4.
+                                    <
+                                        \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                        \tweak Accidental.font-size #-2.5
+                                        \tweak color #(x11-color 'LightSlateBlue)
+                                        \tweak font-size #-2.5
+                                        \tweak style #'harmonic
+                                        bf''
+                                        \tweak style #'harmonic
+                                        cqs'''
+                                    >4.
                                     ~
-                                    c'4
+                                    \afterGrace
+                                    <
+                                        \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                        \tweak Accidental.font-size #-2.5
+                                        \tweak color #(x11-color 'LightSlateBlue)
+                                        \tweak font-size #-2.5
+                                        \tweak style #'harmonic
+                                        bf''
+                                        \tweak style #'harmonic
+                                        cqs'''
+                                    >4
+                                    {
+                                        \revert Dots.staff-position
+                                        \once \override Flag.stroke-style = #"grace"
+                                          %! abjad.glissando(6)
+                                        \revert Accidental.stencil
+                                          %! abjad.glissando(6)
+                                        \revert NoteColumn.glissando-skip
+                                          %! abjad.glissando(6)
+                                        \revert NoteHead.no-ledgers
+                                          %! abjad.glissando(6)
+                                        \undo \hide NoteHead
+                                        <
+                                            \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                            \tweak Accidental.font-size #-2.5
+                                            \tweak color #(x11-color 'LightSlateBlue)
+                                            \tweak font-size #-2.5
+                                            \tweak style #'harmonic
+                                            cqs
+                                            \tweak style #'harmonic
+                                            cs
+                                        >16
+                                        )
+                                        \stopTextSpan
+                                    }
                                 }
                             }
                         }
@@ -819,113 +3202,462 @@
                             {
                                 \context Voice = "cello voice"
                                 {
+                                    \override Accidental.stencil = ##f
+                                    \override Staff.BarLine.bar-extent = #'(-4.5 . 4.5)
+                                    \override Staff.Clef.stencil = #ly:text-interface::print
+                                    \override Staff.Clef.text = \bow-clef
+                                    \override Glissando.bound-details.left.padding = #0.5
+                                    \override Glissando.bound-details.right.padding = #0.5
+                                    \override Staff.NoteHead.no-ledgers = ##t
+                                    \staff-line-count 3
+                                    \override Staff.StaffSymbol.line-positions = #'(9 0 -9)
                                     \set Staff.instrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book") { Violoncello }
                                       %! +SCORE
                                     \set Staff.shortInstrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book Italic") { Vc. }
+                                    \clef "treble"
                                     r32
+                                    - \tweak padding #6.5
+                                    - \abjad-dashed-line-with-hook
+                                    - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { CLT on the side of the bridge } \hspace #0.5 }
+                                    - \tweak bound-details.right.padding -2
+                                    \startTextSpan
+                                    \override Dots.staff-position = #2
+                                    \override Staff.Stem.stemlet-length = 0.75
+                                    c'''64
+                                    _ #(make-dynamic-script
+                                        (markup
+                                            #:whiteout
+                                            #:line (
+                                                #:general-align Y -2 #:normal-text #:larger "“"
+                                                #:hspace -0.1
+                                                #:dynamic "mf"
+                                                #:hspace -0.2
+                                                #:general-align Y -2 #:normal-text #:larger "”"
+                                                )
+                                            )
+                                        )
+                                    [
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
                                     c'64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    c'''64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
                                     c'64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    c'''64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \revert Dots.staff-position
+                                    \revert Staff.Stem.stemlet-length
                                     c'64
-                                    c'64
-                                    c'64
-                                    c'64
+                                    ]
                                     r32
+                                    \override Dots.staff-position = #2
+                                    \override Staff.Stem.stemlet-length = 0.75
+                                    c'''64
+                                    [
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
                                     c'64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    c'''64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
                                     c'64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    c'''64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \revert Dots.staff-position
+                                    \revert Staff.Stem.stemlet-length
                                     c'64
-                                    c'64
-                                    c'64
-                                    c'64
+                                    ]
                                     r32
+                                    \override Dots.staff-position = #2
+                                    \override Staff.Stem.stemlet-length = 0.75
+                                    c'''64
+                                    [
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
                                     c'64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    c'''64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
                                     c'64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    c'''64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \revert Dots.staff-position
+                                    \revert Staff.Stem.stemlet-length
                                     c'64
-                                    c'64
-                                    c'64
-                                    c'64
+                                    ]
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 5/4
                                     {
                                         r16
+                                        \override Dots.staff-position = #2
+                                        \override Staff.Stem.stemlet-length = 0.75
+                                        c'''32
+                                        [
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
                                         c'32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        c'''32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
                                         c'32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        c'''32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \revert Dots.staff-position
+                                        \revert Staff.Stem.stemlet-length
                                         c'32
-                                        c'32
-                                        c'32
-                                        c'32
+                                        ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 5/4
                                     {
                                         r16
+                                        \override Dots.staff-position = #2
+                                        \override Staff.Stem.stemlet-length = 0.75
+                                        c'''32
+                                        [
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
                                         c'32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        c'''32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
                                         c'32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        c'''32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \revert Dots.staff-position
+                                        \revert Staff.Stem.stemlet-length
                                         c'32
-                                        c'32
-                                        c'32
-                                        c'32
+                                        ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 3/4
                                     {
                                         r16
+                                        \override Dots.staff-position = #2
+                                        \override Staff.Stem.stemlet-length = 0.75
+                                        c'''32
+                                        [
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
                                         c'32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        c'''32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
                                         c'32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        c'''32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \revert Dots.staff-position
+                                        \revert Staff.Stem.stemlet-length
                                         c'32
-                                        c'32
-                                        c'32
-                                        c'32
+                                        ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 3/4
                                     {
                                         r16
+                                        \override Dots.staff-position = #2
+                                        \override Staff.Stem.stemlet-length = 0.75
+                                        c'''32
+                                        [
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
                                         c'32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        c'''32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
                                         c'32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        c'''32
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        \revert Dots.staff-position
+                                        \revert Staff.Stem.stemlet-length
                                         c'32
-                                        c'32
-                                        c'32
-                                        c'32
+                                        ]
                                     }
                                     r32
+                                    \override Dots.staff-position = #2
+                                    \override Staff.Stem.stemlet-length = 0.75
+                                    c'''64
+                                    [
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
                                     c'64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    c'''64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
                                     c'64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    c'''64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \revert Dots.staff-position
+                                    \revert Staff.Stem.stemlet-length
                                     c'64
-                                    c'64
-                                    c'64
-                                    c'64
+                                    ]
                                     r32
+                                    \override Dots.staff-position = #2
+                                    \override Staff.Stem.stemlet-length = 0.75
+                                    c'''64
+                                    [
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
                                     c'64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    c'''64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
                                     c'64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    c'''64
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \revert Staff.Stem.stemlet-length
                                     c'64
-                                    c'64
-                                    c'64
-                                    c'64
+                                    \stopTextSpan
+                                    ]
+                                    - \abjad-zero-padding-glissando
+                                    \glissando
+                                    \revert Accidental.stencil
+                                    \revert Staff.Clef.stencil
+                                    \revert Glissando.bound-details.left.padding
+                                    \revert Glissando.bound-details.right.padding
+                                    \revert Staff.NoteHead.no-ledgers
+                                    \revert Staff.StaffSymbol.line-positions
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 5/6
                                     {
-                                        c'2
+                                        \once \override Staff.Clef.X-extent = ##f
+                                        \once \override Staff.Clef.extra-offset = #'(0.5 . 0)
+                                        \staff-line-count 5
+                                        \clef "bass"
+                                        \afterGrace
+                                        <
+                                            \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                            \tweak Accidental.font-size #-2.5
+                                            \tweak color #(x11-color 'LightSlateBlue)
+                                            \tweak font-size #-2.5
+                                            \tweak style #'harmonic-mixed
+                                            bf'
+                                            \tweak style #'harmonic-mixed
+                                            cqs''
+                                        >2
+                                        \p
+                                        (
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        - \tweak padding #9.5
+                                        - \abjad-dashed-line-with-hook
+                                        - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { IV, MSP } \hspace #0.5 }
+                                        - \tweak bound-details.right.padding -1
+                                        \startTextSpan
+                                        {
+                                            \revert Dots.staff-position
+                                            \once \override Flag.stroke-style = #"grace"
+                                            <
+                                                \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                \tweak Accidental.font-size #-2.5
+                                                \tweak color #(x11-color 'LightSlateBlue)
+                                                \tweak font-size #-2.5
+                                                \tweak style #'harmonic
+                                                cqs,
+                                                \tweak style #'harmonic
+                                                cs,
+                                            >16
+                                            )
+                                        }
+                                        \revert Staff.BarLine.bar-extent
                                         r4
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 3/4
                                     {
-                                        c'2.
+                                        \override Dots.staff-position = #2
+                                        \afterGrace
+                                        <
+                                            \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                            \tweak Accidental.font-size #-2.5
+                                            \tweak color #(x11-color 'LightSlateBlue)
+                                            \tweak font-size #-2.5
+                                            \tweak style #'harmonic-mixed
+                                            bf'
+                                            \tweak style #'harmonic-mixed
+                                            cqs''
+                                        >2.
+                                        (
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        {
+                                            \revert Dots.staff-position
+                                            \once \override Flag.stroke-style = #"grace"
+                                            <
+                                                \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                                \tweak Accidental.font-size #-2.5
+                                                \tweak color #(x11-color 'LightSlateBlue)
+                                                \tweak font-size #-2.5
+                                                \tweak style #'harmonic
+                                                cqs,
+                                                \tweak style #'harmonic
+                                                cs,
+                                            >16
+                                            )
+                                        }
                                         r4
                                     }
-                                    c'8
+                                    \override Dots.staff-position = #2
+                                    <
+                                        \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                        \tweak Accidental.font-size #-2.5
+                                        \tweak color #(x11-color 'LightSlateBlue)
+                                        \tweak font-size #-2.5
+                                        \tweak style #'harmonic
+                                        bf'
+                                        \tweak style #'harmonic
+                                        cqs''
+                                    >8
+                                    (
+                                      %! abjad.glissando(7)
+                                    - \abjad-zero-padding-glissando
+                                      %! abjad.glissando(7)
+                                    \glissando
                                     ~
-                                    c'8.
+                                      %! abjad.glissando(1)
+                                    \hide NoteHead
+                                      %! abjad.glissando(1)
+                                    \override Accidental.stencil = ##f
+                                      %! abjad.glissando(1)
+                                    \override NoteColumn.glissando-skip = ##t
+                                      %! abjad.glissando(1)
+                                    \override NoteHead.no-ledgers = ##t
+                                    <
+                                        \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                        \tweak Accidental.font-size #-2.5
+                                        \tweak color #(x11-color 'LightSlateBlue)
+                                        \tweak font-size #-2.5
+                                        \tweak style #'harmonic
+                                        bf'
+                                        \tweak style #'harmonic
+                                        cqs''
+                                    >8.
                                     ~
-                                    c'8
+                                    <
+                                        \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                        \tweak Accidental.font-size #-2.5
+                                        \tweak color #(x11-color 'LightSlateBlue)
+                                        \tweak font-size #-2.5
+                                        \tweak style #'harmonic
+                                        bf'
+                                        \tweak style #'harmonic
+                                        cqs''
+                                    >8
                                     ~
-                                    c'8.
+                                    <
+                                        \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                        \tweak Accidental.font-size #-2.5
+                                        \tweak color #(x11-color 'LightSlateBlue)
+                                        \tweak font-size #-2.5
+                                        \tweak style #'harmonic
+                                        bf'
+                                        \tweak style #'harmonic
+                                        cqs''
+                                    >8.
                                     ~
-                                    c'8
+                                    <
+                                        \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                        \tweak Accidental.font-size #-2.5
+                                        \tweak color #(x11-color 'LightSlateBlue)
+                                        \tweak font-size #-2.5
+                                        \tweak style #'harmonic
+                                        bf'
+                                        \tweak style #'harmonic
+                                        cqs''
+                                    >8
                                     ~
-                                    c'4.
+                                    <
+                                        \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                        \tweak Accidental.font-size #-2.5
+                                        \tweak color #(x11-color 'LightSlateBlue)
+                                        \tweak font-size #-2.5
+                                        \tweak style #'harmonic
+                                        bf'
+                                        \tweak style #'harmonic
+                                        cqs''
+                                    >4.
                                     ~
-                                    c'4
+                                    \afterGrace
+                                    <
+                                        \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                        \tweak Accidental.font-size #-2.5
+                                        \tweak color #(x11-color 'LightSlateBlue)
+                                        \tweak font-size #-2.5
+                                        \tweak style #'harmonic
+                                        bf'
+                                        \tweak style #'harmonic
+                                        cqs''
+                                    >4
+                                    {
+                                        \revert Dots.staff-position
+                                        \once \override Flag.stroke-style = #"grace"
+                                          %! abjad.glissando(6)
+                                        \revert Accidental.stencil
+                                          %! abjad.glissando(6)
+                                        \revert NoteColumn.glissando-skip
+                                          %! abjad.glissando(6)
+                                        \revert NoteHead.no-ledgers
+                                          %! abjad.glissando(6)
+                                        \undo \hide NoteHead
+                                        <
+                                            \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                            \tweak Accidental.font-size #-2.5
+                                            \tweak color #(x11-color 'LightSlateBlue)
+                                            \tweak font-size #-2.5
+                                            \tweak style #'harmonic
+                                            cqs,
+                                            \tweak style #'harmonic
+                                            cs,
+                                        >16
+                                        )
+                                        \stopTextSpan
+                                    }
                                 }
                             }
                         }
@@ -951,7 +3683,7 @@
                                         \set Staff.shortInstrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book Italic") { Cb. }
                                         \clef "treble"
                                         r16
-                                        - \tweak padding #9
+                                        - \tweak padding #6.5
                                         - \abjad-dashed-line-with-hook
                                         - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { CLT on the side of the bridge } \hspace #0.5 }
                                         - \tweak bound-details.right.padding 2
@@ -959,6 +3691,18 @@
                                         \override Dots.staff-position = #2
                                         \override Staff.Stem.stemlet-length = 0.75
                                         c'''32
+                                        _ #(make-dynamic-script
+                                            (markup
+                                                #:whiteout
+                                                #:line (
+                                                    #:general-align Y -2 #:normal-text #:larger "“"
+                                                    #:hspace -0.1
+                                                    #:dynamic "mf"
+                                                    #:hspace -0.2
+                                                    #:general-align Y -2 #:normal-text #:larger "”"
+                                                    )
+                                                )
+                                            )
                                         [
                                         - \abjad-zero-padding-glissando
                                         \glissando
@@ -1169,25 +3913,126 @@
                                     \override Dots.staff-position = #2
                                     \staff-line-count 5
                                     \clef "bass"
-                                    c'8
+                                    <
+                                        \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                        \tweak Accidental.font-size #-2.5
+                                        \tweak color #(x11-color 'LightSlateBlue)
+                                        \tweak font-size #-2.5
+                                        \tweak style #'harmonic
+                                        d'
+                                        \tweak style #'harmonic
+                                        eqs'
+                                    >8
+                                    \p
+                                    (
+                                      %! abjad.glissando(7)
+                                    - \abjad-zero-padding-glissando
+                                      %! abjad.glissando(7)
+                                    \glissando
+                                    - \tweak padding #8
+                                    - \abjad-dashed-line-with-hook
+                                    - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { IV, MSP } \hspace #0.5 }
+                                    - \tweak bound-details.right.padding -1
+                                    \startTextSpan
                                     ~
                                     \revert Staff.BarLine.bar-extent
-                                    c'8.
+                                      %! abjad.glissando(1)
+                                    \hide NoteHead
+                                      %! abjad.glissando(1)
+                                    \override Accidental.stencil = ##f
+                                      %! abjad.glissando(1)
+                                    \override NoteColumn.glissando-skip = ##t
+                                      %! abjad.glissando(1)
+                                    \override NoteHead.no-ledgers = ##t
+                                    <
+                                        \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                        \tweak Accidental.font-size #-2.5
+                                        \tweak color #(x11-color 'LightSlateBlue)
+                                        \tweak font-size #-2.5
+                                        \tweak style #'harmonic
+                                        d'
+                                        \tweak style #'harmonic
+                                        eqs'
+                                    >8.
                                     ~
-                                    c'8
+                                    <
+                                        \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                        \tweak Accidental.font-size #-2.5
+                                        \tweak color #(x11-color 'LightSlateBlue)
+                                        \tweak font-size #-2.5
+                                        \tweak style #'harmonic
+                                        d'
+                                        \tweak style #'harmonic
+                                        eqs'
+                                    >8
                                     ~
-                                    c'8.
+                                    <
+                                        \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                        \tweak Accidental.font-size #-2.5
+                                        \tweak color #(x11-color 'LightSlateBlue)
+                                        \tweak font-size #-2.5
+                                        \tweak style #'harmonic
+                                        d'
+                                        \tweak style #'harmonic
+                                        eqs'
+                                    >8.
                                     ~
-                                    c'8
+                                    <
+                                        \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                        \tweak Accidental.font-size #-2.5
+                                        \tweak color #(x11-color 'LightSlateBlue)
+                                        \tweak font-size #-2.5
+                                        \tweak style #'harmonic
+                                        d'
+                                        \tweak style #'harmonic
+                                        eqs'
+                                    >8
                                     ~
-                                    c'4.
+                                    <
+                                        \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                        \tweak Accidental.font-size #-2.5
+                                        \tweak color #(x11-color 'LightSlateBlue)
+                                        \tweak font-size #-2.5
+                                        \tweak style #'harmonic
+                                        d'
+                                        \tweak style #'harmonic
+                                        eqs'
+                                    >4.
                                     ~
-                                    \revert Dots.staff-position
                                     \afterGrace
-                                    c'4
+                                    <
+                                        \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                        \tweak Accidental.font-size #-2.5
+                                        \tweak color #(x11-color 'LightSlateBlue)
+                                        \tweak font-size #-2.5
+                                        \tweak style #'harmonic
+                                        d'
+                                        \tweak style #'harmonic
+                                        eqs'
+                                    >4
                                     {
+                                        \revert Dots.staff-position
                                         \once \override Flag.stroke-style = #"grace"
-                                        c'16
+                                          %! abjad.glissando(6)
+                                        \revert Accidental.stencil
+                                          %! abjad.glissando(6)
+                                        \revert NoteColumn.glissando-skip
+                                          %! abjad.glissando(6)
+                                        \revert NoteHead.no-ledgers
+                                          %! abjad.glissando(6)
+                                        \undo \hide NoteHead
+                                        <
+                                            \tweak Accidental.color #(x11-color 'LightSlateBlue)
+                                            \tweak Accidental.font-size #-2.5
+                                            \tweak color #(x11-color 'LightSlateBlue)
+                                            \tweak font-size #-2.5
+                                            \tweak style #'harmonic
+                                            eqs,
+                                            \tweak style #'harmonic
+                                            f,
+                                        >16
+                                        )
+                                        \stopTextSpan
                                     }
                                 }
                             }

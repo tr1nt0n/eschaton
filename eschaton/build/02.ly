@@ -458,7 +458,6 @@
                                     :64
                                     )
                                     ]
-                                    \override TupletNumber.text = \markup { 3:2 }
                                     \times 2/3
                                     {
                                         r16
@@ -473,7 +472,6 @@
                                         c'16
                                         :128
                                     }
-                                    \revert TupletNumber.text
                                     \times 4/5
                                     {
                                         \set stemLeftBeamCount = 1
@@ -550,7 +548,6 @@
                                     - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { 1/2 air + fluttertongue } \hspace #0.5 }
                                     - \tweak bound-details.right.padding -4
                                     \startTextSpan
-                                    \override TupletNumber.text = \markup { 3:2 }
                                     \times 2/3
                                     {
                                         \half-air
@@ -565,7 +562,6 @@
                                         dqf''32
                                         :256
                                     }
-                                    \revert TupletNumber.text
                                     \half-air
                                     bqf'16
                                     :128
@@ -757,7 +753,6 @@
                             \startTextSpan
                             fs8
                             :64
-                            \override TupletNumber.text = \markup { 3:2 }
                             \times 2/3
                             {
                                 r16
@@ -767,7 +762,6 @@
                                 :128
                                 ]
                             }
-                            \revert TupletNumber.text
                             b8
                             :64
                             )
@@ -798,7 +792,6 @@
                                 b'32
                                 :256
                                 [
-                                \override TupletNumber.text = \markup { 3:2 }
                                 \times 2/3
                                 {
                                     \set stemLeftBeamCount = 1
@@ -814,7 +807,6 @@
                                     )
                                     \stopTextSpan
                                 }
-                                \revert TupletNumber.text
                             }
                             \times 2/3
                             {
@@ -893,7 +885,7 @@
                                 (
                                 - \tweak padding #17
                                 - \abjad-dashed-line-with-hook
-                                - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { Bisbig. very close to frame } \hspace #0.5 }
+                                - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { Bisbig. very close to neck } \hspace #0.5 }
                                 - \tweak bound-details.right.padding 2.5
                                 \startTextSpan
                                 \set stemLeftBeamCount = 3
@@ -901,7 +893,6 @@
                                 cs32.
                                 :256
                                 )
-                                \override TupletNumber.text = \markup { 3:2 }
                                 \times 2/3
                                 {
                                     \set stemLeftBeamCount = 1
@@ -915,7 +906,6 @@
                                     cs32
                                     :256
                                 }
-                                \revert TupletNumber.text
                                 ef,32.
                                 :256
                                 ]
@@ -958,7 +948,7 @@
                                 (
                                 - \tweak padding #14
                                 - \abjad-dashed-line-with-hook
-                                - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { Bisbig. very close to frame } \hspace #0.5 }
+                                - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { Bisbig. very close to neck } \hspace #0.5 }
                                 - \tweak bound-details.right.padding 2.5
                                 \startTextSpan
                             }
@@ -1010,7 +1000,7 @@
                             :256
                             - \tweak padding #11
                             - \abjad-dashed-line-with-hook
-                            - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \box \fontsize #0 { \column { \line { Bisbig. } \line { very close to frame }  } } \hspace #0.5 }
+                            - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \box \fontsize #0 { \column { \line { Bisbig. } \line { very close to neck }  } } \hspace #0.5 }
                             - \tweak bound-details.right.padding 2.5
                             \startTextSpan
                             \tweak text #tuplet-number::calc-fraction-text
