@@ -13,6 +13,7 @@
         \include "02.ly"
         \include "03a.ly"
         \include "03b.ly"
+        \include "03c.ly"
     }
     % \midi{}
 }

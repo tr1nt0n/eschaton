@@ -2,8 +2,16 @@
     <<
         \context TimeSignatureContext = "Global Context"
         {
+              %! +SCORE
+            \once \override Score.NonMusicalPaperColumn.line-break-system-details = #'((alignment-distances . (6 23 30 30 22 30 30)))
             \time 3/8
             s1 * 3/8
+              %! +SCORE
+            - \tweak padding #18
+              %! +SCORE
+            - \tweak transparent ##t
+              %! +SCORE
+            ^ \markup { S }
             \noBreak
             \time 5/16
             s1 * 5/16
@@ -12,6 +20,8 @@
             \time 5/16
             s1 * 5/16
             \break
+              %! +SCORE
+            \once \override Score.NonMusicalPaperColumn.line-break-system-details = #'((alignment-distances . (6 15 21 24 20 26 20 23 20 24 23)))
             \time 6/16
             s1 * 3/8
             \noBreak
@@ -21,9 +31,13 @@
             \time 5/8
             s1 * 5/8
             \break
+              %! +SCORE
+            \once \override Score.NonMusicalPaperColumn.line-break-system-details = #'((alignment-distances . (0 18 21 21 19 19 17 22 23 23 22)))
             \time 7/8
             s1 * 7/8
             \break
+              %! +SCORE
+            \once \override Score.NonMusicalPaperColumn.line-break-system-details = #'((alignment-distances . (0 17 21 20 24 27 16 23 24 22 21)))
             \time 5/16
             s1 * 5/16
             \noBreak
@@ -83,89 +97,1312 @@
                                           %! +SCORE
                                         \set Staff.shortInstrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book Italic") { Ob. }
                                         r16
-                                        c'8
+                                        [
+                                        ef'''8
+                                        \p
+                                        ^ \markup {
+                                                        \hspace #-2.2
+                                                        \score {
+                                                            \new Staff \with {
+                                                              \remove "Time_signature_engraver"
+                                                            }
+                                                            {
+                                                                \clef "percussion"
+                                                                \override Staff.Clef.stencil = #ly:text-interface::print
+                                                                \override Staff.Clef.text = \vibrato-clef
+                                                                \override Staff.Clef.X-extent = ##f
+                                                                \override Staff.StaffSymbol.line-positions = #'(4.75 0 -4.75)
+                                                                \override Staff.StaffSymbol.line-count = #3
+                                                                \override Staff.NoteHead.transparent = ##t
+                                                                \override Staff.Stem.stencil = ##f
+                                                                \override Staff.Flag.stencil = ##f
+                                                                \override Staff.Dots.stencil = ##f
+                                                                \override Staff.TupletBracket.stencil = ##f
+                                                                \override Staff.TupletNumber.stencil = ##f
+                                                                \fancy-gliss
+                                           #'(
+                                              (0 0 0.5 1 1 0)
+                                              (1 0 1.5 -1 2 0)
+                                              (2 0 2.5 2 3 0)
+                                              (3 0 3.5 -2 4 0)
+                                              (4 0 4.5 3 5 0)
+                                              (5 0 5.5 -3 6 0)
+                                              (6 0 6.5 5 7 0)
+                                              (7 0 7.5 -5 8 0)
+                                         )
+                                         #-2
+                                                                \tweak edge-height #'(0.7 . 0)
+                                        \times 2/3
+                                        {
+                                            \once \override Dots.staff-position = #2
+                                            \afterGrace
+                                            c'8
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                \hide NoteHead
+                                                \override Accidental.stencil = ##f
+                                                \override NoteColumn.glissando-skip = ##t
+                                                \override NoteHead.no-ledgers = ##t
+                                                \revert Accidental.stencil
+                                                \revert NoteColumn.glissando-skip
+                                                \revert NoteHead.no-ledgers
+                                                \undo \hide NoteHead
+                                                c'16
+                                            }
+                                        }
+                                                            }
+                                                            \layout {
+                                                              ragged-right = ##t
+                                                              indent = 0\cm
+                                                            }
+                                                          }
+                                                        }
+                                        ]
                                     }
                                     \times 2/3
                                     {
                                         r16
-                                        c'8
+                                        [
+                                        ef'''8
+                                        ^ \markup {
+                                                        \hspace #-2.2
+                                                        \score {
+                                                            \new Staff \with {
+                                                              \remove "Time_signature_engraver"
+                                                            }
+                                                            {
+                                                                \clef "percussion"
+                                                                \override Staff.Clef.stencil = #ly:text-interface::print
+                                                                \override Staff.Clef.text = \vibrato-clef
+                                                                \override Staff.Clef.X-extent = ##f
+                                                                \override Staff.StaffSymbol.line-positions = #'(4.75 0 -4.75)
+                                                                \override Staff.StaffSymbol.line-count = #3
+                                                                \override Staff.NoteHead.transparent = ##t
+                                                                \override Staff.Stem.stencil = ##f
+                                                                \override Staff.Flag.stencil = ##f
+                                                                \override Staff.Dots.stencil = ##f
+                                                                \override Staff.TupletBracket.stencil = ##f
+                                                                \override Staff.TupletNumber.stencil = ##f
+                                                                \fancy-gliss
+                                           #'(
+                                              (0 0 0.5 4 1 0)
+                                              (1 0 1.5 -4 2 0)
+                                              (2 0 2.5 2 3 0)
+                                              (3 0 3.5 -2 4 0)
+                                              (4 0 4.5 4 5 0)
+                                              (5 0 5.5 -4 6 0)
+                                              (6 0 6.5 2 7 0)
+                                              (7 0 7.5 -2 8 0)
+                                              (8 0 8.5 1 9 0)
+                                              (9 0 9.5 -1 10 0)
+                                              (10 0 10.5 2 11 0)
+                                              (11 0 11.5 -2 12 0)
+                                              (12 0 12.5 3 13 0)
+                                              (13 0 13.5 -3 14 0)
+                                              (14 0 14.5 5 15 0)
+                                              (15 0 15.5 -5 16 0)
+                                         )
+                                         #-2
+                                                                \tweak edge-height #'(0.7 . 0)
+                                        \times 2/3
+                                        {
+                                            \once \override Dots.staff-position = #2
+                                            \afterGrace
+                                            c'8
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                \hide NoteHead
+                                                \override Accidental.stencil = ##f
+                                                \override NoteColumn.glissando-skip = ##t
+                                                \override NoteHead.no-ledgers = ##t
+                                                \revert Accidental.stencil
+                                                \revert NoteColumn.glissando-skip
+                                                \revert NoteHead.no-ledgers
+                                                \undo \hide NoteHead
+                                                c'16
+                                            }
+                                        }
+                                                            }
+                                                            \layout {
+                                                              ragged-right = ##t
+                                                              indent = 0\cm
+                                                            }
+                                                          }
+                                                        }
+                                        ]
                                     }
                                     \times 2/3
                                     {
                                         r16
-                                        c'8
+                                        [
+                                        ef'''8
+                                        ^ \markup {
+                                                        \hspace #-2.2
+                                                        \score {
+                                                            \new Staff \with {
+                                                              \remove "Time_signature_engraver"
+                                                            }
+                                                            {
+                                                                \clef "percussion"
+                                                                \override Staff.Clef.stencil = #ly:text-interface::print
+                                                                \override Staff.Clef.text = \vibrato-clef
+                                                                \override Staff.Clef.X-extent = ##f
+                                                                \override Staff.StaffSymbol.line-positions = #'(4.75 0 -4.75)
+                                                                \override Staff.StaffSymbol.line-count = #3
+                                                                \override Staff.NoteHead.transparent = ##t
+                                                                \override Staff.Stem.stencil = ##f
+                                                                \override Staff.Flag.stencil = ##f
+                                                                \override Staff.Dots.stencil = ##f
+                                                                \override Staff.TupletBracket.stencil = ##f
+                                                                \override Staff.TupletNumber.stencil = ##f
+                                                                \fancy-gliss
+                                           #'(
+                                              (0 0 0.5 4 1 0)
+                                              (1 0 1.5 -4 2 0)
+                                              (2 0 2.5 2 3 0)
+                                              (3 0 3.5 -2 4 0)
+                                              (4 0 4.5 4 5 0)
+                                              (5 0 5.5 -4 6 0)
+                                              (6 0 6.5 2 7 0)
+                                              (7 0 7.5 -2 8 0)
+                                         )
+                                         #-2
+                                                                \tweak edge-height #'(0.7 . 0)
+                                        \times 2/3
+                                        {
+                                            \once \override Dots.staff-position = #2
+                                            \afterGrace
+                                            c'8
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                \hide NoteHead
+                                                \override Accidental.stencil = ##f
+                                                \override NoteColumn.glissando-skip = ##t
+                                                \override NoteHead.no-ledgers = ##t
+                                                \revert Accidental.stencil
+                                                \revert NoteColumn.glissando-skip
+                                                \revert NoteHead.no-ledgers
+                                                \undo \hide NoteHead
+                                                c'16
+                                            }
+                                        }
+                                                            }
+                                                            \layout {
+                                                              ragged-right = ##t
+                                                              indent = 0\cm
+                                                            }
+                                                          }
+                                                        }
+                                        ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 5/6
                                     {
                                         r8
-                                        c'4
+                                        ef'''4
+                                        ^ \markup {
+                                                        \hspace #-2.2
+                                                        \score {
+                                                            \new Staff \with {
+                                                              \remove "Time_signature_engraver"
+                                                            }
+                                                            {
+                                                                \clef "percussion"
+                                                                \override Staff.Clef.stencil = #ly:text-interface::print
+                                                                \override Staff.Clef.text = \vibrato-clef
+                                                                \override Staff.Clef.X-extent = ##f
+                                                                \override Staff.StaffSymbol.line-positions = #'(4.75 0 -4.75)
+                                                                \override Staff.StaffSymbol.line-count = #3
+                                                                \override Staff.NoteHead.transparent = ##t
+                                                                \override Staff.Stem.stencil = ##f
+                                                                \override Staff.Flag.stencil = ##f
+                                                                \override Staff.Dots.stencil = ##f
+                                                                \override Staff.TupletBracket.stencil = ##f
+                                                                \override Staff.TupletNumber.stencil = ##f
+                                                                \fancy-gliss
+                                           #'(
+                                              (0 0 0.5 1 1 0)
+                                              (1 0 1.5 -1 2 0)
+                                              (2 0 2.5 2 3 0)
+                                              (3 0 3.5 -2 4 0)
+                                              (4 0 4.5 3 5 0)
+                                              (5 0 5.5 -3 6 0)
+                                              (6 0 6.5 5 7 0)
+                                              (7 0 7.5 -5 8 0)
+                                              (8 0 8.5 4 9 0)
+                                              (9 0 9.5 -4 10 0)
+                                              (10 0 10.5 2 11 0)
+                                              (11 0 11.5 -2 12 0)
+                                              (12 0 12.5 4 13 0)
+                                              (13 0 13.5 -4 14 0)
+                                              (14 0 14.5 2 15 0)
+                                              (15 0 15.5 -2 16 0)
+                                         )
+                                         #-2
+                                                                \tweak text #tuplet-number::calc-fraction-text
+                                        \tweak edge-height #'(0.7 . 0)
+                                        \times 5/9
+                                        {
+                                            \once \override Dots.staff-position = #2
+                                            \afterGrace
+                                            c'4.
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                \hide NoteHead
+                                                \override Accidental.stencil = ##f
+                                                \override NoteColumn.glissando-skip = ##t
+                                                \override NoteHead.no-ledgers = ##t
+                                                \revert Accidental.stencil
+                                                \revert NoteColumn.glissando-skip
+                                                \revert NoteHead.no-ledgers
+                                                \undo \hide NoteHead
+                                                c'16
+                                            }
+                                        }
+                                                            }
+                                                            \layout {
+                                                              ragged-right = ##t
+                                                              indent = 0\cm
+                                                            }
+                                                          }
+                                                        }
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 5/6
                                     {
                                         r8
-                                        c'4
+                                        ef'''4
+                                        ^ \markup {
+                                                        \hspace #-2.2
+                                                        \score {
+                                                            \new Staff \with {
+                                                              \remove "Time_signature_engraver"
+                                                            }
+                                                            {
+                                                                \clef "percussion"
+                                                                \override Staff.Clef.stencil = #ly:text-interface::print
+                                                                \override Staff.Clef.text = \vibrato-clef
+                                                                \override Staff.Clef.X-extent = ##f
+                                                                \override Staff.StaffSymbol.line-positions = #'(4.75 0 -4.75)
+                                                                \override Staff.StaffSymbol.line-count = #3
+                                                                \override Staff.NoteHead.transparent = ##t
+                                                                \override Staff.Stem.stencil = ##f
+                                                                \override Staff.Flag.stencil = ##f
+                                                                \override Staff.Dots.stencil = ##f
+                                                                \override Staff.TupletBracket.stencil = ##f
+                                                                \override Staff.TupletNumber.stencil = ##f
+                                                                \fancy-gliss
+                                           #'(
+                                              (0 0 0.5 1 1 0)
+                                              (1 0 1.5 -1 2 0)
+                                              (2 0 2.5 2 3 0)
+                                              (3 0 3.5 -2 4 0)
+                                              (4 0 4.5 3 5 0)
+                                              (5 0 5.5 -3 6 0)
+                                              (6 0 6.5 5 7 0)
+                                              (7 0 7.5 -5 8 0)
+                                              (8 0 8.5 4 9 0)
+                                              (9 0 9.5 -4 10 0)
+                                              (10 0 10.5 2 11 0)
+                                              (11 0 11.5 -2 12 0)
+                                              (12 0 12.5 4 13 0)
+                                              (13 0 13.5 -4 14 0)
+                                              (14 0 14.5 2 15 0)
+                                              (15 0 15.5 -2 16 0)
+                                              (16 0 16.5 1 17 0)
+                                              (17 0 17.5 -1 18 0)
+                                              (18 0 18.5 2 19 0)
+                                              (19 0 19.5 -2 20 0)
+                                         )
+                                         #-2
+                                                                \tweak text #tuplet-number::calc-fraction-text
+                                        \tweak edge-height #'(0.7 . 0)
+                                        \times 5/9
+                                        {
+                                            \once \override Dots.staff-position = #2
+                                            \afterGrace
+                                            c'4.
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                \hide NoteHead
+                                                \override Accidental.stencil = ##f
+                                                \override NoteColumn.glissando-skip = ##t
+                                                \override NoteHead.no-ledgers = ##t
+                                                \revert Accidental.stencil
+                                                \revert NoteColumn.glissando-skip
+                                                \revert NoteHead.no-ledgers
+                                                \undo \hide NoteHead
+                                                c'16
+                                            }
+                                        }
+                                                            }
+                                                            \layout {
+                                                              ragged-right = ##t
+                                                              indent = 0\cm
+                                                            }
+                                                          }
+                                                        }
                                     }
                                     r16
-                                    c'8
+                                    [
+                                    ef'''8
+                                    ^ \markup {
+                                                    \hspace #-2.2
+                                                    \score {
+                                                        \new Staff \with {
+                                                          \remove "Time_signature_engraver"
+                                                        }
+                                                        {
+                                                            \clef "percussion"
+                                                            \override Staff.Clef.stencil = #ly:text-interface::print
+                                                            \override Staff.Clef.text = \vibrato-clef
+                                                            \override Staff.Clef.X-extent = ##f
+                                                            \override Staff.StaffSymbol.line-positions = #'(4.75 0 -4.75)
+                                                            \override Staff.StaffSymbol.line-count = #3
+                                                            \override Staff.NoteHead.transparent = ##t
+                                                            \override Staff.Stem.stencil = ##f
+                                                            \override Staff.Flag.stencil = ##f
+                                                            \override Staff.Dots.stencil = ##f
+                                                            \override Staff.TupletBracket.stencil = ##f
+                                                            \override Staff.TupletNumber.stencil = ##f
+                                                            \fancy-gliss
+                                       #'(
+                                          (0 0 0.5 3 1 0)
+                                          (1 0 1.5 -3 2 0)
+                                          (2 0 2.5 5 3 0)
+                                          (3 0 3.5 -5 4 0)
+                                          (4 0 4.5 4 5 0)
+                                          (5 0 5.5 -4 6 0)
+                                          (6 0 6.5 2 7 0)
+                                          (7 0 7.5 -2 8 0)
+                                          (8 0 8.5 4 9 0)
+                                          (9 0 9.5 -4 10 0)
+                                          (10 0 10.5 2 11 0)
+                                          (11 0 11.5 -2 12 0)
+                                     )
+                                     #-2
+                                                            \tweak text #tuplet-number::calc-fraction-text
+                                    \times 1/1
+                                    {
+                                        \once \override Dots.staff-position = #2
+                                        \afterGrace
+                                        c'8
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        {
+                                            \once \override Accidental.stencil = ##f
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.transparent = ##t
+                                            \hide NoteHead
+                                            \override Accidental.stencil = ##f
+                                            \override NoteColumn.glissando-skip = ##t
+                                            \override NoteHead.no-ledgers = ##t
+                                            \revert Accidental.stencil
+                                            \revert NoteColumn.glissando-skip
+                                            \revert NoteHead.no-ledgers
+                                            \undo \hide NoteHead
+                                            c'16
+                                        }
+                                    }
+                                                        }
+                                                        \layout {
+                                                          ragged-right = ##t
+                                                          indent = 0\cm
+                                                        }
+                                                      }
+                                                    }
+                                    ]
                                     r16
-                                    c'8
+                                    [
+                                    df'''8
+                                    ^ \markup {
+                                                    \hspace #-2.2
+                                                    \score {
+                                                        \new Staff \with {
+                                                          \remove "Time_signature_engraver"
+                                                        }
+                                                        {
+                                                            \clef "percussion"
+                                                            \override Staff.Clef.stencil = #ly:text-interface::print
+                                                            \override Staff.Clef.text = \vibrato-clef
+                                                            \override Staff.Clef.X-extent = ##f
+                                                            \override Staff.StaffSymbol.line-positions = #'(4.75 0 -4.75)
+                                                            \override Staff.StaffSymbol.line-count = #3
+                                                            \override Staff.NoteHead.transparent = ##t
+                                                            \override Staff.Stem.stencil = ##f
+                                                            \override Staff.Flag.stencil = ##f
+                                                            \override Staff.Dots.stencil = ##f
+                                                            \override Staff.TupletBracket.stencil = ##f
+                                                            \override Staff.TupletNumber.stencil = ##f
+                                                            \fancy-gliss
+                                       #'(
+                                          (0 0 0.5 1 1 0)
+                                          (1 0 1.5 -1 2 0)
+                                          (2 0 2.5 2 3 0)
+                                          (3 0 3.5 -2 4 0)
+                                          (4 0 4.5 3 5 0)
+                                          (5 0 5.5 -3 6 0)
+                                          (6 0 6.5 5 7 0)
+                                          (7 0 7.5 -5 8 0)
+                                     )
+                                     #-2
+                                                            \tweak text #tuplet-number::calc-fraction-text
+                                    \times 1/1
+                                    {
+                                        \once \override Dots.staff-position = #2
+                                        \afterGrace
+                                        c'8
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        {
+                                            \once \override Accidental.stencil = ##f
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.transparent = ##t
+                                            \hide NoteHead
+                                            \override Accidental.stencil = ##f
+                                            \override NoteColumn.glissando-skip = ##t
+                                            \override NoteHead.no-ledgers = ##t
+                                            \revert Accidental.stencil
+                                            \revert NoteColumn.glissando-skip
+                                            \revert NoteHead.no-ledgers
+                                            \undo \hide NoteHead
+                                            c'16
+                                        }
+                                    }
+                                                        }
+                                                        \layout {
+                                                          ragged-right = ##t
+                                                          indent = 0\cm
+                                                        }
+                                                      }
+                                                    }
+                                    ]
                                     \times 2/3
                                     {
                                         r16
-                                        c'8
+                                        [
+                                        f'''8
+                                        ^ \markup {
+                                                        \hspace #-2.2
+                                                        \score {
+                                                            \new Staff \with {
+                                                              \remove "Time_signature_engraver"
+                                                            }
+                                                            {
+                                                                \clef "percussion"
+                                                                \override Staff.Clef.stencil = #ly:text-interface::print
+                                                                \override Staff.Clef.text = \vibrato-clef
+                                                                \override Staff.Clef.X-extent = ##f
+                                                                \override Staff.StaffSymbol.line-positions = #'(4.75 0 -4.75)
+                                                                \override Staff.StaffSymbol.line-count = #3
+                                                                \override Staff.NoteHead.transparent = ##t
+                                                                \override Staff.Stem.stencil = ##f
+                                                                \override Staff.Flag.stencil = ##f
+                                                                \override Staff.Dots.stencil = ##f
+                                                                \override Staff.TupletBracket.stencil = ##f
+                                                                \override Staff.TupletNumber.stencil = ##f
+                                                                \fancy-gliss
+                                           #'(
+                                              (0 0 0.5 4 1 0)
+                                              (1 0 1.5 -4 2 0)
+                                              (2 0 2.5 2 3 0)
+                                              (3 0 3.5 -2 4 0)
+                                         )
+                                         #-2
+                                                                \tweak edge-height #'(0.7 . 0)
+                                        \times 2/3
+                                        {
+                                            \once \override Dots.staff-position = #2
+                                            \afterGrace
+                                            c'8
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                \hide NoteHead
+                                                \override Accidental.stencil = ##f
+                                                \override NoteColumn.glissando-skip = ##t
+                                                \override NoteHead.no-ledgers = ##t
+                                                \revert Accidental.stencil
+                                                \revert NoteColumn.glissando-skip
+                                                \revert NoteHead.no-ledgers
+                                                \undo \hide NoteHead
+                                                c'16
+                                            }
+                                        }
+                                                            }
+                                                            \layout {
+                                                              ragged-right = ##t
+                                                              indent = 0\cm
+                                                            }
+                                                          }
+                                                        }
+                                        ]
                                     }
                                     \times 2/3
                                     {
                                         r16
-                                        c'8
+                                        [
+                                        cqs'''8
+                                        ^ \markup {
+                                                        \hspace #-2.2
+                                                        \score {
+                                                            \new Staff \with {
+                                                              \remove "Time_signature_engraver"
+                                                            }
+                                                            {
+                                                                \clef "percussion"
+                                                                \override Staff.Clef.stencil = #ly:text-interface::print
+                                                                \override Staff.Clef.text = \vibrato-clef
+                                                                \override Staff.Clef.X-extent = ##f
+                                                                \override Staff.StaffSymbol.line-positions = #'(4.75 0 -4.75)
+                                                                \override Staff.StaffSymbol.line-count = #3
+                                                                \override Staff.NoteHead.transparent = ##t
+                                                                \override Staff.Stem.stencil = ##f
+                                                                \override Staff.Flag.stencil = ##f
+                                                                \override Staff.Dots.stencil = ##f
+                                                                \override Staff.TupletBracket.stencil = ##f
+                                                                \override Staff.TupletNumber.stencil = ##f
+                                                                \fancy-gliss
+                                           #'(
+                                              (0 0 0.5 4 1 0)
+                                              (1 0 1.5 -4 2 0)
+                                              (2 0 2.5 2 3 0)
+                                              (3 0 3.5 -2 4 0)
+                                              (4 0 4.5 1 5 0)
+                                              (5 0 5.5 -1 6 0)
+                                              (6 0 6.5 2 7 0)
+                                              (7 0 7.5 -2 8 0)
+                                         )
+                                         #-2
+                                                                \tweak edge-height #'(0.7 . 0)
+                                        \times 2/3
+                                        {
+                                            \once \override Dots.staff-position = #2
+                                            \afterGrace
+                                            c'8
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                \hide NoteHead
+                                                \override Accidental.stencil = ##f
+                                                \override NoteColumn.glissando-skip = ##t
+                                                \override NoteHead.no-ledgers = ##t
+                                                \revert Accidental.stencil
+                                                \revert NoteColumn.glissando-skip
+                                                \revert NoteHead.no-ledgers
+                                                \undo \hide NoteHead
+                                                c'16
+                                            }
+                                        }
+                                                            }
+                                                            \layout {
+                                                              ragged-right = ##t
+                                                              indent = 0\cm
+                                                            }
+                                                          }
+                                                        }
+                                        ]
                                     }
                                     r32
-                                    c'32
+                                    [
+                                    \slapped
+                                    ef'''32
+                                    - \tweak padding #12.5
+                                    - \abjad-dashed-line-with-hook
+                                    - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { Slap } \hspace #0.5 }
+                                    - \tweak bound-details.right.padding -4
+                                    \startTextSpan
                                     r32
-                                    c'32
+                                    \set stemLeftBeamCount = 3
+                                    \set stemRightBeamCount = 1
+                                    dqs'''32
+                                    \set stemLeftBeamCount = 1
+                                    \set stemRightBeamCount = 2
                                     r16
-                                    c'16
+                                    \set stemLeftBeamCount = 2
+                                    \set stemRightBeamCount = 1
+                                    aqf''16
+                                    \set stemLeftBeamCount = 1
+                                    \set stemRightBeamCount = 2
                                     r16
-                                    c'16
+                                    cqs'''16
+                                    ^ \markup {
+                                                    \hspace #-2.2
+                                                    \score {
+                                                        \new Staff \with {
+                                                          \remove "Time_signature_engraver"
+                                                        }
+                                                        {
+                                                            \clef "percussion"
+                                                            \override Staff.Clef.stencil = #ly:text-interface::print
+                                                            \override Staff.Clef.text = \vibrato-clef
+                                                            \override Staff.Clef.X-extent = ##f
+                                                            \override Staff.StaffSymbol.line-positions = #'(4.75 0 -4.75)
+                                                            \override Staff.StaffSymbol.line-count = #3
+                                                            \override Staff.NoteHead.transparent = ##t
+                                                            \override Staff.Stem.stencil = ##f
+                                                            \override Staff.Flag.stencil = ##f
+                                                            \override Staff.Dots.stencil = ##f
+                                                            \override Staff.TupletBracket.stencil = ##f
+                                                            \override Staff.TupletNumber.stencil = ##f
+                                                            \fancy-gliss
+                                       #'(
+                                          (0 0 0.5 1 1 0)
+                                          (1 0 1.5 -1 2 0)
+                                          (2 0 2.5 2 3 0)
+                                          (3 0 3.5 -2 4 0)
+                                          (4 0 4.5 3 5 0)
+                                          (5 0 5.5 -3 6 0)
+                                          (6 0 6.5 5 7 0)
+                                          (7 0 7.5 -5 8 0)
+                                     )
+                                     #-2
+                                                            \tweak text #tuplet-number::calc-fraction-text
+                                    \times 1/1
+                                    {
+                                        \once \override Dots.staff-position = #2
+                                        \afterGrace
+                                        c'8
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        {
+                                            \once \override Accidental.stencil = ##f
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.transparent = ##t
+                                            \hide NoteHead
+                                            \override Accidental.stencil = ##f
+                                            \override NoteColumn.glissando-skip = ##t
+                                            \override NoteHead.no-ledgers = ##t
+                                            \revert Accidental.stencil
+                                            \revert NoteColumn.glissando-skip
+                                            \revert NoteHead.no-ledgers
+                                            \undo \hide NoteHead
+                                            c'16
+                                        }
+                                    }
+                                                        }
+                                                        \layout {
+                                                          ragged-right = ##t
+                                                          indent = 0\cm
+                                                        }
+                                                      }
+                                                    }
+                                    ]
+                                    - \tweak padding #14.5
+                                    - \abjad-dashed-line-with-hook
+                                    - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { + sustain pitch } \hspace #0.5 }
+                                    - \tweak bound-details.right.padding -4
+                                    \startTextSpanOne
                                     ~
-                                    c'16
+                                    cqs'''16
+                                    \laissezVibrer
+                                    [
                                     r16
-                                    c'8
+                                    bqf''8
+                                    \laissezVibrer
+                                    ^ \markup {
+                                                    \hspace #-2.2
+                                                    \score {
+                                                        \new Staff \with {
+                                                          \remove "Time_signature_engraver"
+                                                        }
+                                                        {
+                                                            \clef "percussion"
+                                                            \override Staff.Clef.stencil = #ly:text-interface::print
+                                                            \override Staff.Clef.text = \vibrato-clef
+                                                            \override Staff.Clef.X-extent = ##f
+                                                            \override Staff.StaffSymbol.line-positions = #'(4.75 0 -4.75)
+                                                            \override Staff.StaffSymbol.line-count = #3
+                                                            \override Staff.NoteHead.transparent = ##t
+                                                            \override Staff.Stem.stencil = ##f
+                                                            \override Staff.Flag.stencil = ##f
+                                                            \override Staff.Dots.stencil = ##f
+                                                            \override Staff.TupletBracket.stencil = ##f
+                                                            \override Staff.TupletNumber.stencil = ##f
+                                                            \fancy-gliss
+                                       #'(
+                                          (0 0 0.5 4 1 0)
+                                          (1 0 1.5 -4 2 0)
+                                          (2 0 2.5 2 3 0)
+                                          (3 0 3.5 -2 4 0)
+                                          (4 0 4.5 4 5 0)
+                                          (5 0 5.5 -4 6 0)
+                                          (6 0 6.5 2 7 0)
+                                          (7 0 7.5 -2 8 0)
+                                          (8 0 8.5 1 9 0)
+                                          (9 0 9.5 -1 10 0)
+                                          (10 0 10.5 2 11 0)
+                                          (11 0 11.5 -2 12 0)
+                                          (12 0 12.5 3 13 0)
+                                          (13 0 13.5 -3 14 0)
+                                          (14 0 14.5 5 15 0)
+                                          (15 0 15.5 -5 16 0)
+                                     )
+                                     #-2
+                                                            \tweak text #tuplet-number::calc-fraction-text
+                                    \times 1/1
+                                    {
+                                        \once \override Dots.staff-position = #2
+                                        \afterGrace
+                                        c'8
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        {
+                                            \once \override Accidental.stencil = ##f
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.transparent = ##t
+                                            \hide NoteHead
+                                            \override Accidental.stencil = ##f
+                                            \override NoteColumn.glissando-skip = ##t
+                                            \override NoteHead.no-ledgers = ##t
+                                            \revert Accidental.stencil
+                                            \revert NoteColumn.glissando-skip
+                                            \revert NoteHead.no-ledgers
+                                            \undo \hide NoteHead
+                                            c'16
+                                        }
+                                    }
+                                                        }
+                                                        \layout {
+                                                          ragged-right = ##t
+                                                          indent = 0\cm
+                                                        }
+                                                      }
+                                                    }
+                                    \stopTextSpan
+                                    \stopTextSpanOne
+                                    ]
+                                    \revert-noteheads
                                     \times 2/3
                                     {
                                         r8
-                                        c'4
+                                        d'''4
+                                        ^ \markup {
+                                                        \hspace #-2.2
+                                                        \score {
+                                                            \new Staff \with {
+                                                              \remove "Time_signature_engraver"
+                                                            }
+                                                            {
+                                                                \clef "percussion"
+                                                                \override Staff.Clef.stencil = #ly:text-interface::print
+                                                                \override Staff.Clef.text = \vibrato-clef
+                                                                \override Staff.Clef.X-extent = ##f
+                                                                \override Staff.StaffSymbol.line-positions = #'(4.75 0 -4.75)
+                                                                \override Staff.StaffSymbol.line-count = #3
+                                                                \override Staff.NoteHead.transparent = ##t
+                                                                \override Staff.Stem.stencil = ##f
+                                                                \override Staff.Flag.stencil = ##f
+                                                                \override Staff.Dots.stencil = ##f
+                                                                \override Staff.TupletBracket.stencil = ##f
+                                                                \override Staff.TupletNumber.stencil = ##f
+                                                                \fancy-gliss
+                                           #'(
+                                              (0 0 0.5 2 1 0)
+                                              (1 0 1.5 -2 2 0)
+                                              (2 0 2.5 4 3 0)
+                                              (3 0 3.5 -4 4 0)
+                                              (4 0 4.5 2 5 0)
+                                              (5 0 5.5 -2 6 0)
+                                              (6 0 6.5 1 7 0)
+                                              (7 0 7.5 -1 8 0)
+                                              (8 0 8.5 2 9 0)
+                                              (9 0 9.5 -2 10 0)
+                                              (10 0 10.5 3 11 0)
+                                              (11 0 11.5 -3 12 0)
+                                              (12 0 12.5 5 13 0)
+                                              (13 0 13.5 -5 14 0)
+                                              (14 0 14.5 4 15 0)
+                                              (15 0 15.5 -4 16 0)
+                                         )
+                                         #-2
+                                                                \tweak edge-height #'(0.7 . 0)
+                                        \times 2/3
+                                        {
+                                            \once \override Dots.staff-position = #2
+                                            \afterGrace
+                                            c'4
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                \hide NoteHead
+                                                \override Accidental.stencil = ##f
+                                                \override NoteColumn.glissando-skip = ##t
+                                                \override NoteHead.no-ledgers = ##t
+                                                \revert Accidental.stencil
+                                                \revert NoteColumn.glissando-skip
+                                                \revert NoteHead.no-ledgers
+                                                \undo \hide NoteHead
+                                                c'16
+                                            }
+                                        }
+                                                            }
+                                                            \layout {
+                                                              ragged-right = ##t
+                                                              indent = 0\cm
+                                                            }
+                                                          }
+                                                        }
                                     }
                                     r16
-                                    c'16
+                                    [
+                                    aqf''16
+                                    ^ \markup {
+                                                    \hspace #-2.2
+                                                    \score {
+                                                        \new Staff \with {
+                                                          \remove "Time_signature_engraver"
+                                                        }
+                                                        {
+                                                            \clef "percussion"
+                                                            \override Staff.Clef.stencil = #ly:text-interface::print
+                                                            \override Staff.Clef.text = \vibrato-clef
+                                                            \override Staff.Clef.X-extent = ##f
+                                                            \override Staff.StaffSymbol.line-positions = #'(4.75 0 -4.75)
+                                                            \override Staff.StaffSymbol.line-count = #3
+                                                            \override Staff.NoteHead.transparent = ##t
+                                                            \override Staff.Stem.stencil = ##f
+                                                            \override Staff.Flag.stencil = ##f
+                                                            \override Staff.Dots.stencil = ##f
+                                                            \override Staff.TupletBracket.stencil = ##f
+                                                            \override Staff.TupletNumber.stencil = ##f
+                                                            \fancy-gliss
+                                       #'(
+                                          (0 0 0.5 2 1 0)
+                                          (1 0 1.5 -2 2 0)
+                                          (2 0 2.5 4 3 0)
+                                          (3 0 3.5 -4 4 0)
+                                          (4 0 4.5 2 5 0)
+                                          (5 0 5.5 -2 6 0)
+                                          (6 0 6.5 1 7 0)
+                                          (7 0 7.5 -1 8 0)
+                                          (8 0 8.5 2 9 0)
+                                          (9 0 9.5 -2 10 0)
+                                          (10 0 10.5 3 11 0)
+                                          (11 0 11.5 -3 12 0)
+                                          (12 0 12.5 5 13 0)
+                                          (13 0 13.5 -5 14 0)
+                                          (14 0 14.5 4 15 0)
+                                          (15 0 15.5 -4 16 0)
+                                          (16 0 16.5 2 17 0)
+                                          (17 0 17.5 -2 18 0)
+                                          (18 0 18.5 4 19 0)
+                                          (19 0 19.5 -4 20 0)
+                                     )
+                                     #-2
+                                                            \tweak text #tuplet-number::calc-fraction-text
+                                    \times 1/1
+                                    {
+                                        \once \override Dots.staff-position = #2
+                                        \afterGrace
+                                        c'8
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        {
+                                            \once \override Accidental.stencil = ##f
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.transparent = ##t
+                                            \hide NoteHead
+                                            \override Accidental.stencil = ##f
+                                            \override NoteColumn.glissando-skip = ##t
+                                            \override NoteHead.no-ledgers = ##t
+                                            \revert Accidental.stencil
+                                            \revert NoteColumn.glissando-skip
+                                            \revert NoteHead.no-ledgers
+                                            \undo \hide NoteHead
+                                            c'16
+                                        }
+                                    }
+                                                        }
+                                                        \layout {
+                                                          ragged-right = ##t
+                                                          indent = 0\cm
+                                                        }
+                                                      }
+                                                    }
                                     ~
-                                    c'16
+                                    aqf''16
                                     r16
+                                    ]
                                     r32
-                                    c'16.
+                                    [
+                                    e''16.
+                                    ^ \markup {
+                                                    \hspace #-2.2
+                                                    \score {
+                                                        \new Staff \with {
+                                                          \remove "Time_signature_engraver"
+                                                        }
+                                                        {
+                                                            \clef "percussion"
+                                                            \override Staff.Clef.stencil = #ly:text-interface::print
+                                                            \override Staff.Clef.text = \vibrato-clef
+                                                            \override Staff.Clef.X-extent = ##f
+                                                            \override Staff.StaffSymbol.line-positions = #'(4.75 0 -4.75)
+                                                            \override Staff.StaffSymbol.line-count = #3
+                                                            \override Staff.NoteHead.transparent = ##t
+                                                            \override Staff.Stem.stencil = ##f
+                                                            \override Staff.Flag.stencil = ##f
+                                                            \override Staff.Dots.stencil = ##f
+                                                            \override Staff.TupletBracket.stencil = ##f
+                                                            \override Staff.TupletNumber.stencil = ##f
+                                                            \fancy-gliss
+                                       #'(
+                                          (0 0 0.5 2 1 0)
+                                          (1 0 1.5 -2 2 0)
+                                          (2 0 2.5 1 3 0)
+                                          (3 0 3.5 -1 4 0)
+                                          (4 0 4.5 2 5 0)
+                                          (5 0 5.5 -2 6 0)
+                                          (6 0 6.5 3 7 0)
+                                          (7 0 7.5 -3 8 0)
+                                          (8 0 8.5 5 9 0)
+                                          (9 0 9.5 -5 10 0)
+                                          (10 0 10.5 4 11 0)
+                                          (11 0 11.5 -4 12 0)
+                                     )
+                                     #-2
+                                                            \tweak text #tuplet-number::calc-fraction-text
+                                    \times 1/1
+                                    {
+                                        \once \override Dots.staff-position = #2
+                                        \afterGrace
+                                        c'16.
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        {
+                                            \once \override Accidental.stencil = ##f
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.transparent = ##t
+                                            \hide NoteHead
+                                            \override Accidental.stencil = ##f
+                                            \override NoteColumn.glissando-skip = ##t
+                                            \override NoteHead.no-ledgers = ##t
+                                            \revert Accidental.stencil
+                                            \revert NoteColumn.glissando-skip
+                                            \revert NoteHead.no-ledgers
+                                            \undo \hide NoteHead
+                                            c'16
+                                        }
+                                    }
+                                                        }
+                                                        \layout {
+                                                          ragged-right = ##t
+                                                          indent = 0\cm
+                                                        }
+                                                      }
+                                                    }
+                                    \<
                                     r16
-                                    c'16
+                                    a'16
+                                    ^ \markup {
+                                                    \hspace #-2.2
+                                                    \score {
+                                                        \new Staff \with {
+                                                          \remove "Time_signature_engraver"
+                                                        }
+                                                        {
+                                                            \clef "percussion"
+                                                            \override Staff.Clef.stencil = #ly:text-interface::print
+                                                            \override Staff.Clef.text = \vibrato-clef
+                                                            \override Staff.Clef.X-extent = ##f
+                                                            \override Staff.StaffSymbol.line-positions = #'(4.75 0 -4.75)
+                                                            \override Staff.StaffSymbol.line-count = #3
+                                                            \override Staff.NoteHead.transparent = ##t
+                                                            \override Staff.Stem.stencil = ##f
+                                                            \override Staff.Flag.stencil = ##f
+                                                            \override Staff.Dots.stencil = ##f
+                                                            \override Staff.TupletBracket.stencil = ##f
+                                                            \override Staff.TupletNumber.stencil = ##f
+                                                            \fancy-gliss
+                                       #'(
+                                          (0 0 0.5 2 1 0)
+                                          (1 0 1.5 -2 2 0)
+                                          (2 0 2.5 4 3 0)
+                                          (3 0 3.5 -4 4 0)
+                                          (4 0 4.5 2 5 0)
+                                          (5 0 5.5 -2 6 0)
+                                          (6 0 6.5 1 7 0)
+                                          (7 0 7.5 -1 8 0)
+                                     )
+                                     #-2
+                                                            \tweak text #tuplet-number::calc-fraction-text
+                                    \times 1/1
+                                    {
+                                        \once \override Dots.staff-position = #2
+                                        \afterGrace
+                                        c'8.
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        {
+                                            \once \override Accidental.stencil = ##f
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.transparent = ##t
+                                            \hide NoteHead
+                                            \override Accidental.stencil = ##f
+                                            \override NoteColumn.glissando-skip = ##t
+                                            \override NoteHead.no-ledgers = ##t
+                                            \revert Accidental.stencil
+                                            \revert NoteColumn.glissando-skip
+                                            \revert NoteHead.no-ledgers
+                                            \undo \hide NoteHead
+                                            c'16
+                                        }
+                                    }
+                                                        }
+                                                        \layout {
+                                                          ragged-right = ##t
+                                                          indent = 0\cm
+                                                        }
+                                                      }
+                                                    }
                                     ~
-                                    c'8
+                                    a'8
+                                    ]
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 5/4
                                     {
                                         r16
-                                        c'8.
+                                        [
+                                        d'8.
+                                        ^ \markup {
+                                                        \hspace #-2.2
+                                                        \score {
+                                                            \new Staff \with {
+                                                              \remove "Time_signature_engraver"
+                                                            }
+                                                            {
+                                                                \clef "percussion"
+                                                                \override Staff.Clef.stencil = #ly:text-interface::print
+                                                                \override Staff.Clef.text = \vibrato-clef
+                                                                \override Staff.Clef.X-extent = ##f
+                                                                \override Staff.StaffSymbol.line-positions = #'(4.75 0 -4.75)
+                                                                \override Staff.StaffSymbol.line-count = #3
+                                                                \override Staff.NoteHead.transparent = ##t
+                                                                \override Staff.Stem.stencil = ##f
+                                                                \override Staff.Flag.stencil = ##f
+                                                                \override Staff.Dots.stencil = ##f
+                                                                \override Staff.TupletBracket.stencil = ##f
+                                                                \override Staff.TupletNumber.stencil = ##f
+                                                                \fancy-gliss
+                                           #'(
+                                              (0 0 0.5 5 1 0)
+                                              (1 0 1.5 -5 2 0)
+                                              (2 0 2.5 4 3 0)
+                                              (3 0 3.5 -4 4 0)
+                                              (4 0 4.5 2 5 0)
+                                              (5 0 5.5 -2 6 0)
+                                              (6 0 6.5 4 7 0)
+                                              (7 0 7.5 -4 8 0)
+                                              (8 0 8.5 2 9 0)
+                                              (9 0 9.5 -2 10 0)
+                                              (10 0 10.5 1 11 0)
+                                              (11 0 11.5 -1 12 0)
+                                              (12 0 12.5 2 13 0)
+                                              (13 0 13.5 -2 14 0)
+                                              (14 0 14.5 3 15 0)
+                                              (15 0 15.5 -3 16 0)
+                                              (16 0 16.5 5 17 0)
+                                              (17 0 17.5 -5 18 0)
+                                              (18 0 18.5 4 19 0)
+                                              (19 0 19.5 -4 20 0)
+                                              (20 0 20.5 2 21 0)
+                                              (21 0 21.5 -2 22 0)
+                                              (22 0 22.5 4 23 0)
+                                              (23 0 23.5 -4 24 0)
+                                              (24 0 24.5 2 25 0)
+                                              (25 0 25.5 -2 26 0)
+                                              (26 0 26.5 1 27 0)
+                                              (27 0 27.5 -1 28 0)
+                                              (28 0 28.5 2 29 0)
+                                              (29 0 29.5 -2 30 0)
+                                              (30 0 30.5 3 31 0)
+                                              (31 0 31.5 -3 32 0)
+                                              (32 0 32.5 5 33 0)
+                                              (33 0 33.5 -5 34 0)
+                                              (34 0 34.5 4 35 0)
+                                              (35 0 35.5 -4 36 0)
+                                              (36 0 36.5 2 37 0)
+                                              (37 0 37.5 -2 38 0)
+                                              (38 0 38.5 4 39 0)
+                                              (39 0 39.5 -4 40 0)
+                                              (40 0 40.5 2 41 0)
+                                              (41 0 41.5 -2 42 0)
+                                         )
+                                         #-2
+                                                                \tweak text #tuplet-number::calc-fraction-text
+                                        \times 1/1
+                                        {
+                                            \once \override Dots.staff-position = #2
+                                            \afterGrace
+                                            c'8...
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                \hide NoteHead
+                                                \override Accidental.stencil = ##f
+                                                \override NoteColumn.glissando-skip = ##t
+                                                \override NoteHead.no-ledgers = ##t
+                                                \revert Accidental.stencil
+                                                \revert NoteColumn.glissando-skip
+                                                \revert NoteHead.no-ledgers
+                                                \undo \hide NoteHead
+                                                c'16
+                                            }
+                                        }
+                                                            }
+                                                            \layout {
+                                                              ragged-right = ##t
+                                                              indent = 0\cm
+                                                            }
+                                                          }
+                                                        }
+                                        ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 5/4
                                     {
                                         r16
-                                        c'8.
+                                        [
+                                        bf8.
+                                        ^ \markup {
+                                                        \hspace #-2.2
+                                                        \score {
+                                                            \new Staff \with {
+                                                              \remove "Time_signature_engraver"
+                                                            }
+                                                            {
+                                                                \clef "percussion"
+                                                                \override Staff.Clef.stencil = #ly:text-interface::print
+                                                                \override Staff.Clef.text = \vibrato-clef
+                                                                \override Staff.Clef.X-extent = ##f
+                                                                \override Staff.StaffSymbol.line-positions = #'(4.75 0 -4.75)
+                                                                \override Staff.StaffSymbol.line-count = #3
+                                                                \override Staff.NoteHead.transparent = ##t
+                                                                \override Staff.Stem.stencil = ##f
+                                                                \override Staff.Flag.stencil = ##f
+                                                                \override Staff.Dots.stencil = ##f
+                                                                \override Staff.TupletBracket.stencil = ##f
+                                                                \override Staff.TupletNumber.stencil = ##f
+                                                                \fancy-gliss
+                                           #'(
+                                              (0 0 0.5 1 1 0)
+                                              (1 0 1.5 -1 2 0)
+                                              (2 0 2.5 2 3 0)
+                                              (3 0 3.5 -2 4 0)
+                                              (4 0 4.5 3 5 0)
+                                              (5 0 5.5 -3 6 0)
+                                              (6 0 6.5 5 7 0)
+                                              (7 0 7.5 -5 8 0)
+                                              (8 0 8.5 4 9 0)
+                                              (9 0 9.5 -4 10 0)
+                                              (10 0 10.5 2 11 0)
+                                              (11 0 11.5 -2 12 0)
+                                              (12 0 12.5 4 13 0)
+                                              (13 0 13.5 -4 14 0)
+                                              (14 0 14.5 2 15 0)
+                                              (15 0 15.5 -2 16 0)
+                                              (16 0 16.5 1 17 0)
+                                              (17 0 17.5 -1 18 0)
+                                              (18 0 18.5 2 19 0)
+                                              (19 0 19.5 -2 20 0)
+                                              (20 0 20.5 3 21 0)
+                                              (21 0 21.5 -3 22 0)
+                                              (22 0 22.5 5 23 0)
+                                              (23 0 23.5 -5 24 0)
+                                              (24 0 24.5 4 25 0)
+                                              (25 0 25.5 -4 26 0)
+                                              (26 0 26.5 2 27 0)
+                                              (27 0 27.5 -2 28 0)
+                                         )
+                                         #-2
+                                                                \tweak text #tuplet-number::calc-fraction-text
+                                        \times 1/1
+                                        {
+                                            \once \override Dots.staff-position = #2
+                                            \afterGrace
+                                            c'8...
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                \hide NoteHead
+                                                \override Accidental.stencil = ##f
+                                                \override NoteColumn.glissando-skip = ##t
+                                                \override NoteHead.no-ledgers = ##t
+                                                \revert Accidental.stencil
+                                                \revert NoteColumn.glissando-skip
+                                                \revert NoteHead.no-ledgers
+                                                \undo \hide NoteHead
+                                                c'16
+                                            }
+                                        }
+                                                            }
+                                                            \layout {
+                                                              ragged-right = ##t
+                                                              indent = 0\cm
+                                                            }
+                                                          }
+                                                        }
+                                        ]
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 5/4
                                     {
                                         r8
-                                        c'4.
+                                        dqs'4.
+                                        \f
                                     }
                                 }
                             }
@@ -189,28 +1426,98 @@
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 5/6
                                     {
-                                        c'2
+                                        \override Dots.staff-position = #2
+                                        \half-air
+                                        \afterGrace
+                                        ef2
+                                        \p
+                                        (
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        - \tweak padding #6
+                                        - \abjad-dashed-line-with-hook
+                                        - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { 1/2 air } \hspace #0.5 }
+                                        - \tweak bound-details.right.padding -2
+                                        \startTextSpan
+                                        {
+                                            \half-air
+                                            \revert Dots.staff-position
+                                            \once \override Flag.stroke-style = #"grace"
+                                            c16
+                                            )
+                                        }
                                         r4
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
                                     \times 3/4
                                     {
-                                        c'2.
+                                        \override Dots.staff-position = #2
+                                        \half-air
+                                        \afterGrace
+                                        ef2.
+                                        (
+                                        - \abjad-zero-padding-glissando
+                                        \glissando
+                                        {
+                                            \half-air
+                                            \revert Dots.staff-position
+                                            \once \override Flag.stroke-style = #"grace"
+                                            c16
+                                            )
+                                        }
                                         r4
                                     }
-                                    c'8
+                                    \override Dots.staff-position = #2
+                                    \half-air
+                                    ef8
+                                    (
+                                      %! abjad.glissando(7)
+                                    - \abjad-zero-padding-glissando
+                                      %! abjad.glissando(7)
+                                    \glissando
                                     ~
-                                    c'8.
+                                    \half-air
+                                      %! abjad.glissando(1)
+                                    \hide NoteHead
+                                      %! abjad.glissando(1)
+                                    \override Accidental.stencil = ##f
+                                      %! abjad.glissando(1)
+                                    \override NoteColumn.glissando-skip = ##t
+                                      %! abjad.glissando(1)
+                                    \override NoteHead.no-ledgers = ##t
+                                    ef8.
                                     ~
-                                    c'8
+                                    \half-air
+                                    ef8
                                     ~
-                                    c'8.
+                                    \half-air
+                                    ef8.
                                     ~
-                                    c'8
+                                    \half-air
+                                    ef8
                                     ~
-                                    c'4.
+                                    \half-air
+                                    ef4.
                                     ~
-                                    c'4
+                                    \half-air
+                                    \afterGrace
+                                    ef4
+                                    {
+                                        \half-air
+                                        \revert Dots.staff-position
+                                        \once \override Flag.stroke-style = #"grace"
+                                          %! abjad.glissando(6)
+                                        \revert Accidental.stencil
+                                          %! abjad.glissando(6)
+                                        \revert NoteColumn.glissando-skip
+                                          %! abjad.glissando(6)
+                                        \revert NoteHead.no-ledgers
+                                          %! abjad.glissando(6)
+                                        \undo \hide NoteHead
+                                        c16
+                                        )
+                                        \stopTextSpan
+                                    }
                                 }
                             }
                         }
@@ -1185,6 +2492,9 @@
                             r4
                             \times 4/6
                             {
+                                \once \override Staff.Clef.X-extent = ##f
+                                \once \override Staff.Clef.extra-offset = #'(-3 . 0)
+                                \clef "treble"
                                 r32
                                 [
                                 \ottava 1
@@ -2230,17 +3540,21 @@
                                     \startTextSpan
                                     r32
                                     \big-half-harmonic
+                                    \set stemLeftBeamCount = 3
+                                    \set stemRightBeamCount = 1
                                     cqs'''32
                                     - \accent
-                                    ]
+                                    \set stemLeftBeamCount = 1
+                                    \set stemRightBeamCount = 2
                                     r16
-                                    [
                                     \big-half-harmonic
+                                    \set stemLeftBeamCount = 2
+                                    \set stemRightBeamCount = 1
                                     ef'''16
                                     - \accent
-                                    ]
+                                    \set stemLeftBeamCount = 1
+                                    \set stemRightBeamCount = 2
                                     r16.
-                                    [
                                     \big-half-harmonic
                                     dqs'''32
                                     - \accent
@@ -2249,10 +3563,12 @@
                                     \big-half-harmonic
                                     dqs'''16
                                     [
+                                    \set stemLeftBeamCount = 2
+                                    \set stemRightBeamCount = 1
                                     r16
-                                    ]
+                                    \set stemLeftBeamCount = 1
+                                    \set stemRightBeamCount = 3
                                     r32
-                                    [
                                     \big-half-harmonic
                                     aqf''16.
                                     - \accent
