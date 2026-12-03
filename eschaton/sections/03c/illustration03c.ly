@@ -1443,7 +1443,7 @@
                                         \override Dots.staff-position = #2
                                         \half-air
                                         \afterGrace
-                                        ef2
+                                        f2
                                         \p
                                         (
                                         - \abjad-zero-padding-glissando
@@ -1457,7 +1457,7 @@
                                             \half-air
                                             \revert Dots.staff-position
                                             \once \override Flag.stroke-style = #"grace"
-                                            c16
+                                            df16
                                             )
                                         }
                                         r4
@@ -1468,7 +1468,7 @@
                                         \override Dots.staff-position = #2
                                         \half-air
                                         \afterGrace
-                                        ef2.
+                                        f2.
                                         (
                                         - \abjad-zero-padding-glissando
                                         \glissando
@@ -1476,14 +1476,14 @@
                                             \half-air
                                             \revert Dots.staff-position
                                             \once \override Flag.stroke-style = #"grace"
-                                            c16
+                                            df16
                                             )
                                         }
                                         r4
                                     }
                                     \override Dots.staff-position = #2
                                     \half-air
-                                    ef8
+                                    f8
                                     (
                                       %! abjad.glissando(7)
                                     - \abjad-zero-padding-glissando
@@ -1499,23 +1499,23 @@
                                     \override NoteColumn.glissando-skip = ##t
                                       %! abjad.glissando(1)
                                     \override NoteHead.no-ledgers = ##t
-                                    ef8.
+                                    f8.
                                     ~
                                     \half-air
-                                    ef8
+                                    f8
                                     ~
                                     \half-air
-                                    ef8.
+                                    f8.
                                     ~
                                     \half-air
-                                    ef8
+                                    f8
                                     ~
                                     \half-air
-                                    ef4.
+                                    f4.
                                     ~
                                     \half-air
                                     \afterGrace
-                                    ef4
+                                    f4
                                     {
                                         \half-air
                                         \revert Dots.staff-position
@@ -1528,7 +1528,7 @@
                                         \revert NoteHead.no-ledgers
                                           %! abjad.glissando(6)
                                         \undo \hide NoteHead
-                                        c16
+                                        df16
                                         )
                                         \stopTextSpan
                                     }

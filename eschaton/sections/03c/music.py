@@ -577,7 +577,7 @@ trinton.make_music(
     trinton.aftergrace_command(
         slash=True, selector=trinton.logical_ties(pitched=True, grace=False)
     ),
-    evans.PitchHandler(["ef", "c"]),
+    evans.PitchHandler(["f", "df"]),
     trinton.continuous_glissando(zero_padding=True, selector=trinton.pleaves()),
     trinton.linear_attachment_command(
         attachments=itertools.cycle([abjad.StartSlur(), abjad.StopSlur()]),
