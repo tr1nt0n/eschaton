@@ -612,7 +612,11 @@ trinton.make_music(
 
 # percussion pitching
 
-for voice_name in ["percussion 1 voice", "percussion 2 voice"]:
+for voice_name, markup_pitch, raise_number in zip(
+    ["percussion 1 voice", "percussion 2 voice"],
+    ["ef'", "ef'''"],
+    [-3.75, 3.5],
+):
     trinton.make_music(
         lambda _: trinton.select_target(_, (1, 10)),
         library.bow_contact_staff(
@@ -645,7 +649,7 @@ for voice_name in ["percussion 1 voice", "percussion 2 voice"]:
         trinton.continuous_glissando(zero_padding=True, selector=trinton.pleaves()),
         trinton.hooked_spanner_command(
             string=trinton.boxed_markup(
-                string=r"w/ bow, CLT on stopped E-flat 4 key",
+                string=r"w/ bow, CLT",
                 column="\center-column",
                 font_name="Bodoni72 Book Italic",
                 fontsize=0,
@@ -664,6 +668,38 @@ for voice_name in ["percussion 1 voice", "percussion 2 voice"]:
             selector=trinton.select_logical_ties_by_index(
                 [0], first=True, pitched=True
             ),
+        ),
+        trinton.attachment_command(
+            attachments=[
+                abjad.Markup(
+                    rf"""\markup {{
+                        \score {{
+                            \new Staff \with {{
+                              \remove "Time_signature_engraver"
+                            }}
+                            {{
+                                \clef "treble"
+                                \override Staff.Stem.stencil = ##f
+                                \override Staff.Flag.stencil = ##f
+                                \override Staff.Dots.stencil = ##f
+                                {markup_pitch}64
+                            }}
+                            \layout {{
+                              ragged-right = ##t
+                              indent = 0\cm
+                            }}
+                          }}
+                        \fontsize #10
+                        \override #'(font-name . "ekmelos")
+                        \raise #{raise_number}
+                        {{
+                            \char ##xeb72
+                        }}
+                    }}"""
+                )
+            ],
+            selector=trinton.select_leaves_by_index([0]),
+            direction=abjad.DOWN,
         ),
         voice=score[voice_name],
         beam_meter=True,
@@ -1798,7 +1834,7 @@ trinton.make_music(
     trinton.attachment_command(
         attachments=[
             abjad.LilyPondLiteral(
-                r"\once \override Score.NonMusicalPaperColumn.line-break-system-details = #'((alignment-distances . (6 23 30 30 22 30 30)))",
+                r"\once \override Score.NonMusicalPaperColumn.line-break-system-details = #'((alignment-distances . (6 23 35 40 22 30 30)))",
                 site="absolute_before",
             ),
         ],
@@ -1815,7 +1851,7 @@ trinton.make_music(
             abjad.bundle(
                 abjad.Markup(r"\markup { S }"),
                 r"- \tweak transparent ##t",
-                r"- \tweak padding #18",
+                r"- \tweak padding #17",
             ),
         ],
         selector=trinton.select_leaves_by_index([0]),

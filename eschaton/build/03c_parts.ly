@@ -3,11 +3,11 @@
         \context TimeSignatureContext = "Global Context"
         {
               %! +SCORE
-        %%% \once \override Score.NonMusicalPaperColumn.line-break-system-details = #'((alignment-distances . (6 23 30 30 22 30 30)))
+        %%% \once \override Score.NonMusicalPaperColumn.line-break-system-details = #'((alignment-distances . (6 23 35 40 22 30 30)))
             \time 3/8
             s1 * 3/8
               %! +SCORE
-        %%% - \tweak padding #18
+        %%% - \tweak padding #17
               %! +SCORE
         %%% - \tweak transparent ##t
               %! +SCORE
@@ -1549,6 +1549,30 @@
                                     %%% \set Staff.shortInstrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book Italic") { Perc. I }
                                         \clef "treble"
                                         r16
+                                        _ \markup {
+                                                                \score {
+                                                                    \new Staff \with {
+                                                                      \remove "Time_signature_engraver"
+                                                                    }
+                                                                    {
+                                                                        \clef "treble"
+                                                                        \override Staff.Stem.stencil = ##f
+                                                                        \override Staff.Flag.stencil = ##f
+                                                                        \override Staff.Dots.stencil = ##f
+                                                                        ef'64
+                                                                    }
+                                                                    \layout {
+                                                                      ragged-right = ##t
+                                                                      indent = 0\cm
+                                                                    }
+                                                                  }
+                                                                \fontsize #10
+                                                                \override #'(font-name . "ekmelos")
+                                                                \raise #-3.75
+                                                                {
+                                                                    \char ##xeb72
+                                                                }
+                                                            }
                                         \override Dots.staff-position = #2
                                         \override Staff.Stem.stemlet-length = 0.75
                                         \tweak style #'cross
@@ -1570,7 +1594,7 @@
                                         \glissando
                                         - \tweak padding #7
                                         - \abjad-dashed-line-with-hook
-                                        - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { w/ bow, CLT on stopped E-flat 4 key } \hspace #0.5 }
+                                        - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { w/ bow, CLT } \hspace #0.5 }
                                         - \tweak bound-details.right.padding -1
                                         \startTextSpan
                                         \tweak style #'cross
@@ -1887,6 +1911,30 @@
                                 %%% \set Staff.shortInstrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book Italic") { Perc. II }
                                     \clef "treble"
                                     r32
+                                    _ \markup {
+                                                            \score {
+                                                                \new Staff \with {
+                                                                  \remove "Time_signature_engraver"
+                                                                }
+                                                                {
+                                                                    \clef "treble"
+                                                                    \override Staff.Stem.stencil = ##f
+                                                                    \override Staff.Flag.stencil = ##f
+                                                                    \override Staff.Dots.stencil = ##f
+                                                                    ef'''64
+                                                                }
+                                                                \layout {
+                                                                  ragged-right = ##t
+                                                                  indent = 0\cm
+                                                                }
+                                                              }
+                                                            \fontsize #10
+                                                            \override #'(font-name . "ekmelos")
+                                                            \raise #3.5
+                                                            {
+                                                                \char ##xeb72
+                                                            }
+                                                        }
                                     \override Dots.staff-position = #2
                                     \override Staff.Stem.stemlet-length = 0.75
                                     \tweak style #'cross
@@ -1908,7 +1956,7 @@
                                     \glissando
                                     - \tweak padding #7
                                     - \abjad-dashed-line-with-hook
-                                    - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { w/ bow, CLT on stopped E-flat 4 key } \hspace #0.5 }
+                                    - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { w/ bow, CLT } \hspace #0.5 }
                                     - \tweak bound-details.right.padding -1
                                     \startTextSpan
                                     \tweak style #'cross
