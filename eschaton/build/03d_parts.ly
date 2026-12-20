@@ -1457,84 +1457,402 @@
                             {
                                 \context Voice = "contrabass voice"
                                 {
-                                    \override Accidental.stencil = ##f
-                                    \override Staff.BarLine.bar-extent = #'(-4.5 . 4.5)
-                                    \override Staff.Clef.stencil = #ly:text-interface::print
-                                    \override Staff.Clef.text = \bow-clef
-                                    \override Glissando.bound-details.left.padding = #0.5
-                                    \override Glissando.bound-details.right.padding = #0.5
-                                    \override Staff.NoteHead.no-ledgers = ##t
-                                    \staff-line-count 3
-                                    \override Staff.StaffSymbol.line-positions = #'(9 0 -9)
-                                    \set Staff.instrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book") { Contrabass }
-                                      %! +SCORE
-                                %%% \set Staff.shortInstrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book Italic") { Cb. }
-                                    \clef "treble"
-                                    c'4
-                                    c'4
-                                    c'8.
-                                    ~
-                                    c'16
-                                    c'8
-                                    ~
-                                    c'16
-                                    c'8
-                                    c'8
-                                    c'16
-                                    ~
-                                    c'16
-                                    c'8
-                                    c'16
-                                    c'16
-                                    c'16
-                                    c'16
-                                    c'16
-                                    \times 2/3
-                                    {
-                                        c'16
-                                        c'16
-                                        c'16
-                                    }
-                                    c'32
-                                    c'32
-                                    c'32
-                                    c'32
-                                    \times 4/5
-                                    {
-                                        c'32
-                                        c'32
-                                        c'32
-                                        c'32
-                                        c'32
-                                    }
-                                    \times 2/3
-                                    {
-                                        c'16
-                                        c'16
-                                        c'16
-                                    }
-                                    c'16
-                                    c'16
-                                    \times 2/3
-                                    {
-                                        c'8
-                                        c'8
-                                        c'8
-                                    }
-                                    c'8.
-                                    c'8.
-                                    \times 2/3
-                                    {
-                                        c'8
-                                        c'8
-                                        c'8
-                                        \revert Accidental.stencil
-                                        \revert Staff.Clef.stencil
-                                        \revert Glissando.bound-details.left.padding
-                                        \revert Glissando.bound-details.right.padding
-                                        \revert Staff.NoteHead.no-ledgers
-                                        \revert Staff.StaffSymbol.line-positions
-                                    }
+                                    <<
+                                        \context Voice = "ricochet 1 lower voice"
+                                        {
+                                            \override Dots.staff-position = #2
+                                            \override Accidental.stencil = ##f
+                                            \override Staff.BarLine.bar-extent = #'(-4.5 . 4.5)
+                                            \override Staff.Clef.stencil = #ly:text-interface::print
+                                            \override Staff.Clef.text = \bow-clef
+                                            \override Glissando.bound-details.left.padding = #0.5
+                                            \override Glissando.bound-details.right.padding = #0.5
+                                            \override Staff.NoteHead.no-ledgers = ##t
+                                            \staff-line-count 3
+                                            \override Staff.StaffSymbol.line-positions = #'(9 0 -9)
+                                            \set Staff.instrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book") { Contrabass }
+                                              %! +SCORE
+                                        %%% \set Staff.shortInstrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book Italic") { Cb. }
+                                            \voiceTwo
+                                            \override Voice.TupletBracket.direction = #UP
+                                            \override Voice.TupletBracket.outside-staff-priority = #500
+                                            \clef "treble"
+                                            c'''4
+                                            _ #(make-dynamic-script
+                                                (markup
+                                                    #:whiteout
+                                                    #:line (
+                                                        #:general-align Y -2 #:normal-text #:larger "“"
+                                                        #:hspace -0.4
+                                                        #:dynamic "fff"
+                                                        #:hspace -0.2
+                                                        #:general-align Y -2 #:normal-text #:larger "”"
+                                                        )
+                                                    )
+                                                )
+                                            _ \markup 0
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            g''4
+                                            _ \markup 1
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''8.
+                                            _ \markup 2
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            ~
+                                              %! abjad.glissando(1)
+                                            \hide NoteHead
+                                              %! abjad.glissando(1)
+                                            \override Accidental.stencil = ##f
+                                              %! abjad.glissando(1)
+                                            \override NoteColumn.glissando-skip = ##t
+                                              %! abjad.glissando(1)
+                                            \override NoteHead.no-ledgers = ##t
+                                            c'''16
+                                            _ \markup 3
+                                            [
+                                              %! abjad.glissando(6)
+                                            \revert Accidental.stencil
+                                              %! abjad.glissando(6)
+                                            \revert NoteColumn.glissando-skip
+                                              %! abjad.glissando(6)
+                                            \revert NoteHead.no-ledgers
+                                              %! abjad.glissando(6)
+                                            \undo \hide NoteHead
+                                            a''8
+                                            _ \markup 4
+                                            ]
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            ~
+                                              %! abjad.glissando(1)
+                                            \hide NoteHead
+                                              %! abjad.glissando(1)
+                                            \override Accidental.stencil = ##f
+                                              %! abjad.glissando(1)
+                                            \override NoteColumn.glissando-skip = ##t
+                                              %! abjad.glissando(1)
+                                            \override NoteHead.no-ledgers = ##t
+                                            a''16
+                                            _ \markup 5
+                                            [
+                                              %! abjad.glissando(6)
+                                            \revert Accidental.stencil
+                                              %! abjad.glissando(6)
+                                            \revert NoteColumn.glissando-skip
+                                              %! abjad.glissando(6)
+                                            \revert NoteHead.no-ledgers
+                                              %! abjad.glissando(6)
+                                            \undo \hide NoteHead
+                                            c'''8
+                                            _ \markup 6
+                                            ]
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            a''8
+                                            _ \markup 7
+                                            [
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''16
+                                            _ \markup 8
+                                            ]
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            ~
+                                              %! abjad.glissando(1)
+                                            \hide NoteHead
+                                              %! abjad.glissando(1)
+                                            \override Accidental.stencil = ##f
+                                              %! abjad.glissando(1)
+                                            \override NoteColumn.glissando-skip = ##t
+                                              %! abjad.glissando(1)
+                                            \override NoteHead.no-ledgers = ##t
+                                            c'''16
+                                            _ \markup 9
+                                            [
+                                              %! abjad.glissando(6)
+                                            \revert Accidental.stencil
+                                              %! abjad.glissando(6)
+                                            \revert NoteColumn.glissando-skip
+                                              %! abjad.glissando(6)
+                                            \revert NoteHead.no-ledgers
+                                              %! abjad.glissando(6)
+                                            \undo \hide NoteHead
+                                            a''8
+                                            _ \markup 10
+                                            ]
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''16
+                                            _ \markup 11
+                                            [
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            a''16
+                                            _ \markup 12
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''16
+                                            _ \markup 13
+                                            ]
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            a''16
+                                            _ \markup 14
+                                            [
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''16
+                                            _ \markup 15
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            \times 2/3
+                                            {
+                                                b''16
+                                                _ \markup 16
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                c'''16
+                                                _ \markup 17
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                b''16
+                                                _ \markup 18
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                            }
+                                            c'''32
+                                            _ \markup 19
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            b''32
+                                            _ \markup 20
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''32
+                                            _ \markup 21
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            b''32
+                                            _ \markup 22
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            \times 4/5
+                                            {
+                                                c'''32
+                                                _ \markup 23
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                b''32
+                                                _ \markup 24
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                c'''32
+                                                _ \markup 25
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                b''32
+                                                _ \markup 26
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                c'''32
+                                                _ \markup 27
+                                                ]
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                            }
+                                            \times 2/3
+                                            {
+                                                b''16
+                                                _ \markup 28
+                                                [
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                c'''16
+                                                _ \markup 29
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                b''16
+                                                _ \markup 30
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                            }
+                                            c'''16
+                                            _ \markup 31
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            a''16
+                                            _ \markup 32
+                                            ]
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            \times 2/3
+                                            {
+                                                c'''8
+                                                _ \markup 33
+                                                [
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                g''8
+                                                _ \markup 34
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                c'''8
+                                                _ \markup 35
+                                                ]
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                            }
+                                            g''8.
+                                            _ \markup 36
+                                            [
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''8.
+                                            _ \markup 37
+                                            ]
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            \times 2/3
+                                            {
+                                                a''8
+                                                _ \markup 38
+                                                [
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                \override Staff.NoteHead.no-ledgers = ##t
+                                                c'''8
+                                                _ \markup 39
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                \afterGrace
+                                                a''8
+                                                _ \markup 40
+                                                ]
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                {
+                                                    \once \override Stem.stencil = ##f
+                                                    \once \override Flag.stencil = ##f
+                                                    \once \override NoteHead.no-ledgers = ##t
+                                                    \once \override Accidental.stencil = ##f
+                                                    \revert Dots.staff-position
+                                                    \once \override NoteHead.transparent = ##t
+                                                    c'''16
+                                                }
+                                            }
+                                        }
+                                        \context Voice = "ricochet 1 upper voice"
+                                        {
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \voiceOne
+                                                \override Voice.TupletNumber.stencil = ##f
+                                                \override Voice.TupletBracket.stencil = ##f
+                                                \override Voice.Rest.transparent = ##t
+                                                \override Voice.Accidental.stencil = ##f
+                                                \override Voice.NoteHead.transparent = ##t
+                                                \override Voice.NoteHead.no-ledgers = ##t
+                                                \override Voice.Dots.stencil = ##f
+                                                \override Voice.Flag.stencil = ##f
+                                                \once \override Beam.grow-direction = #right
+                                                c'''64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                c'''64 * 21/16
+                                                c'''64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 3/16
+                                            s1 * 1/4
+                                            s1 * 3/16
+                                            s1 * 1/16
+                                            s1 * 1/8
+                                            s1 * 1/16
+                                            s1 * 1/8
+                                            s1 * 1/8
+                                            s1 * 1/16
+                                            s1 * 1/16
+                                            s1 * 1/8
+                                            s1 * 1/16
+                                            s1 * 1/16
+                                            s1 * 1/16
+                                            s1 * 1/16
+                                            s1 * 1/16
+                                            \times 2/3
+                                            {
+                                                s1 * 1/16
+                                                s1 * 1/16
+                                                s1 * 1/16
+                                            }
+                                            s1 * 1/32
+                                            s1 * 1/32
+                                            s1 * 1/32
+                                            s1 * 1/32
+                                            \times 4/5
+                                            {
+                                                s1 * 1/32
+                                                s1 * 1/32
+                                                s1 * 1/32
+                                                s1 * 1/32
+                                                s1 * 1/32
+                                            }
+                                            \times 2/3
+                                            {
+                                                s1 * 1/16
+                                                s1 * 1/16
+                                                s1 * 1/16
+                                            }
+                                            s1 * 1/16
+                                            s1 * 1/16
+                                            \times 2/3
+                                            {
+                                                s1 * 1/8
+                                                s1 * 1/8
+                                                s1 * 1/8
+                                            }
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \once \override Beam.grow-direction = #right
+                                                g''64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                g''64 * 21/16
+                                                g''64 * 13/16
+                                                ]
+                                                \revert Accidental.stencil
+                                                \revert Staff.Clef.stencil
+                                                \revert Glissando.bound-details.left.padding
+                                                \revert Glissando.bound-details.right.padding
+                                                \revert Staff.NoteHead.no-ledgers
+                                                \revert Staff.StaffSymbol.line-positions
+                                            }
+                                            s1 * 1/8
+                                            s1 * 3/16
+                                            \times 2/3
+                                            {
+                                                s1 * 1/8
+                                                s1 * 1/8
+                                                s1 * 1/8
+                                            }
+                                        }
+                                    >>
+                                    \oneVoice
                                     \staff-line-count 5
                                     \clef "bass"
                                     <e, b,>4.

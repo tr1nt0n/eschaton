@@ -947,6 +947,99 @@ trinton.make_music(
 # contrabass pitching
 
 trinton.make_music(
+    lambda _: trinton.select_target(_, (1, 6)),
+    evans.PitchHandler(
+        [
+            "c'''",
+            "g''",
+            "c'''",
+            "a''",
+            "c'''",
+            "a''",
+            "c'''",
+            "a''",
+            "c'''",
+            "a''",
+            "c'''",
+            "a''",
+            "c'''",
+            "b''",
+            "c'''",
+            "b''",
+            "c'''",
+            "b''",
+            "c'''",
+            "b''",
+            "c'''",
+            "b''",
+            "c'''",
+            "b''",
+            "c'''",
+            "b''",
+            "c'''",
+            "b''",
+            "c'''",
+            "a''",
+            "c'''",
+            "g''",
+            "c'''",
+            "g''",
+            "c'''",
+            "a''",
+            "c'''",
+            "a''",
+        ]
+    ),
+    rhythm.harmonic_glissando_ricochet(
+        selector=abjad.select.components,
+        ricochet_selector=trinton.select_logical_ties_by_index(
+            [0, 33], pitched=True, grace=False
+        ),
+        voice_label=1,
+    ),
+    voice=score["contrabass voice"],
+)
+
+trinton.make_music(
+    lambda _: trinton.select_target(_, (1, 6)),
+    trinton.aftergrace_command(
+        invisible=True,
+        selector=trinton.select_logical_ties_by_index([-1], pitched=True, grace=False),
+    ),
+    trinton.pitch_with_selector_command(
+        pitch_list=["c'''"], selector=trinton.pleaves(grace=True)
+    ),
+    trinton.annotate_leaves_locally(
+        # selector=trinton.logical_ties(first=True, pitched=True),
+        selector=trinton.leaves(grace=False),
+        direction=abjad.DOWN,
+    ),
+    trinton.attachment_command(
+        attachments=[
+            abjad.LilyPondLiteral(
+                r"\override Staff.NoteHead.no-ledgers = ##t", site="before"
+            )
+        ],
+        selector=trinton.select_logical_ties_by_index(
+            [36], first=True, pitched=True, grace=False
+        ),
+    ),
+    trinton.linear_attachment_command(
+        attachments=itertools.cycle([abjad.StartBeam(), abjad.StopBeam()]),
+        selector=trinton.select_leaves_by_index(
+            [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 27, 28, 32, 33, 35, 36, 37, 38, 40],
+            grace=False,
+        ),
+    ),
+    trinton.continuous_glissando(zero_padding=True, selector=trinton.pleaves()),
+    trinton.attachment_command(
+        attachments=[abjad.Dynamic('"fff"')],
+        selector=trinton.select_leaves_by_index([0], pitched=True),
+    ),
+    voice=score["ricochet 1 lower voice"],
+)
+
+trinton.make_music(
     lambda _: trinton.select_target(_, (7, 9)),
     evans.PitchHandler([["e,", "b,"]]),
     library.stop_on_string(
