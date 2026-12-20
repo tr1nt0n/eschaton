@@ -3,6 +3,7 @@ from abjadext import rmakers
 import baca
 import evans
 import trinton
+import fractions
 import itertools
 from eschaton import library
 from eschaton import rhythm
@@ -762,6 +763,247 @@ trinton.make_music(
         direction=abjad.UP,
     ),
     voice=score["percussion 2 voice"],
+)
+
+# violin pitching
+
+trinton.make_music(
+    lambda _: trinton.select_target(_, (7, 9)),
+    evans.PitchHandler(
+        [["a'", "aqs'"]],
+    ),
+    # trinton.change_lines(
+    #     lines=5,
+    #     invisible_barlines=False,
+    #     clef="treble",
+    #     selector=trinton.select_leaves_by_index([0], pitched=True),
+    # ),
+    trinton.force_accidentals_command(
+        selector=trinton.logical_ties(first=True, pitched=True, grace=False)
+    ),
+    library.stop_on_string(
+        selector=trinton.select_logical_ties_by_index(
+            [0], last=True, pitched=True, grace=False
+        ),
+        direction=abjad.UP,
+    ),
+    trinton.attachment_command(
+        attachments=[
+            # abjad.LilyPondLiteral(
+            #     [
+            #         r"\revert Staff.Clef.stencil",
+            #         r"\once \override Staff.Clef.X-extent = ##f",
+            #         r"\once \override Staff.Clef.extra-offset = #'(-5 . 0)",
+            #     ],
+            #     site="before",
+            # ),
+            abjad.Dynamic("f"),
+        ],
+        selector=trinton.select_leaves_by_index([0], pitched=True, grace=False),
+    ),
+    trinton.hooked_spanner_command(
+        string=trinton.boxed_markup(
+            string="Senza vib.",
+            column="\column",
+            font_name="Bodoni72 Book Italic",
+            fontsize=0,
+            string_only=True,
+        ),
+        full_string=True,
+        padding=6.75,
+        style="dashed-line-with-hook",
+        selector=trinton.select_logical_ties_by_index(
+            [0, -1], pitched=True, first=True
+        ),
+        right_padding=2.5,
+    ),
+    voice=score["violin voice"],
+)
+
+
+# viola pitching
+
+trinton.make_music(
+    lambda _: trinton.select_target(_, (1,)),
+    trinton.attachment_command(
+        attachments=[abjad.Clef("alto")], selector=trinton.select_leaves_by_index([0])
+    ),
+    voice=score["viola voice"],
+)
+
+trinton.make_music(
+    lambda _: trinton.select_target(_, (7, 9)),
+    evans.PitchHandler([[9, fractions.Fraction(35, 4)]]),
+    # trinton.change_lines(
+    #     lines=5,
+    #     invisible_barlines=False,
+    #     clef="alto",
+    #     selector=trinton.select_leaves_by_index([0], pitched=True),
+    # ),
+    trinton.force_accidentals_command(
+        selector=trinton.logical_ties(first=True, pitched=True, grace=False)
+    ),
+    library.stop_on_string(
+        selector=trinton.select_logical_ties_by_index(
+            [0], last=True, pitched=True, grace=False
+        ),
+        direction=abjad.UP,
+    ),
+    trinton.attachment_command(
+        attachments=[
+            # abjad.LilyPondLiteral(
+            #     [
+            #         r"\revert Staff.Clef.stencil",
+            #         r"\once \override Staff.Clef.X-extent = ##f",
+            #         r"\once \override Staff.Clef.extra-offset = #'(-5 . 0)",
+            #     ],
+            #     site="before",
+            # ),
+            abjad.Dynamic("f"),
+        ],
+        selector=trinton.select_leaves_by_index([0], pitched=True, grace=False),
+    ),
+    trinton.hooked_spanner_command(
+        string=trinton.boxed_markup(
+            string="Senza vib.",
+            column="\column",
+            font_name="Bodoni72 Book Italic",
+            fontsize=0,
+            string_only=True,
+        ),
+        full_string=True,
+        padding=6,
+        style="dashed-line-with-hook",
+        selector=trinton.select_logical_ties_by_index(
+            [0, -1], pitched=True, first=True
+        ),
+        right_padding=2.5,
+    ),
+    voice=score["viola voice"],
+)
+
+# cello pitching
+
+trinton.make_music(
+    lambda _: trinton.select_target(_, (7, 9)),
+    evans.PitchHandler([["c,", "a,"]]),
+    library.stop_on_string(
+        selector=trinton.select_logical_ties_by_index(
+            [0], last=True, pitched=True, grace=False
+        ),
+        direction=abjad.DOWN,
+    ),
+    trinton.attachment_command(
+        attachments=[abjad.Clef("bass")], selector=trinton.select_leaves_by_index([0])
+    ),
+    # trinton.change_lines(
+    #     clef="bass",
+    #     lines=5,
+    #     invisible_barlines=False,
+    # ),
+    trinton.attachment_command(
+        attachments=[
+            # abjad.LilyPondLiteral(
+            #     [
+            #         r"\revert Staff.Clef.stencil",
+            #         r"\once \override Staff.Clef.X-extent = ##f",
+            #         r"\once \override Staff.Clef.extra-offset = #'(-2.5 . 0)",
+            #     ],
+            #     site="before",
+            # ),
+            abjad.Dynamic("fff"),
+        ],
+        selector=trinton.select_leaves_by_index([0], pitched=True, grace=False),
+    ),
+    trinton.hooked_spanner_command(
+        string=trinton.boxed_markup(
+            string=[r"III + IV", "Senza vib."],
+            column="\column",
+            font_name="Bodoni72 Book Italic",
+            fontsize=0,
+            string_only=True,
+        ),
+        full_string=True,
+        padding=7.5,
+        style="dashed-line-with-hook",
+        selector=trinton.select_logical_ties_by_index(
+            [0, -1], pitched=True, first=True
+        ),
+        right_padding=2,
+    ),
+    voice=score["cello voice"],
+)
+
+trinton.make_music(
+    lambda _: trinton.select_target(_, (1, 7)),
+    library.bow_contact_staff(
+        selector=trinton.select_leaves_by_index([0, -2, -1], pitched=True),
+        reset=None,
+        reversion_line_count=5,
+    ),
+    voice=score["cello voice"],
+)
+
+# contrabass pitching
+
+trinton.make_music(
+    lambda _: trinton.select_target(_, (7, 9)),
+    evans.PitchHandler([["e,", "b,"]]),
+    library.stop_on_string(
+        selector=trinton.select_logical_ties_by_index(
+            [0], last=True, pitched=True, grace=False
+        ),
+        direction=abjad.DOWN,
+    ),
+    trinton.attachment_command(
+        attachments=[abjad.Clef("bass")], selector=trinton.select_leaves_by_index([0])
+    ),
+    # trinton.change_lines(
+    #     clef="bass",
+    #     lines=5,
+    #     invisible_barlines=False,
+    # ),
+    trinton.attachment_command(
+        attachments=[
+            # abjad.LilyPondLiteral(
+            #     [
+            #         r"\revert Staff.Clef.stencil",
+            #         r"\once \override Staff.Clef.X-extent = ##f",
+            #         r"\once \override Staff.Clef.extra-offset = #'(-2.5 . 0)",
+            #     ],
+            #     site="before",
+            # ),
+            abjad.Dynamic("fff"),
+        ],
+        selector=trinton.select_leaves_by_index([0], pitched=True, grace=False),
+    ),
+    trinton.hooked_spanner_command(
+        string=trinton.boxed_markup(
+            string=[r"III + IV", "Senza vib."],
+            column="\column",
+            font_name="Bodoni72 Book Italic",
+            fontsize=0,
+            string_only=True,
+        ),
+        full_string=True,
+        padding=8,
+        style="dashed-line-with-hook",
+        selector=trinton.select_logical_ties_by_index(
+            [0, -1], pitched=True, first=True
+        ),
+        right_padding=2,
+    ),
+    voice=score["contrabass voice"],
+)
+
+trinton.make_music(
+    lambda _: trinton.select_target(_, (1, 7)),
+    library.bow_contact_staff(
+        selector=trinton.select_leaves_by_index([0, -2, -1], pitched=True),
+        reset=None,
+        reversion_line_count=5,
+    ),
+    voice=score["contrabass voice"],
 )
 
 # globals
