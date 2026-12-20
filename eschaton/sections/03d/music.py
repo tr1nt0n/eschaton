@@ -43,12 +43,12 @@ score = library.eschaton_score([(1, 8) for _ in range(52)])
 # meter
 
 for voice_name in [
-    "contrabass voice",
-    "cello voice",
+    # "contrabass voice",
+    # "cello voice",
     "guitar voice",
     "harp voice",
-    "percussion 2 voice",
-    "percussion 1 voice",
+    # "percussion 2 voice",
+    # "percussion 1 voice",
     "bassclarinet voice",
     "oboe voice",
     "altoflute voice",
@@ -94,12 +94,12 @@ trinton.make_music(
 )
 
 for voice_name in [
-    "contrabass voice",
-    "cello voice",
+    # "contrabass voice",
+    # "cello voice",
     "guitar voice",
     "harp voice",
-    "percussion 2 voice",
-    "percussion 1 voice",
+    # "percussion 2 voice",
+    # "percussion 1 voice",
     "bassclarinet voice",
     "oboe voice",
     "altoflute voice",
@@ -215,6 +215,69 @@ for voice_name in [
         voice=score[voice_name],
     )
 
+# bows rhythm
+
+for voice_name in [
+    "contrabass voice",
+    "cello voice",
+    "percussion 2 voice",
+    "percussion 1 voice",
+]:
+    trinton.make_music(
+        lambda _: trinton.select_target(_, (1, 21)),
+        evans.RhythmHandler(
+            trinton.handwrite_nested_tuplets(
+                tuplet_ratios=[
+                    (1, 1),
+                    (4, 3, 2),
+                    (2, 2, 2, 3),
+                    (1, 1, 1, 1),
+                    (1, 1, 2),
+                ],
+                preprocessor=trinton.fuse_sixteenths_preprocessor((8, 9, 9, 8, 8)),
+                nested_ratios=[
+                    (1, 1, 1),
+                    (1, 1),
+                    (1, 1, 1),
+                    (1, 1, 1, 1),
+                    (1, 1, 1, 1, 1),
+                    (1, 1, 1),
+                    (1, 1),
+                    (1, 1, 1),
+                ],
+                triple_nested_ratios=None,
+                nested_vectors=[8, 9, 10, 11, 12, 13, 14, 15],
+                nested_period=16,
+                triple_nested_vectors=None,
+                triple_nested_period=None,
+                extract_trivial_tuplets=True,
+                nested_selector=None,
+                triple_nested_selector=None,
+            )
+        ),
+        voice=score[voice_name],
+        preprocessor=trinton.fuse_sixteenths_preprocessor((8, 9, 9, 8, 8)),
+    )
+
+# tremolos rhythm
+
+for voice_name in [
+    "altoflute voice",
+    "oboe voice",
+    # "bassclarinet voice",
+    "guitar voice",
+    "harp voice",
+]:
+    trinton.make_music(
+        lambda _: trinton.select_target(_, (22, 26)),
+        rhythm.rhythm_3(
+            instrument="strings",
+            fuse_partitions=[2, 2, 1],
+            selector=trinton.leaves(grace=False),
+        ),
+        voice=score[voice_name],
+    )
+
 # flute rhythm
 
 trinton.make_music(
@@ -263,7 +326,295 @@ trinton.make_music(
     beam_meter=True,
 )
 
+# percussion 2 rhythm
+
+trinton.make_music(
+    lambda _: trinton.select_target(_, (33, 35)),
+    evans.RhythmHandler(evans.talea([1], 64, extra_counts=[12], treat_tuplets=False)),
+    rmakers.duration_bracket,
+    # evans.PitchHandler(
+    #     [
+    #         "b'",
+    #         "b''",
+    #         "fs'''",
+    #         "b'''",
+    #         "ds''''",
+    #         "fs''''",
+    #         "aqs''''",
+    #         "b''''",
+    #         "cs'''''",
+    #         "b''''",
+    #         "aqs''''",
+    #         "fs''''",
+    #         "ds''''",
+    #         "b'''",
+    #         "fs'''",
+    #         "b''",
+    #     ]
+    # ),
+    # trinton.change_notehead_command(
+    #     notehead="harmonic",
+    #     selector=trinton.pitched_selector(
+    #         pitches=[
+    #             "b''",
+    #             "fs'''",
+    #             "b'''",
+    #             "ds''''",
+    #             "fs''''",
+    #             "aqs''''",
+    #             "b''''",
+    #             "cs'''''",
+    #         ],
+    #         octave_specific=True,
+    #     ),
+    # ),
+    library.bracket_grace_command(),
+    voice=score["percussion 2 voice"],
+    preprocessor=trinton.fuse_eighths_preprocessor((100,)),
+    beam_meter=True,
+)
+
+# interlocking rhythms
+
+for voice_name in [
+    "altoflute voice",
+    # "cello voice",
+    # "contrabass voice",
+    "harp voice",
+]:
+    trinton.make_music(
+        lambda _: trinton.select_target(_, (36, 45)),
+        rhythm.rhythm_3(
+            instrument="strings",
+            fuse_partitions=[2, 2, 1],
+            selector=trinton.leaves(grace=False),
+        ),
+        voice=score[voice_name],
+    )
+
+for voice_name in [
+    "oboe voice",
+    "bassclarinet voice",
+    # "percussion 1 voice",
+    # "percussion 2 voice",
+    "guitar voice",
+]:
+    trinton.make_music(
+        lambda _: trinton.select_target(_, (36, 45)),
+        rhythm.rhythm_3(
+            instrument="strings",
+            fuse_partitions=[1, 2, 2],
+            selector=trinton.leaves(grace=False),
+        ),
+        voice=score[voice_name],
+    )
+
+for voice_name in ["percussion 1 voice", "percussion 2 voice"]:
+    trinton.make_music(
+        lambda _: trinton.select_target(_, (36, 45)),
+        evans.RhythmHandler(
+            trinton.handwrite_nested_tuplets(
+                tuplet_ratios=[(1, 1, 1, 1, 2, 2), (2, 2, 3, 3), (1,)],
+                preprocessor=trinton.fuse_eighths_preprocessor((3, 5, 2)),
+                nested_ratios=None,
+                triple_nested_ratios=None,
+                nested_vectors=None,
+                nested_period=None,
+                triple_nested_vectors=None,
+                triple_nested_period=None,
+                extract_trivial_tuplets=True,
+                nested_selector=None,
+                triple_nested_selector=None,
+            )
+        ),
+        voice=score[voice_name],
+        preprocessor=trinton.fuse_eighths_preprocessor((3, 5, 2)),
+    )
+
+for voice_name in ["contrabass voice", "cello voice"]:
+    trinton.make_music(
+        lambda _: trinton.select_target(_, (36, 45)),
+        evans.RhythmHandler(
+            trinton.handwrite_nested_tuplets(
+                tuplet_ratios=[
+                    (2, 1, 1, 2),
+                    (1, 1),
+                ],
+                preprocessor=trinton.fuse_quarters_preprocessor((3, 2)),
+                nested_ratios=[(2, 2, 1), (1, 1, 2, 2)],
+                triple_nested_ratios=None,
+                nested_vectors=[3, 4],
+                nested_period=6,
+                triple_nested_vectors=None,
+                triple_nested_period=None,
+                extract_trivial_tuplets=True,
+                nested_selector=None,
+                triple_nested_selector=None,
+            )
+        ),
+        voice=score[voice_name],
+        preprocessor=trinton.fuse_quarters_preprocessor((3, 2)),
+    )
+
+# rewrite time signatures
+
+trinton.change_time_signatures(
+    score=score,
+    global_context="Global Context",
+    measure_range=(1, 52),
+    replacement_signatures=[
+        (4, 8),
+        (9, 16),
+        (9, 16),
+        (4, 8),
+        (4, 8),
+        (5, 8),
+        (3, 8),
+        (3, 8),
+        (3, 8),
+        (3, 8),
+        (5, 8),
+        (5, 8),
+        (4, 8),
+    ],
+)
+
+for voice_name in [
+    "altoflute voice",
+    "oboe voice",
+    # "bassclarinet voice",
+    "percussion 1 voice",
+    "percussion 2 voice",
+    "guitar voice",
+    "harp voice",
+    "piano 1 voice",
+    "piano 2 voice",
+    "violin voice",
+    "viola voice",
+    "cello voice",
+    "contrabass voice",
+]:
+
+    trinton.make_music(
+        lambda _: trinton.select_target(_, (2, 3)),
+        trinton.rewrite_meter_command(boundary_depth=-2),
+        voice=score[voice_name],
+    )
+
+for voice_name in [
+    "bassclarinet voice",
+    "violin voice",
+    "viola voice",
+    "cello voice",
+    "contrabass voice",
+]:
+    trinton.make_music(
+        lambda _: trinton.select_target(_, (7, 9)),
+        trinton.rewrite_meter_command(boundary_depth=-1),
+        voice=score[voice_name],
+    )
+
+for voice_name in [
+    # "altoflute voice",
+    # "oboe voice",
+    # "bassclarinet voice",
+    "percussion 1 voice",
+    "percussion 2 voice",
+    "guitar voice",
+    # "harp voice",
+    "piano 1 voice",
+    "piano 2 voice",
+    "violin voice",
+    "viola voice",
+    "cello voice",
+    "contrabass voice",
+]:
+
+    trinton.make_music(
+        lambda _: trinton.select_target(_, (12, 13)),
+        trinton.rewrite_meter_command(boundary_depth=-1),
+        voice=score[voice_name],
+    )
+
+for voice_name in [
+    "altoflute voice",
+    "oboe voice",
+    # "bassclarinet voice",
+    # "percussion 1 voice",
+    # "percussion 2 voice",
+    # "guitar voice",
+    "harp voice",
+    # "piano 1 voice",
+    # "piano 2 voice",
+    # "violin voice",
+    # "viola voice",
+    # "cello voice",
+    # "contrabass voice",
+]:
+
+    trinton.make_music(
+        lambda _: trinton.select_target(_, (10, 13)),
+        trinton.rewrite_meter_command(boundary_depth=-1),
+        voice=score[voice_name],
+    )
+
+library.rewrite_empty_measures(score=score)
+
+
+# bass clarinet rhythms
+
+trinton.make_music(
+    lambda _: trinton.select_target(_, (2, 5)),
+    evans.RhythmHandler(
+        evans.tuplet(rhythm.return_section_1_figures(accent=None, index=0, stage=1))
+    ),
+    trinton.treat_tuplets(),
+    trinton.respell_tuplets_command(rewrite_brackets=False),
+    trinton.rewrite_meter_command(boundary_depth=-1),
+    voice=score["bassclarinet voice"],
+    preprocessor=trinton.fuse_sixteenths_preprocessor((9, 5, 4, 4, 4, 8)),
+)
+
+trinton.make_music(
+    lambda _: trinton.select_target(_, (10, 13)),
+    evans.RhythmHandler(
+        evans.tuplet(rhythm.return_section_1_figures(accent=None, index=36, stage=1))
+    ),
+    trinton.treat_tuplets(),
+    trinton.respell_tuplets_command(rewrite_brackets=False),
+    trinton.rewrite_meter_command(boundary_depth=-1),
+    voice=score["bassclarinet voice"],
+    preprocessor=trinton.fuse_sixteenths_preprocessor((3, 3, 10, 8, 2, 8)),
+)
+
 # pitching
+
+# bass clarinet pitching
+
+trinton.make_music(
+    lambda _: trinton.select_target(_, (7, 9)),
+    trinton.aftergrace_command(
+        slash=True,
+        selector=trinton.select_logical_ties_by_index([-1], pitched=True, grace=False),
+    ),
+    evans.PitchHandler(["eqf,", "dqs,"]),
+    library.transposition(
+        instrument="bass clarinet", selector=trinton.logical_ties(pitched=True)
+    ),
+    trinton.continuous_glissando(
+        zero_padding=True, selector=trinton.logical_ties(pitched=True)
+    ),
+    trinton.linear_attachment_command(
+        attachments=itertools.cycle([abjad.StartSlur(), abjad.StopSlur()]),
+        selector=trinton.select_leaves_by_index([-2, -1], pitched=True),
+    ),
+    trinton.attachment_command(
+        attachments=[abjad.Dynamic("p")],
+        selector=trinton.select_leaves_by_index([0], pitched=True, grace=False),
+    ),
+    voice=score["bassclarinet voice"],
+    beam_meter=True,
+)
 
 # globals
 

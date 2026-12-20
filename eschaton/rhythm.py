@@ -100,7 +100,7 @@ def rhythm_3(
 
         if instrument == "strings":
             partitioned_subdivisions = abjad.select.partition_by_counts(
-                argument,
+                subdivisions,
                 fuse_partitions,
                 cyclic=True,
                 overhang=True,

@@ -274,6 +274,29 @@ def write_short_instrument_names(score):
 # notation tools
 
 
+def rewrite_empty_measures(score, voice_names=None):
+    if voice_names is not None:
+        voices = [score[_] for _ in voice_names]
+    else:
+        voices = abjad.iterate.components(score["Staff Group"], abjad.Staff)
+
+    for voice in voices:
+        shards = abjad.select.group_by_measure(abjad.select.leaves(voice))
+        relevant_shards = []
+        for shard in shards:
+            if (
+                all(isinstance(leaf, abjad.Rest) for leaf in shard)
+                or all(isinstance(leaf, abjad.MultimeasureRest) for leaf in shard)
+                or all(isinstance(leaf, abjad.Skip) for leaf in shard)
+            ):
+                relevant_shards.append(shard)
+
+        rewrite_command = trinton.rewrite_meter_command(boundary_depth=-2)
+
+        for shard in relevant_shards:
+            rewrite_command(shard)
+
+
 def moaning_graces(selector=trinton.pleaves(grace=False)):
     def graces(argument):
         selections = selector(argument)
