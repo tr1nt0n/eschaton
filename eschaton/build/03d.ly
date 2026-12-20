@@ -22,8 +22,12 @@
             \time 3/8
             s1 * 3/8
             \once \override Score.TimeSignature.stencil = ##f
+              %! +SCORE
+            \set Score.proportionalNotationDuration = #(ly:make-moment 1/100)
             \time 3/8
             s1 * 3/8
+              %! +SCORE
+            \set Score.proportionalNotationDuration = #(ly:make-moment 1/40)
             \once \override Score.TimeSignature.stencil = ##f
             \time 3/8
             s1 * 3/8
@@ -112,225 +116,322 @@
                                         \set stemLeftBeamCount = 0
                                         \set stemRightBeamCount = 1
                                         \override Staff.Stem.stemlet-length = 0.75
-                                        c'64
+                                        a'64
+                                        \pp
                                         [
+                                        (
+                                        \<
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        a''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        e'''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        a'''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        cs''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        e''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        gqs''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        a''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        b''''64
+                                        \ff
+                                        \>
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        a''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        gqs''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        e''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        cs''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        a'''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        e'''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        a''64
+                                        )
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        a'64
+                                        \pp
+                                        (
+                                        \<
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        a''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        e'''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        a'''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        cs''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        e''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        gqs''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        a''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        b''''64
+                                        \ff
+                                        \>
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        a''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        gqs''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        e''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        cs''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        a'''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        e'''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        a''64
+                                        )
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        a'64
+                                        \pp
+                                        (
+                                        \<
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        a''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        e'''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        a'''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        cs''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        e''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        gqs''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        a''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        b''''64
+                                        \ff
+                                        \>
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        a''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        gqs''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        e''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        cs''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        a'''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        e'''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        a''64
+                                        )
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        a'64
+                                        \pp
+                                        (
+                                        \<
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        a''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        e'''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        a'''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        cs''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        e''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        gqs''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        a''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        b''''64
+                                        \ff
+                                        \>
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        a''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        gqs''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        e''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        cs''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        a'''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        e'''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        a''64
+                                        )
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        a'64
+                                        \pp
+                                        (
+                                        \<
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        a''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        e'''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        a'''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        cs''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        e''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        gqs''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        \tweak style #'harmonic
+                                        a''''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 0
                                         \revert Staff.Stem.stemlet-length
-                                        c'64
+                                        \tweak style #'harmonic
+                                        b''''64
+                                        \ff
+                                        )
                                         ]
                                         \set fontSize = #-1
                                         \revert Staff.Beam.beam-thickness
@@ -452,11 +553,11 @@
                                         c'8
                                     }
                                     \override Dots.staff-position = #2
-                                    fqs4
+                                    dqf4
                                     \p
                                     - \abjad-zero-padding-glissando
                                     \glissando
-                                    eqs8
+                                    cqs8
                                       %! abjad.glissando(7)
                                     - \abjad-zero-padding-glissando
                                       %! abjad.glissando(7)
@@ -471,7 +572,7 @@
                                       %! abjad.glissando(1)
                                     \override NoteHead.no-ledgers = ##t
                                     \override Staff.Stem.stemlet-length = 0.75
-                                    eqs16
+                                    cqs16
                                     [
                                       %! abjad.glissando(6)
                                     \revert Accidental.stencil
@@ -481,7 +582,7 @@
                                     \revert NoteHead.no-ledgers
                                       %! abjad.glissando(6)
                                     \undo \hide NoteHead
-                                    fqs16
+                                    dqf16
                                       %! abjad.glissando(7)
                                     - \abjad-zero-padding-glissando
                                       %! abjad.glissando(7)
@@ -495,7 +596,7 @@
                                     \override NoteColumn.glissando-skip = ##t
                                       %! abjad.glissando(1)
                                     \override NoteHead.no-ledgers = ##t
-                                    fqs8
+                                    dqf8
                                       %! abjad.glissando(6)
                                     \revert Accidental.stencil
                                       %! abjad.glissando(6)
@@ -505,7 +606,7 @@
                                       %! abjad.glissando(6)
                                     \undo \hide NoteHead
                                     \revert Staff.Stem.stemlet-length
-                                    eqs8
+                                    cqs8
                                     ]
                                       %! abjad.glissando(7)
                                     - \abjad-zero-padding-glissando
@@ -520,7 +621,7 @@
                                     \override NoteColumn.glissando-skip = ##t
                                       %! abjad.glissando(1)
                                     \override NoteHead.no-ledgers = ##t
-                                    eqs8
+                                    cqs8
                                       %! abjad.glissando(6)
                                     \revert Accidental.stencil
                                       %! abjad.glissando(6)
@@ -530,14 +631,14 @@
                                       %! abjad.glissando(6)
                                     \undo \hide NoteHead
                                     \afterGrace
-                                    fqs4
+                                    dqf4
                                     (
                                     - \abjad-zero-padding-glissando
                                     \glissando
                                     {
                                         \revert Dots.staff-position
                                         \once \override Flag.stroke-style = #"grace"
-                                        eqs16
+                                        cqs16
                                         )
                                     }
                                     \tweak text #tuplet-number::calc-fraction-text
@@ -801,114 +902,136 @@
                                         \set stemLeftBeamCount = 0
                                         \set stemRightBeamCount = 1
                                         \override Staff.Stem.stemlet-length = 0.75
-                                        c'64
+                                        ef'64
+                                        \ff
+                                        ^ \markup \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { w/ soft yarn mallets }
                                         [
+                                        (
+                                        \>
+                                        \sustainOn
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        b'64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        a''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        ef'''64
+                                        \pp
+                                        \<
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        b''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        a''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        ef''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        b'64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        a'64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        ef'64
+                                        \ff
+                                        \>
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        b'64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        a''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        ef'''64
+                                        \pp
+                                        \<
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        b''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        a''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        ef''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        b'64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        a'64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        ef'64
+                                        \ff
+                                        \>
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        b'64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        a''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        ef'''64
+                                        \pp
+                                        \<
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        b''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        a''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        ef''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        b'64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        a'64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        ef'64
+                                        \ff
+                                        \>
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        b'64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        a''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        ef'''64
+                                        \pp
+                                        \<
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        b''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        a''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        ef''64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 1
-                                        c'64
+                                        b'64
                                         \set stemLeftBeamCount = 1
                                         \set stemRightBeamCount = 0
                                         \revert Staff.Stem.stemlet-length
-                                        c'64
+                                        a'64
+                                        \ff
+                                        )
+                                        \sustainOff
                                         ]
                                         \set fontSize = #-1
                                         \revert Staff.Beam.beam-thickness

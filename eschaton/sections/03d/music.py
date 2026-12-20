@@ -589,6 +589,83 @@ trinton.make_music(
 
 # pitching
 
+# flute pitching
+
+trinton.make_music(
+    lambda _: trinton.select_target(_, (7, 9)),
+    evans.PitchHandler(
+        [
+            "a'",
+            "a''",
+            "e'''",
+            "a'''",
+            "cs''''",
+            "e''''",
+            "gqs''''",
+            "a''''",
+            "b''''",
+            "a''''",
+            "gqs''''",
+            "e''''",
+            "cs''''",
+            "a'''",
+            "e'''",
+            "a''",
+        ]
+    ),
+    trinton.change_notehead_command(
+        notehead="harmonic",
+        selector=trinton.pitched_selector(
+            pitches=[
+                "a''",
+                "e'''",
+                "a'''",
+                "cs''''",
+                "e''''",
+                "gqs''''",
+                "a''''",
+                "b''''",
+            ],
+            octave_specific=True,
+        ),
+    ),
+    trinton.linear_attachment_command(
+        attachments=itertools.cycle([abjad.StartSlur(), abjad.StopSlur()]),
+        selector=trinton.patterned_leaf_index_selector([0, 15], 16, pitched=True),
+    ),
+    trinton.attachment_command(
+        attachments=[abjad.StopSlur()],
+        selector=trinton.select_leaves_by_index([-1], pitched=True),
+    ),
+    trinton.linear_attachment_command(
+        attachments=itertools.cycle(
+            [
+                abjad.Dynamic("pp"),
+                abjad.Dynamic("ff"),
+            ]
+        ),
+        selector=trinton.patterned_leaf_index_selector([0, 8], 16, pitched=True),
+    ),
+    trinton.linear_attachment_command(
+        attachments=itertools.cycle(
+            [
+                abjad.StartHairpin("<"),
+                abjad.StartHairpin(">"),
+            ]
+        ),
+        selector=trinton.patterned_leaf_index_selector(
+            [0, 8], 16, pitched=True, exclude=[-1]
+        ),
+    ),
+    # trinton.attachment_command(
+    #     attachments=[
+    #         abjad.Dynamic("pp")
+    #     ],
+    #     selector=trinton.select_leaves_by_index([-1], pitched=True)
+    # ),
+    voice=score["altoflute voice"],
+)
+
 # bass clarinet pitching
 
 trinton.make_music(
@@ -597,10 +674,16 @@ trinton.make_music(
         slash=True,
         selector=trinton.select_logical_ties_by_index([-1], pitched=True, grace=False),
     ),
-    evans.PitchHandler(["eqf,", "dqs,"]),
+    evans.PitchHandler(["bqs,,", "asqs,,"]),
     library.transposition(
         instrument="bass clarinet", selector=trinton.logical_ties(pitched=True)
     ),
+    # trinton.attachment_command(
+    #     attachments=[
+    #         abjad.Clef("bass")
+    #     ],
+    #     selector=trinton.select_leaves_by_index([0], pitched=True)
+    # ),
     trinton.continuous_glissando(
         zero_padding=True, selector=trinton.logical_ties(pitched=True)
     ),
@@ -614,6 +697,71 @@ trinton.make_music(
     ),
     voice=score["bassclarinet voice"],
     beam_meter=True,
+)
+
+# percussion 2 pitching
+
+trinton.make_music(
+    lambda _: trinton.select_target(_, (7, 9)),
+    evans.PitchHandler(
+        [
+            "ef'",
+            "b'",
+            "a''",
+            "ef'''",
+            "b''",
+            "a''",
+            "ef''",
+            "b'",
+            "a'",
+        ]
+    ),
+    trinton.linear_attachment_command(
+        attachments=itertools.cycle(
+            [
+                abjad.Dynamic("ff"),
+                abjad.Dynamic("pp"),
+            ]
+        ),
+        selector=trinton.patterned_leaf_index_selector([0, 3], 9, pitched=True),
+    ),
+    trinton.linear_attachment_command(
+        attachments=itertools.cycle(
+            [
+                abjad.StartHairpin(">"),
+                abjad.StartHairpin("<"),
+            ]
+        ),
+        selector=trinton.patterned_leaf_index_selector(
+            [0, 3], 9, pitched=True, exclude=[-6, -5, -4, -3, -2, -1]
+        ),
+    ),
+    trinton.linear_attachment_command(
+        attachments=[abjad.StartHairpin("<"), abjad.Dynamic("ff")],
+        selector=trinton.select_leaves_by_index([-6, -1], pitched=True),
+    ),
+    trinton.linear_attachment_command(
+        attachments=[abjad.StartSlur(), abjad.StopSlur()],
+        selector=trinton.select_leaves_by_index([0, -1], pitched=True),
+    ),
+    trinton.linear_attachment_command(
+        attachments=[abjad.StartPianoPedal(), abjad.StopPianoPedal()],
+        selector=trinton.select_leaves_by_index([0, -1], pitched=True),
+    ),
+    trinton.attachment_command(
+        attachments=[
+            trinton.boxed_markup(
+                string=r"w/ soft yarn mallets",
+                column="\center-column",
+                font_name="Bodoni72 Book Italic",
+                fontsize=0,
+                string_only=False,
+            ),
+        ],
+        selector=trinton.select_leaves_by_index([0], pitched=True),
+        direction=abjad.UP,
+    ),
+    voice=score["percussion 2 voice"],
 )
 
 # globals
@@ -903,24 +1051,24 @@ trinton.remove_redundant_time_signatures(score=score)
 #     voice=score["Global Context"],
 # )
 
-# trinton.make_music(
-#     lambda _: trinton.select_target(_, (11,)),
-#     trinton.attachment_command(
-#         attachments=[
-#             abjad.LilyPondLiteral(
-#                 r"\set Score.proportionalNotationDuration = #(ly:make-moment 1/80)",
-#                 site="before",
-#             ),
-#             abjad.LilyPondLiteral(
-#                 r"\set Score.proportionalNotationDuration = #(ly:make-moment 1/40)",
-#                 site="absolute_after",
-#             ),
-#         ],
-#         selector=trinton.select_leaves_by_index([0]),
-#         tag=abjad.Tag("+SCORE"),
-#     ),
-#     voice=score["Global Context"],
-# )
+trinton.make_music(
+    lambda _: trinton.select_target(_, (9,)),
+    trinton.attachment_command(
+        attachments=[
+            abjad.LilyPondLiteral(
+                r"\set Score.proportionalNotationDuration = #(ly:make-moment 1/100)",
+                site="before",
+            ),
+            abjad.LilyPondLiteral(
+                r"\set Score.proportionalNotationDuration = #(ly:make-moment 1/40)",
+                site="absolute_after",
+            ),
+        ],
+        selector=trinton.select_leaves_by_index([0]),
+        tag=abjad.Tag("+SCORE"),
+    ),
+    voice=score["Global Context"],
+)
 
 # trinton.make_music(
 #     lambda _: trinton.select_target(_, (8,)),
