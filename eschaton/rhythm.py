@@ -337,6 +337,76 @@ def rhythm_5(
     return make_rhythm_5
 
 
+def bass_clarinet_staff_fingerings(
+    selector=abjad.select.components,
+    voice_label=1,
+):
+    def fingering(argument):
+        original_voice = abjad.Voice(name=f"teeth voice {voice_label}")
+        abjad.mutate.wrap(abjad.mutate.copy(argument), original_voice)
+
+        copied_selections = abjad.mutate.copy(argument)
+
+        fingering_voice = abjad.Voice(name=f"fingering voice {voice_label}")
+        abjad.mutate.wrap(copied_selections, fingering_voice)
+
+        for logical_tie in abjad.select.logical_ties(fingering_voice, pitched=True):
+            first_leaf = abjad.select.leaf(logical_tie, 0)
+            abjad.attach(
+                abjad.LilyPondLiteral(
+                    [
+                        r"\once \override Voice.NoteHead.transparent = ##f",
+                        r"\once \override NoteHead.duration-log = 2",
+                    ],
+                    site="before",
+                ),
+                first_leaf,
+            )
+
+        abjad.attach(
+            abjad.LilyPondLiteral(
+                [
+                    r"\voiceOne",
+                    r"\override Voice.Accidental.color = #(x11-color 'LightSlateBlue)",
+                    r"\override Voice.Beam.stencil = ##f",
+                    r"\override Voice.Dots.color = #(x11-color 'LightSlateBlue)",
+                    r"\override Voice.Flag.stencil = ##f",
+                    r"\override Voice.Glissando.color = #(x11-color 'LightSlateBlue)",
+                    # r"\override Voice.NoteHead.transparent = ##t",
+                    r"\override Voice.NoteHead.color = #(x11-color 'LightSlateBlue)",
+                    r"\override Voice.NoteHead.layer = 1000",
+                    r"\override Voice.Rest.transparent = ##t",
+                    r"\override Voice.Stem.stencil = ##f",
+                    r"\override Voice.Tie.stencil = ##f",
+                    r"\override Voice.TupletNumber.stencil = ##f",
+                    r"\override Voice.TupletBracket.stencil = ##f",
+                ],
+                site="before",
+            ),
+            abjad.select.leaf(fingering_voice, 0),
+        )
+        abjad.attach(
+            abjad.LilyPondLiteral(
+                [
+                    r"\voiceTwo",
+                    # r"\override Voice.TupletBracket.direction = #UP",
+                    r"\override Voice.TupletBracket.outside-staff-priority = #500",
+                ],
+                site="before",
+            ),
+            abjad.select.leaf(original_voice, 0),
+        )
+
+        voice_container = abjad.Container(simultaneous=True)
+        abjad.mutate.wrap(original_voice, voice_container)
+        voice_container.append(fingering_voice)
+        abjad.attach(abjad.LilyPondLiteral(r"\oneVoice", site="after"), voice_container)
+
+        abjad.mutate.replace(argument, voice_container)
+
+    return fingering
+
+
 def harmonic_glissando_ricochet(
     selector=abjad.select.components,
     ricochet_selector=trinton.logical_ties(pitched=True, grace=False),

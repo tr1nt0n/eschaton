@@ -606,7 +606,8 @@ def smorzando(selector, angles=1, padding=0, direction=abjad.UP):
         markup = abjad.bundle(markup, abjad.Tweak(rf"- \tweak padding {padding}"))
         markup = abjad.bundle(markup, abjad.Tweak(rf"- \tweak X-extent ##f"))
 
-        abjad.attach(markup, selections[0], direction=direction)
+        for selection in selections:
+            abjad.attach(markup, selection, direction=direction)
 
     return smorz
 

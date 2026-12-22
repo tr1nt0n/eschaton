@@ -4,40 +4,55 @@
         {
             \time 4/8
             s1 * 1/2
+            \noBreak
             \time 9/16
             s1 * 9/16
+            \break
             \once \override Score.TimeSignature.stencil = ##f
             \time 9/16
             s1 * 9/16
+            \noBreak
             \time 4/8
             s1 * 1/2
+            \break
             \once \override Score.TimeSignature.stencil = ##f
             \time 4/8
             s1 * 1/2
+            \noBreak
             \time 5/8
             s1 * 5/8
+            \break
             \time 3/8
             s1 * 3/8
+            \noBreak
             \once \override Score.TimeSignature.stencil = ##f
             \time 3/8
             s1 * 3/8
+            \break
+            \noPageBreak
             \once \override Score.TimeSignature.stencil = ##f
               %! +SCORE
             \set Score.proportionalNotationDuration = #(ly:make-moment 1/100)
             \time 3/8
             s1 * 3/8
+            \break
+            \pageBreak
               %! +SCORE
             \set Score.proportionalNotationDuration = #(ly:make-moment 1/40)
             \once \override Score.TimeSignature.stencil = ##f
             \time 3/8
             s1 * 3/8
+            \noBreak
             \time 5/8
             s1 * 5/8
+            \break
             \once \override Score.TimeSignature.stencil = ##f
             \time 5/8
             s1 * 5/8
+            \noBreak
             \time 4/8
             s1 * 1/2
+            \pageBreak
         }
         \tag #'group1
         {
@@ -56,20 +71,974 @@
                                     \set Staff.instrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book") { Flute }
                                       %! +SCORE
                                     \set Staff.shortInstrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book Italic") { Fl. }
-                                    c'2
-                                    c'4.
+                                    cs'2
+                                    - \tenuto
+                                    \p
+                                    - \tweak X-extent ##f
+                                    - \tweak padding 0
+                                    ^ \markup {
+                                                \hspace #-0.5
+                                                \override #'(font-name . "ekmelos")
+                                                \fontsize #7
+                                                {
+                                                    {
+                                                        \char ##xe610
+                                                    }
+                                                    \hspace #-0.77
+                                                    {
+                                                        \char ##xe611
+                                                    }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                }
+                                            }
+                                    - \tweak X-extent ##f
+                                    - \tweak Y-extent ##f
+                                    - \tweak Y-offset 0.5
+                                    - \tweak padding #12.5
+                                    - \abjad-solid-line-with-arrow
+                                    - \tweak bound-details.left.text \markup \concat { \tremolo-largo \hspace #0.5 }
+                                    \startTextSpanOne
+                                    cs'4.
+                                    - \tenuto
+                                    - \tweak X-extent ##f
+                                    - \tweak padding 0
+                                    ^ \markup {
+                                                \hspace #-0.5
+                                                \override #'(font-name . "ekmelos")
+                                                \fontsize #7
+                                                {
+                                                    {
+                                                        \char ##xe610
+                                                    }
+                                                    \hspace #-0.77
+                                                    {
+                                                        \char ##xe611
+                                                    }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                }
+                                            }
+                                    \stopTextSpanOne
+                                    - \tweak X-extent ##f
+                                    - \tweak Y-extent ##f
+                                    - \tweak Y-offset 0.5
+                                    - \tweak padding #12.5
+                                    - \abjad-solid-line-with-arrow
+                                    - \tweak bound-details.left.text \markup \concat { \tremolo-moderato \hspace #0.5 }
+                                    \startTextSpanOne
                                     ~
-                                    c'8.
-                                    c'4.
+                                    cs'8.
+                                    cs'4.
+                                    - \tenuto
+                                    - \tweak X-extent ##f
+                                    - \tweak padding 0
+                                    ^ \markup {
+                                                \hspace #-0.5
+                                                \override #'(font-name . "ekmelos")
+                                                \fontsize #7
+                                                {
+                                                    {
+                                                        \char ##xe610
+                                                    }
+                                                    \hspace #-0.77
+                                                    {
+                                                        \char ##xe611
+                                                    }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                }
+                                            }
+                                    \stopTextSpanOne
+                                    - \tweak X-extent ##f
+                                    - \tweak Y-extent ##f
+                                    - \tweak Y-offset 0.5
+                                    - \tweak padding #12.5
+                                    - \abjad-solid-line-with-arrow
+                                    - \tweak bound-details.left.text \markup \concat { \tremolo-largo \hspace #0.5 }
+                                    \startTextSpanOne
                                     ~
-                                    c'8.
-                                    c'2
-                                    c'2
-                                    c'4.
+                                    cs'8.
+                                    cs'2
+                                    - \tenuto
+                                    - \tweak X-extent ##f
+                                    - \tweak padding 0
+                                    ^ \markup {
+                                                \hspace #-0.5
+                                                \override #'(font-name . "ekmelos")
+                                                \fontsize #7
+                                                {
+                                                    {
+                                                        \char ##xe610
+                                                    }
+                                                    \hspace #-0.77
+                                                    {
+                                                        \char ##xe611
+                                                    }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                }
+                                            }
+                                    \stopTextSpanOne
+                                    - \tweak X-extent ##f
+                                    - \tweak Y-extent ##f
+                                    - \tweak Y-offset 0.5
+                                    - \tweak padding #12.5
+                                    - \abjad-solid-line-with-arrow
+                                    - \tweak bound-details.left.text \markup \concat { \tremolo-stretto \hspace #0.5 }
+                                    \startTextSpanOne
+                                    cs'2
+                                    - \tenuto
+                                    - \tweak X-extent ##f
+                                    - \tweak padding 0
+                                    ^ \markup {
+                                                \hspace #-0.5
+                                                \override #'(font-name . "ekmelos")
+                                                \fontsize #7
+                                                {
+                                                    {
+                                                        \char ##xe610
+                                                    }
+                                                    \hspace #-0.77
+                                                    {
+                                                        \char ##xe611
+                                                    }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                }
+                                            }
+                                    \stopTextSpanOne
+                                    - \tweak X-extent ##f
+                                    - \tweak Y-extent ##f
+                                    - \tweak Y-offset 0.5
+                                    - \tweak padding #12.5
+                                    - \abjad-solid-line-with-arrow
+                                    - \tweak bound-details.left.text \markup \concat { \tremolo-moderato \hspace #0.5 }
+                                    \startTextSpanOne
+                                    cs'4.
+                                    - \tenuto
+                                    - \tweak X-extent ##f
+                                    - \tweak padding 0
+                                    ^ \markup {
+                                                \hspace #-0.5
+                                                \override #'(font-name . "ekmelos")
+                                                \fontsize #7
+                                                {
+                                                    {
+                                                        \char ##xe610
+                                                    }
+                                                    \hspace #-0.77
+                                                    {
+                                                        \char ##xe611
+                                                    }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe610
+                                                        }
+                                                        \hspace #-0.77
+                                                        {
+                                                            \char ##xe611
+                                                        }
+                                                }
+                                            }
+                                    \stopTextSpanOne
+                                    - \tweak X-extent ##f
+                                    - \tweak Y-extent ##f
+                                    - \tweak Y-offset 0.5
+                                    - \tweak padding #12.5
+                                    - \abjad-solid-line-with-arrow
+                                    - \tweak bound-details.left.text \markup \concat { \tremolo-largo \hspace #0.5 }
+                                    \startTextSpanOne
                                     \times 2/3
                                     {
-                                        c'4
-                                        c'8
+                                        cs'4
+                                        - \tenuto
+                                        \stopTextSpanOne
+                                        - \tweak X-extent ##f
+                                        - \tweak Y-extent ##f
+                                        - \tweak Y-offset 0.5
+                                        - \tweak padding #12.5
+                                        - \abjad-solid-line-with-arrow
+                                        - \tweak bound-details.left.text \markup \concat { \tremolo-moderato \hspace #0.5 }
+                                        - \tweak bound-details.right.text \tremolo-largo
+                                        \startTextSpanOne
+                                        cs'8
+                                        - \tenuto
+                                        \stopTextSpanOne
                                     }
                                     r4.
                                     \override TupletNumber.text = \markup \scale #'(0.75 . 0.75) \score
@@ -496,62 +1465,1755 @@
                             {
                                 \context Voice = "bassclarinet voice"
                                 {
-                                    \set Staff.instrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book") { Bass Clarinet }
-                                      %! +SCORE
-                                    \set Staff.shortInstrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book Italic") { Bcl. }
-                                    c'2
-                                    \tweak text #tuplet-number::calc-fraction-text
-                                    \times 9/8
-                                    {
-                                        c'8.
-                                        c'16
-                                        c'16
-                                        c'8
-                                        c'16
-                                    }
-                                    \tweak text #tuplet-number::calc-fraction-text
-                                    \times 10/8
-                                    {
-                                        c'16.
-                                        c'32
-                                        c'32
-                                        c'32
-                                        c'16
-                                    }
-                                    c'16
-                                    ~
-                                    c'32
-                                    c'32
-                                    c'16
-                                    c'32
-                                    c'32
-                                    c'16.
-                                    c'32
-                                    ~
-                                    c'32
-                                    c'32
-                                    c'32
-                                    c'32
-                                    c'32
-                                    c'16.
-                                    c'32
-                                    c'16
-                                    c'32
-                                    c'16
-                                    c'16
-                                    ~
-                                    c'8
-                                    c'16
-                                    c'16
-                                    c'8
-                                    c'8.
-                                    c'8.
-                                    \times 2/3
-                                    {
-                                        c'8
-                                        c'8
-                                        c'8
-                                    }
+                                    <<
+                                        \context Voice = "teeth voice 1"
+                                        {
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                            \set Staff.instrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book") { Bass Clarinet }
+                                              %! +SCORE
+                                            \set Staff.shortInstrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book Italic") { Bcl. }
+                                            \voiceTwo
+                                            \override Voice.TupletBracket.outside-staff-priority = #500
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                            \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                            \afterGrace
+                                            e'''2
+                                            \pp
+                                            ^ \tenuto
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            - \tweak padding #8.5
+                                            - \abjad-dashed-line-with-hook
+                                            - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { Teeth on reed } \hspace #0.5 }
+                                            - \tweak bound-details.right.padding -2
+                                            \startTextSpan
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override RepeatTie.transparent = ##t
+                                                \once \override Beam.stencil = ##f
+                                                \once \override Flag.stencil = ##f
+                                                \once \override Dots.stencil = ##f
+                                                \once \override Tie.stencil = ##f
+                                                \once \override NoteHead.duration-log = 2
+                                                \once \override Stem.stencil = ##f
+                                                \once \override NoteHead.transparent = ##t
+                                                  %! abjad.glissando(1)
+                                                \hide NoteHead
+                                                  %! abjad.glissando(1)
+                                                \override Accidental.stencil = ##f
+                                                  %! abjad.glissando(1)
+                                                \override NoteColumn.glissando-skip = ##t
+                                                  %! abjad.glissando(1)
+                                                \override NoteHead.no-ledgers = ##t
+                                                  %! abjad.glissando(6)
+                                                \revert Accidental.stencil
+                                                  %! abjad.glissando(6)
+                                                \revert NoteColumn.glissando-skip
+                                                  %! abjad.glissando(6)
+                                                \revert NoteHead.no-ledgers
+                                                  %! abjad.glissando(6)
+                                                \undo \hide NoteHead
+                                                e'''16
+                                            }
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 9/8
+                                            {
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                                \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                                e'''8.
+                                                ^ \tenuto
+                                                [
+                                                  %! abjad.glissando(7)
+                                                - \abjad-zero-padding-glissando
+                                                  %! abjad.glissando(7)
+                                                \glissando
+                                                ^ (
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                                  %! abjad.glissando(1)
+                                                \hide NoteHead
+                                                  %! abjad.glissando(1)
+                                                \override Accidental.stencil = ##f
+                                                  %! abjad.glissando(1)
+                                                \override NoteColumn.glissando-skip = ##t
+                                                  %! abjad.glissando(1)
+                                                \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                                \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                                e'''16
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                                \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                                e'''16
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                                \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                                e'''8
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                                \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                                \afterGrace
+                                                e'''16
+                                                ]
+                                                {
+                                                    \once \override Accidental.stencil = ##f
+                                                    \once \override Dots.staff-position = #2
+                                                    \once \override NoteHead.no-ledgers = ##t
+                                                    \once \override RepeatTie.transparent = ##t
+                                                    \once \override Beam.stencil = ##f
+                                                    \once \override Flag.stencil = ##f
+                                                    \once \override Dots.stencil = ##f
+                                                    \once \override Tie.stencil = ##f
+                                                    \once \override NoteHead.duration-log = 2
+                                                    \once \override Stem.stencil = ##f
+                                                    \once \override NoteHead.transparent = ##t
+                                                      %! abjad.glissando(6)
+                                                    \revert Accidental.stencil
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteColumn.glissando-skip
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteHead.no-ledgers
+                                                      %! abjad.glissando(6)
+                                                    \undo \hide NoteHead
+                                                    e'''16
+                                                    )
+                                                }
+                                            }
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 10/8
+                                            {
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                                \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                                e'''16.
+                                                ^ \tenuto
+                                                [
+                                                  %! abjad.glissando(7)
+                                                - \abjad-zero-padding-glissando
+                                                  %! abjad.glissando(7)
+                                                \glissando
+                                                ^ (
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                                  %! abjad.glissando(1)
+                                                \hide NoteHead
+                                                  %! abjad.glissando(1)
+                                                \override Accidental.stencil = ##f
+                                                  %! abjad.glissando(1)
+                                                \override NoteColumn.glissando-skip = ##t
+                                                  %! abjad.glissando(1)
+                                                \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                                \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                                e'''32
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                                \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                                e'''32
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                                \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                                e'''32
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                                \set stemLeftBeamCount = 2
+                                                \set stemRightBeamCount = 1
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                                \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                                e'''16
+                                            }
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                            \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                            e'''16
+                                            ]
+                                            ~
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                            \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                            e'''32
+                                            [
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                            \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                            e'''32
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                            \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                            e'''16
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                            \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                            e'''32
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                            \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                            \afterGrace
+                                            e'''32
+                                            ]
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override RepeatTie.transparent = ##t
+                                                \once \override Beam.stencil = ##f
+                                                \once \override Flag.stencil = ##f
+                                                \once \override Dots.stencil = ##f
+                                                \once \override Tie.stencil = ##f
+                                                \once \override NoteHead.duration-log = 2
+                                                \once \override Stem.stencil = ##f
+                                                \once \override NoteHead.transparent = ##t
+                                                  %! abjad.glissando(6)
+                                                \revert Accidental.stencil
+                                                  %! abjad.glissando(6)
+                                                \revert NoteColumn.glissando-skip
+                                                  %! abjad.glissando(6)
+                                                \revert NoteHead.no-ledgers
+                                                  %! abjad.glissando(6)
+                                                \undo \hide NoteHead
+                                                e'''16
+                                                )
+                                            }
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                            \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                            e'''16.
+                                            ^ \tenuto
+                                            [
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            ^ (
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                            \set stemLeftBeamCount = 3
+                                            \set stemRightBeamCount = 1
+                                              %! abjad.glissando(1)
+                                            \hide NoteHead
+                                              %! abjad.glissando(1)
+                                            \override Accidental.stencil = ##f
+                                              %! abjad.glissando(1)
+                                            \override NoteColumn.glissando-skip = ##t
+                                              %! abjad.glissando(1)
+                                            \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                            \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                            e'''32
+                                            ~
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                            \set stemLeftBeamCount = 1
+                                            \set stemRightBeamCount = 3
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                            \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                            e'''32
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                            \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                            e'''32
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                            \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                            e'''32
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                            \set stemLeftBeamCount = 3
+                                            \set stemRightBeamCount = 1
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                            \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                            e'''32
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                            \set stemLeftBeamCount = 1
+                                            \set stemRightBeamCount = 3
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                            \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                            e'''32
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                            \set stemLeftBeamCount = 2
+                                            \set stemRightBeamCount = 1
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                            \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                            e'''16.
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                            \set stemLeftBeamCount = 1
+                                            \set stemRightBeamCount = 3
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                            \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                            e'''32
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                            \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                            e'''16
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                            \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                            \afterGrace
+                                            e'''32
+                                            ]
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override RepeatTie.transparent = ##t
+                                                \once \override Beam.stencil = ##f
+                                                \once \override Flag.stencil = ##f
+                                                \once \override Dots.stencil = ##f
+                                                \once \override Tie.stencil = ##f
+                                                \once \override NoteHead.duration-log = 2
+                                                \once \override Stem.stencil = ##f
+                                                \once \override NoteHead.transparent = ##t
+                                                  %! abjad.glissando(6)
+                                                \revert Accidental.stencil
+                                                  %! abjad.glissando(6)
+                                                \revert NoteColumn.glissando-skip
+                                                  %! abjad.glissando(6)
+                                                \revert NoteHead.no-ledgers
+                                                  %! abjad.glissando(6)
+                                                \undo \hide NoteHead
+                                                e'''16
+                                                )
+                                            }
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                            \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                            e'''16
+                                            ^ \tenuto
+                                            [
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            ^ (
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                              %! abjad.glissando(1)
+                                            \hide NoteHead
+                                              %! abjad.glissando(1)
+                                            \override Accidental.stencil = ##f
+                                              %! abjad.glissando(1)
+                                            \override NoteColumn.glissando-skip = ##t
+                                              %! abjad.glissando(1)
+                                            \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                            \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                            e'''16
+                                            ~
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                            \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                            e'''8
+                                            ]
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                            \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                            e'''16
+                                            [
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                            \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                            e'''16
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                            \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                            \afterGrace
+                                            e'''8
+                                            ]
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override RepeatTie.transparent = ##t
+                                                \once \override Beam.stencil = ##f
+                                                \once \override Flag.stencil = ##f
+                                                \once \override Dots.stencil = ##f
+                                                \once \override Tie.stencil = ##f
+                                                \once \override NoteHead.duration-log = 2
+                                                \once \override Stem.stencil = ##f
+                                                \once \override NoteHead.transparent = ##t
+                                                  %! abjad.glissando(6)
+                                                \revert Accidental.stencil
+                                                  %! abjad.glissando(6)
+                                                \revert NoteColumn.glissando-skip
+                                                  %! abjad.glissando(6)
+                                                \revert NoteHead.no-ledgers
+                                                  %! abjad.glissando(6)
+                                                \undo \hide NoteHead
+                                                e'''16
+                                                )
+                                            }
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                            \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                            e'''8.
+                                            ^ \tenuto
+                                            - \tweak Beam.positions #'(-8 . -8)
+                                            [
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            ^ (
+                                            \once \override Dots.staff-position = #2
+                                            \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                              %! abjad.glissando(1)
+                                            \hide NoteHead
+                                              %! abjad.glissando(1)
+                                            \override Accidental.stencil = ##f
+                                              %! abjad.glissando(1)
+                                            \override NoteColumn.glissando-skip = ##t
+                                              %! abjad.glissando(1)
+                                            \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.no-ledgers = ##t
+                                            \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                            \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                            \afterGrace
+                                            e'''8.
+                                            ]
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override RepeatTie.transparent = ##t
+                                                \once \override Beam.stencil = ##f
+                                                \once \override Flag.stencil = ##f
+                                                \once \override Dots.stencil = ##f
+                                                \once \override Tie.stencil = ##f
+                                                \once \override NoteHead.duration-log = 2
+                                                \once \override Stem.stencil = ##f
+                                                \once \override NoteHead.transparent = ##t
+                                                  %! abjad.glissando(6)
+                                                \revert Accidental.stencil
+                                                  %! abjad.glissando(6)
+                                                \revert NoteColumn.glissando-skip
+                                                  %! abjad.glissando(6)
+                                                \revert NoteHead.no-ledgers
+                                                  %! abjad.glissando(6)
+                                                \undo \hide NoteHead
+                                                e'''16
+                                                )
+                                            }
+                                            \times 2/3
+                                            {
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                                \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                                e'''8
+                                                ^ \tenuto
+                                                [
+                                                  %! abjad.glissando(7)
+                                                - \abjad-zero-padding-glissando
+                                                  %! abjad.glissando(7)
+                                                \glissando
+                                                ^ (
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                                  %! abjad.glissando(1)
+                                                \hide NoteHead
+                                                  %! abjad.glissando(1)
+                                                \override Accidental.stencil = ##f
+                                                  %! abjad.glissando(1)
+                                                \override NoteColumn.glissando-skip = ##t
+                                                  %! abjad.glissando(1)
+                                                \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                                \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                                e'''8
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.stem-attachment = #'(0 . 0.75)
+                                                \once \override Staff.AccidentalPlacement.right-padding = #0.6
+                                                \afterGrace
+                                                e'''8
+                                                ]
+                                                {
+                                                    \once \override Accidental.stencil = ##f
+                                                    \once \override Dots.staff-position = #2
+                                                    \once \override NoteHead.no-ledgers = ##t
+                                                    \once \override RepeatTie.transparent = ##t
+                                                    \once \override Beam.stencil = ##f
+                                                    \once \override Flag.stencil = ##f
+                                                    \once \override Dots.stencil = ##f
+                                                    \once \override Tie.stencil = ##f
+                                                    \once \override NoteHead.duration-log = 2
+                                                    \once \override Stem.stencil = ##f
+                                                    \once \override NoteHead.transparent = ##t
+                                                      %! abjad.glissando(6)
+                                                    \revert Accidental.stencil
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteColumn.glissando-skip
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteHead.no-ledgers
+                                                      %! abjad.glissando(6)
+                                                    \undo \hide NoteHead
+                                                    e'''16
+                                                    )
+                                                    \stopTextSpan
+                                                }
+                                            }
+                                        }
+                                        \context Voice = "fingering voice 1"
+                                        {
+                                            \once \override Dots.staff-position = #2
+                                            \once \override Voice.NoteHead.transparent = ##f
+                                            \once \override NoteHead.duration-log = 2
+                                            \voiceOne
+                                            \override Voice.Accidental.color = #(x11-color 'LightSlateBlue)
+                                            \override Voice.Beam.stencil = ##f
+                                            \override Voice.Dots.color = #(x11-color 'LightSlateBlue)
+                                            \override Voice.Flag.stencil = ##f
+                                            \override Voice.Glissando.color = #(x11-color 'LightSlateBlue)
+                                            \override Voice.NoteHead.color = #(x11-color 'LightSlateBlue)
+                                            \override Voice.NoteHead.layer = 1000
+                                            \override Voice.Rest.transparent = ##t
+                                            \override Voice.Stem.stencil = ##f
+                                            \override Voice.Tie.stencil = ##f
+                                            \override Voice.TupletNumber.stencil = ##f
+                                            \override Voice.TupletBracket.stencil = ##f
+                                            \afterGrace
+                                            cs2
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                  %! abjad.glissando(1)
+                                                \hide NoteHead
+                                                  %! abjad.glissando(1)
+                                                \override Accidental.stencil = ##f
+                                                  %! abjad.glissando(1)
+                                                \override NoteColumn.glissando-skip = ##t
+                                                  %! abjad.glissando(1)
+                                                \override NoteHead.no-ledgers = ##t
+                                                  %! abjad.glissando(6)
+                                                \revert Accidental.stencil
+                                                  %! abjad.glissando(6)
+                                                \revert NoteColumn.glissando-skip
+                                                  %! abjad.glissando(6)
+                                                \revert NoteHead.no-ledgers
+                                                  %! abjad.glissando(6)
+                                                \undo \hide NoteHead
+                                                cs16
+                                            }
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 9/8
+                                            {
+                                                \once \override Dots.staff-position = #2
+                                                \once \override Voice.NoteHead.transparent = ##f
+                                                \once \override NoteHead.duration-log = 2
+                                                \afterGrace
+                                                b8.
+                                                  %! abjad.glissando(7)
+                                                - \abjad-zero-padding-glissando
+                                                  %! abjad.glissando(7)
+                                                \glissando
+                                                {
+                                                    \once \override Accidental.stencil = ##f
+                                                    \once \override Dots.staff-position = #2
+                                                    \once \override NoteHead.no-ledgers = ##t
+                                                    \once \override NoteHead.transparent = ##t
+                                                      %! abjad.glissando(1)
+                                                    \hide NoteHead
+                                                      %! abjad.glissando(1)
+                                                    \override Accidental.stencil = ##f
+                                                      %! abjad.glissando(1)
+                                                    \override NoteColumn.glissando-skip = ##t
+                                                      %! abjad.glissando(1)
+                                                    \override NoteHead.no-ledgers = ##t
+                                                      %! abjad.glissando(6)
+                                                    \revert Accidental.stencil
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteColumn.glissando-skip
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteHead.no-ledgers
+                                                      %! abjad.glissando(6)
+                                                    \undo \hide NoteHead
+                                                    b16
+                                                }
+                                                \once \override Dots.staff-position = #2
+                                                \once \override Voice.NoteHead.transparent = ##f
+                                                \once \override NoteHead.duration-log = 2
+                                                \afterGrace
+                                                c16
+                                                  %! abjad.glissando(7)
+                                                - \abjad-zero-padding-glissando
+                                                  %! abjad.glissando(7)
+                                                \glissando
+                                                {
+                                                    \once \override Accidental.stencil = ##f
+                                                    \once \override Dots.staff-position = #2
+                                                    \once \override NoteHead.no-ledgers = ##t
+                                                    \once \override NoteHead.transparent = ##t
+                                                      %! abjad.glissando(1)
+                                                    \hide NoteHead
+                                                      %! abjad.glissando(1)
+                                                    \override Accidental.stencil = ##f
+                                                      %! abjad.glissando(1)
+                                                    \override NoteColumn.glissando-skip = ##t
+                                                      %! abjad.glissando(1)
+                                                    \override NoteHead.no-ledgers = ##t
+                                                      %! abjad.glissando(6)
+                                                    \revert Accidental.stencil
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteColumn.glissando-skip
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteHead.no-ledgers
+                                                      %! abjad.glissando(6)
+                                                    \undo \hide NoteHead
+                                                    c16
+                                                }
+                                                \once \override Dots.staff-position = #2
+                                                \once \override Voice.NoteHead.transparent = ##f
+                                                \once \override NoteHead.duration-log = 2
+                                                \afterGrace
+                                                bf16
+                                                  %! abjad.glissando(7)
+                                                - \abjad-zero-padding-glissando
+                                                  %! abjad.glissando(7)
+                                                \glissando
+                                                {
+                                                    \once \override Accidental.stencil = ##f
+                                                    \once \override Dots.staff-position = #2
+                                                    \once \override NoteHead.no-ledgers = ##t
+                                                    \once \override NoteHead.transparent = ##t
+                                                      %! abjad.glissando(1)
+                                                    \hide NoteHead
+                                                      %! abjad.glissando(1)
+                                                    \override Accidental.stencil = ##f
+                                                      %! abjad.glissando(1)
+                                                    \override NoteColumn.glissando-skip = ##t
+                                                      %! abjad.glissando(1)
+                                                    \override NoteHead.no-ledgers = ##t
+                                                      %! abjad.glissando(6)
+                                                    \revert Accidental.stencil
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteColumn.glissando-skip
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteHead.no-ledgers
+                                                      %! abjad.glissando(6)
+                                                    \undo \hide NoteHead
+                                                    bf16
+                                                }
+                                                \once \override Dots.staff-position = #2
+                                                \once \override Voice.NoteHead.transparent = ##f
+                                                \once \override NoteHead.duration-log = 2
+                                                \afterGrace
+                                                d8
+                                                  %! abjad.glissando(7)
+                                                - \abjad-zero-padding-glissando
+                                                  %! abjad.glissando(7)
+                                                \glissando
+                                                {
+                                                    \once \override Accidental.stencil = ##f
+                                                    \once \override Dots.staff-position = #2
+                                                    \once \override NoteHead.no-ledgers = ##t
+                                                    \once \override NoteHead.transparent = ##t
+                                                      %! abjad.glissando(1)
+                                                    \hide NoteHead
+                                                      %! abjad.glissando(1)
+                                                    \override Accidental.stencil = ##f
+                                                      %! abjad.glissando(1)
+                                                    \override NoteColumn.glissando-skip = ##t
+                                                      %! abjad.glissando(1)
+                                                    \override NoteHead.no-ledgers = ##t
+                                                      %! abjad.glissando(6)
+                                                    \revert Accidental.stencil
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteColumn.glissando-skip
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteHead.no-ledgers
+                                                      %! abjad.glissando(6)
+                                                    \undo \hide NoteHead
+                                                    d16
+                                                }
+                                                \once \override Dots.staff-position = #2
+                                                \once \override Voice.NoteHead.transparent = ##f
+                                                \once \override NoteHead.duration-log = 2
+                                                \afterGrace
+                                                bf16
+                                                  %! abjad.glissando(7)
+                                                - \abjad-zero-padding-glissando
+                                                  %! abjad.glissando(7)
+                                                \glissando
+                                                {
+                                                    \once \override Accidental.stencil = ##f
+                                                    \once \override Dots.staff-position = #2
+                                                    \once \override NoteHead.no-ledgers = ##t
+                                                    \once \override NoteHead.transparent = ##t
+                                                      %! abjad.glissando(1)
+                                                    \hide NoteHead
+                                                      %! abjad.glissando(1)
+                                                    \override Accidental.stencil = ##f
+                                                      %! abjad.glissando(1)
+                                                    \override NoteColumn.glissando-skip = ##t
+                                                      %! abjad.glissando(1)
+                                                    \override NoteHead.no-ledgers = ##t
+                                                      %! abjad.glissando(6)
+                                                    \revert Accidental.stencil
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteColumn.glissando-skip
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteHead.no-ledgers
+                                                      %! abjad.glissando(6)
+                                                    \undo \hide NoteHead
+                                                    bf16
+                                                }
+                                            }
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 10/8
+                                            {
+                                                \once \override Dots.staff-position = #2
+                                                \once \override Voice.NoteHead.transparent = ##f
+                                                \once \override NoteHead.duration-log = 2
+                                                \afterGrace
+                                                c16.
+                                                  %! abjad.glissando(7)
+                                                - \abjad-zero-padding-glissando
+                                                  %! abjad.glissando(7)
+                                                \glissando
+                                                {
+                                                    \once \override Accidental.stencil = ##f
+                                                    \once \override Dots.staff-position = #2
+                                                    \once \override NoteHead.no-ledgers = ##t
+                                                    \once \override NoteHead.transparent = ##t
+                                                      %! abjad.glissando(1)
+                                                    \hide NoteHead
+                                                      %! abjad.glissando(1)
+                                                    \override Accidental.stencil = ##f
+                                                      %! abjad.glissando(1)
+                                                    \override NoteColumn.glissando-skip = ##t
+                                                      %! abjad.glissando(1)
+                                                    \override NoteHead.no-ledgers = ##t
+                                                      %! abjad.glissando(6)
+                                                    \revert Accidental.stencil
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteColumn.glissando-skip
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteHead.no-ledgers
+                                                      %! abjad.glissando(6)
+                                                    \undo \hide NoteHead
+                                                    c16
+                                                }
+                                                \once \override Dots.staff-position = #2
+                                                \once \override Voice.NoteHead.transparent = ##f
+                                                \once \override NoteHead.duration-log = 2
+                                                \afterGrace
+                                                fs32
+                                                  %! abjad.glissando(7)
+                                                - \abjad-zero-padding-glissando
+                                                  %! abjad.glissando(7)
+                                                \glissando
+                                                {
+                                                    \once \override Accidental.stencil = ##f
+                                                    \once \override Dots.staff-position = #2
+                                                    \once \override NoteHead.no-ledgers = ##t
+                                                    \once \override NoteHead.transparent = ##t
+                                                      %! abjad.glissando(1)
+                                                    \hide NoteHead
+                                                      %! abjad.glissando(1)
+                                                    \override Accidental.stencil = ##f
+                                                      %! abjad.glissando(1)
+                                                    \override NoteColumn.glissando-skip = ##t
+                                                      %! abjad.glissando(1)
+                                                    \override NoteHead.no-ledgers = ##t
+                                                      %! abjad.glissando(6)
+                                                    \revert Accidental.stencil
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteColumn.glissando-skip
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteHead.no-ledgers
+                                                      %! abjad.glissando(6)
+                                                    \undo \hide NoteHead
+                                                    fs16
+                                                }
+                                                \once \override Dots.staff-position = #2
+                                                \once \override Voice.NoteHead.transparent = ##f
+                                                \once \override NoteHead.duration-log = 2
+                                                \afterGrace
+                                                bf32
+                                                  %! abjad.glissando(7)
+                                                - \abjad-zero-padding-glissando
+                                                  %! abjad.glissando(7)
+                                                \glissando
+                                                {
+                                                    \once \override Accidental.stencil = ##f
+                                                    \once \override Dots.staff-position = #2
+                                                    \once \override NoteHead.no-ledgers = ##t
+                                                    \once \override NoteHead.transparent = ##t
+                                                      %! abjad.glissando(1)
+                                                    \hide NoteHead
+                                                      %! abjad.glissando(1)
+                                                    \override Accidental.stencil = ##f
+                                                      %! abjad.glissando(1)
+                                                    \override NoteColumn.glissando-skip = ##t
+                                                      %! abjad.glissando(1)
+                                                    \override NoteHead.no-ledgers = ##t
+                                                      %! abjad.glissando(6)
+                                                    \revert Accidental.stencil
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteColumn.glissando-skip
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteHead.no-ledgers
+                                                      %! abjad.glissando(6)
+                                                    \undo \hide NoteHead
+                                                    bf16
+                                                }
+                                                \once \override Dots.staff-position = #2
+                                                \once \override Voice.NoteHead.transparent = ##f
+                                                \once \override NoteHead.duration-log = 2
+                                                \afterGrace
+                                                af32
+                                                  %! abjad.glissando(7)
+                                                - \abjad-zero-padding-glissando
+                                                  %! abjad.glissando(7)
+                                                \glissando
+                                                {
+                                                    \once \override Accidental.stencil = ##f
+                                                    \once \override Dots.staff-position = #2
+                                                    \once \override NoteHead.no-ledgers = ##t
+                                                    \once \override NoteHead.transparent = ##t
+                                                      %! abjad.glissando(1)
+                                                    \hide NoteHead
+                                                      %! abjad.glissando(1)
+                                                    \override Accidental.stencil = ##f
+                                                      %! abjad.glissando(1)
+                                                    \override NoteColumn.glissando-skip = ##t
+                                                      %! abjad.glissando(1)
+                                                    \override NoteHead.no-ledgers = ##t
+                                                      %! abjad.glissando(6)
+                                                    \revert Accidental.stencil
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteColumn.glissando-skip
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteHead.no-ledgers
+                                                      %! abjad.glissando(6)
+                                                    \undo \hide NoteHead
+                                                    af16
+                                                }
+                                                \once \override Dots.staff-position = #2
+                                                \once \override Voice.NoteHead.transparent = ##f
+                                                \once \override NoteHead.duration-log = 2
+                                                \afterGrace
+                                                b16
+                                                  %! abjad.glissando(7)
+                                                - \abjad-zero-padding-glissando
+                                                  %! abjad.glissando(7)
+                                                \glissando
+                                                {
+                                                    \once \override Accidental.stencil = ##f
+                                                    \once \override Dots.staff-position = #2
+                                                    \once \override NoteHead.no-ledgers = ##t
+                                                    \once \override NoteHead.transparent = ##t
+                                                      %! abjad.glissando(1)
+                                                    \hide NoteHead
+                                                      %! abjad.glissando(1)
+                                                    \override Accidental.stencil = ##f
+                                                      %! abjad.glissando(1)
+                                                    \override NoteColumn.glissando-skip = ##t
+                                                      %! abjad.glissando(1)
+                                                    \override NoteHead.no-ledgers = ##t
+                                                      %! abjad.glissando(6)
+                                                    \revert Accidental.stencil
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteColumn.glissando-skip
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteHead.no-ledgers
+                                                      %! abjad.glissando(6)
+                                                    \undo \hide NoteHead
+                                                    b16
+                                                }
+                                            }
+                                            \once \override Dots.staff-position = #2
+                                            \once \override Voice.NoteHead.transparent = ##f
+                                            \once \override NoteHead.duration-log = 2
+                                            fs16
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            ~
+                                            \once \override Dots.staff-position = #2
+                                              %! abjad.glissando(1)
+                                            \hide NoteHead
+                                              %! abjad.glissando(1)
+                                            \override Accidental.stencil = ##f
+                                              %! abjad.glissando(1)
+                                            \override NoteColumn.glissando-skip = ##t
+                                              %! abjad.glissando(1)
+                                            \override NoteHead.no-ledgers = ##t
+                                            \afterGrace
+                                            fs32
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                  %! abjad.glissando(6)
+                                                \revert Accidental.stencil
+                                                  %! abjad.glissando(6)
+                                                \revert NoteColumn.glissando-skip
+                                                  %! abjad.glissando(6)
+                                                \revert NoteHead.no-ledgers
+                                                  %! abjad.glissando(6)
+                                                \undo \hide NoteHead
+                                                fs16
+                                            }
+                                            \once \override Dots.staff-position = #2
+                                            \once \override Voice.NoteHead.transparent = ##f
+                                            \once \override NoteHead.duration-log = 2
+                                            \afterGrace
+                                            cs32
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                  %! abjad.glissando(1)
+                                                \hide NoteHead
+                                                  %! abjad.glissando(1)
+                                                \override Accidental.stencil = ##f
+                                                  %! abjad.glissando(1)
+                                                \override NoteColumn.glissando-skip = ##t
+                                                  %! abjad.glissando(1)
+                                                \override NoteHead.no-ledgers = ##t
+                                                  %! abjad.glissando(6)
+                                                \revert Accidental.stencil
+                                                  %! abjad.glissando(6)
+                                                \revert NoteColumn.glissando-skip
+                                                  %! abjad.glissando(6)
+                                                \revert NoteHead.no-ledgers
+                                                  %! abjad.glissando(6)
+                                                \undo \hide NoteHead
+                                                cs16
+                                            }
+                                            \once \override Dots.staff-position = #2
+                                            \once \override Voice.NoteHead.transparent = ##f
+                                            \once \override NoteHead.duration-log = 2
+                                            \afterGrace
+                                            fs16
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                  %! abjad.glissando(1)
+                                                \hide NoteHead
+                                                  %! abjad.glissando(1)
+                                                \override Accidental.stencil = ##f
+                                                  %! abjad.glissando(1)
+                                                \override NoteColumn.glissando-skip = ##t
+                                                  %! abjad.glissando(1)
+                                                \override NoteHead.no-ledgers = ##t
+                                                  %! abjad.glissando(6)
+                                                \revert Accidental.stencil
+                                                  %! abjad.glissando(6)
+                                                \revert NoteColumn.glissando-skip
+                                                  %! abjad.glissando(6)
+                                                \revert NoteHead.no-ledgers
+                                                  %! abjad.glissando(6)
+                                                \undo \hide NoteHead
+                                                fs16
+                                            }
+                                            \once \override Dots.staff-position = #2
+                                            \once \override Voice.NoteHead.transparent = ##f
+                                            \once \override NoteHead.duration-log = 2
+                                            \afterGrace
+                                            b32
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                  %! abjad.glissando(1)
+                                                \hide NoteHead
+                                                  %! abjad.glissando(1)
+                                                \override Accidental.stencil = ##f
+                                                  %! abjad.glissando(1)
+                                                \override NoteColumn.glissando-skip = ##t
+                                                  %! abjad.glissando(1)
+                                                \override NoteHead.no-ledgers = ##t
+                                                  %! abjad.glissando(6)
+                                                \revert Accidental.stencil
+                                                  %! abjad.glissando(6)
+                                                \revert NoteColumn.glissando-skip
+                                                  %! abjad.glissando(6)
+                                                \revert NoteHead.no-ledgers
+                                                  %! abjad.glissando(6)
+                                                \undo \hide NoteHead
+                                                b16
+                                            }
+                                            \once \override Dots.staff-position = #2
+                                            \once \override Voice.NoteHead.transparent = ##f
+                                            \once \override NoteHead.duration-log = 2
+                                            \afterGrace
+                                            g32
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                  %! abjad.glissando(1)
+                                                \hide NoteHead
+                                                  %! abjad.glissando(1)
+                                                \override Accidental.stencil = ##f
+                                                  %! abjad.glissando(1)
+                                                \override NoteColumn.glissando-skip = ##t
+                                                  %! abjad.glissando(1)
+                                                \override NoteHead.no-ledgers = ##t
+                                                  %! abjad.glissando(6)
+                                                \revert Accidental.stencil
+                                                  %! abjad.glissando(6)
+                                                \revert NoteColumn.glissando-skip
+                                                  %! abjad.glissando(6)
+                                                \revert NoteHead.no-ledgers
+                                                  %! abjad.glissando(6)
+                                                \undo \hide NoteHead
+                                                g16
+                                            }
+                                            \once \override Dots.staff-position = #2
+                                            \once \override Voice.NoteHead.transparent = ##f
+                                            \once \override NoteHead.duration-log = 2
+                                            \afterGrace
+                                            c16.
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                  %! abjad.glissando(1)
+                                                \hide NoteHead
+                                                  %! abjad.glissando(1)
+                                                \override Accidental.stencil = ##f
+                                                  %! abjad.glissando(1)
+                                                \override NoteColumn.glissando-skip = ##t
+                                                  %! abjad.glissando(1)
+                                                \override NoteHead.no-ledgers = ##t
+                                                  %! abjad.glissando(6)
+                                                \revert Accidental.stencil
+                                                  %! abjad.glissando(6)
+                                                \revert NoteColumn.glissando-skip
+                                                  %! abjad.glissando(6)
+                                                \revert NoteHead.no-ledgers
+                                                  %! abjad.glissando(6)
+                                                \undo \hide NoteHead
+                                                c16
+                                            }
+                                            \once \override Dots.staff-position = #2
+                                            \once \override Voice.NoteHead.transparent = ##f
+                                            \once \override NoteHead.duration-log = 2
+                                            a32
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            ~
+                                            \once \override Dots.staff-position = #2
+                                              %! abjad.glissando(1)
+                                            \hide NoteHead
+                                              %! abjad.glissando(1)
+                                            \override Accidental.stencil = ##f
+                                              %! abjad.glissando(1)
+                                            \override NoteColumn.glissando-skip = ##t
+                                              %! abjad.glissando(1)
+                                            \override NoteHead.no-ledgers = ##t
+                                            \afterGrace
+                                            a32
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                  %! abjad.glissando(6)
+                                                \revert Accidental.stencil
+                                                  %! abjad.glissando(6)
+                                                \revert NoteColumn.glissando-skip
+                                                  %! abjad.glissando(6)
+                                                \revert NoteHead.no-ledgers
+                                                  %! abjad.glissando(6)
+                                                \undo \hide NoteHead
+                                                a16
+                                            }
+                                            \once \override Dots.staff-position = #2
+                                            \once \override Voice.NoteHead.transparent = ##f
+                                            \once \override NoteHead.duration-log = 2
+                                            \afterGrace
+                                            bf32
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                  %! abjad.glissando(1)
+                                                \hide NoteHead
+                                                  %! abjad.glissando(1)
+                                                \override Accidental.stencil = ##f
+                                                  %! abjad.glissando(1)
+                                                \override NoteColumn.glissando-skip = ##t
+                                                  %! abjad.glissando(1)
+                                                \override NoteHead.no-ledgers = ##t
+                                                  %! abjad.glissando(6)
+                                                \revert Accidental.stencil
+                                                  %! abjad.glissando(6)
+                                                \revert NoteColumn.glissando-skip
+                                                  %! abjad.glissando(6)
+                                                \revert NoteHead.no-ledgers
+                                                  %! abjad.glissando(6)
+                                                \undo \hide NoteHead
+                                                bf16
+                                            }
+                                            \once \override Dots.staff-position = #2
+                                            \once \override Voice.NoteHead.transparent = ##f
+                                            \once \override NoteHead.duration-log = 2
+                                            \afterGrace
+                                            af32
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                  %! abjad.glissando(1)
+                                                \hide NoteHead
+                                                  %! abjad.glissando(1)
+                                                \override Accidental.stencil = ##f
+                                                  %! abjad.glissando(1)
+                                                \override NoteColumn.glissando-skip = ##t
+                                                  %! abjad.glissando(1)
+                                                \override NoteHead.no-ledgers = ##t
+                                                  %! abjad.glissando(6)
+                                                \revert Accidental.stencil
+                                                  %! abjad.glissando(6)
+                                                \revert NoteColumn.glissando-skip
+                                                  %! abjad.glissando(6)
+                                                \revert NoteHead.no-ledgers
+                                                  %! abjad.glissando(6)
+                                                \undo \hide NoteHead
+                                                af16
+                                            }
+                                            \once \override Dots.staff-position = #2
+                                            \once \override Voice.NoteHead.transparent = ##f
+                                            \once \override NoteHead.duration-log = 2
+                                            \afterGrace
+                                            a32
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                  %! abjad.glissando(1)
+                                                \hide NoteHead
+                                                  %! abjad.glissando(1)
+                                                \override Accidental.stencil = ##f
+                                                  %! abjad.glissando(1)
+                                                \override NoteColumn.glissando-skip = ##t
+                                                  %! abjad.glissando(1)
+                                                \override NoteHead.no-ledgers = ##t
+                                                  %! abjad.glissando(6)
+                                                \revert Accidental.stencil
+                                                  %! abjad.glissando(6)
+                                                \revert NoteColumn.glissando-skip
+                                                  %! abjad.glissando(6)
+                                                \revert NoteHead.no-ledgers
+                                                  %! abjad.glissando(6)
+                                                \undo \hide NoteHead
+                                                a16
+                                            }
+                                            \once \override Dots.staff-position = #2
+                                            \once \override Voice.NoteHead.transparent = ##f
+                                            \once \override NoteHead.duration-log = 2
+                                            \afterGrace
+                                            bf32
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                  %! abjad.glissando(1)
+                                                \hide NoteHead
+                                                  %! abjad.glissando(1)
+                                                \override Accidental.stencil = ##f
+                                                  %! abjad.glissando(1)
+                                                \override NoteColumn.glissando-skip = ##t
+                                                  %! abjad.glissando(1)
+                                                \override NoteHead.no-ledgers = ##t
+                                                  %! abjad.glissando(6)
+                                                \revert Accidental.stencil
+                                                  %! abjad.glissando(6)
+                                                \revert NoteColumn.glissando-skip
+                                                  %! abjad.glissando(6)
+                                                \revert NoteHead.no-ledgers
+                                                  %! abjad.glissando(6)
+                                                \undo \hide NoteHead
+                                                bf16
+                                            }
+                                            \once \override Dots.staff-position = #2
+                                            \once \override Voice.NoteHead.transparent = ##f
+                                            \once \override NoteHead.duration-log = 2
+                                            \afterGrace
+                                            a16.
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                  %! abjad.glissando(1)
+                                                \hide NoteHead
+                                                  %! abjad.glissando(1)
+                                                \override Accidental.stencil = ##f
+                                                  %! abjad.glissando(1)
+                                                \override NoteColumn.glissando-skip = ##t
+                                                  %! abjad.glissando(1)
+                                                \override NoteHead.no-ledgers = ##t
+                                                  %! abjad.glissando(6)
+                                                \revert Accidental.stencil
+                                                  %! abjad.glissando(6)
+                                                \revert NoteColumn.glissando-skip
+                                                  %! abjad.glissando(6)
+                                                \revert NoteHead.no-ledgers
+                                                  %! abjad.glissando(6)
+                                                \undo \hide NoteHead
+                                                a16
+                                            }
+                                            \once \override Dots.staff-position = #2
+                                            \once \override Voice.NoteHead.transparent = ##f
+                                            \once \override NoteHead.duration-log = 2
+                                            \afterGrace
+                                            af32
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                  %! abjad.glissando(1)
+                                                \hide NoteHead
+                                                  %! abjad.glissando(1)
+                                                \override Accidental.stencil = ##f
+                                                  %! abjad.glissando(1)
+                                                \override NoteColumn.glissando-skip = ##t
+                                                  %! abjad.glissando(1)
+                                                \override NoteHead.no-ledgers = ##t
+                                                  %! abjad.glissando(6)
+                                                \revert Accidental.stencil
+                                                  %! abjad.glissando(6)
+                                                \revert NoteColumn.glissando-skip
+                                                  %! abjad.glissando(6)
+                                                \revert NoteHead.no-ledgers
+                                                  %! abjad.glissando(6)
+                                                \undo \hide NoteHead
+                                                af16
+                                            }
+                                            \once \override Dots.staff-position = #2
+                                            \once \override Voice.NoteHead.transparent = ##f
+                                            \once \override NoteHead.duration-log = 2
+                                            \afterGrace
+                                            b16
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                  %! abjad.glissando(1)
+                                                \hide NoteHead
+                                                  %! abjad.glissando(1)
+                                                \override Accidental.stencil = ##f
+                                                  %! abjad.glissando(1)
+                                                \override NoteColumn.glissando-skip = ##t
+                                                  %! abjad.glissando(1)
+                                                \override NoteHead.no-ledgers = ##t
+                                                  %! abjad.glissando(6)
+                                                \revert Accidental.stencil
+                                                  %! abjad.glissando(6)
+                                                \revert NoteColumn.glissando-skip
+                                                  %! abjad.glissando(6)
+                                                \revert NoteHead.no-ledgers
+                                                  %! abjad.glissando(6)
+                                                \undo \hide NoteHead
+                                                b16
+                                            }
+                                            \once \override Dots.staff-position = #2
+                                            \once \override Voice.NoteHead.transparent = ##f
+                                            \once \override NoteHead.duration-log = 2
+                                            \afterGrace
+                                            a32
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                  %! abjad.glissando(1)
+                                                \hide NoteHead
+                                                  %! abjad.glissando(1)
+                                                \override Accidental.stencil = ##f
+                                                  %! abjad.glissando(1)
+                                                \override NoteColumn.glissando-skip = ##t
+                                                  %! abjad.glissando(1)
+                                                \override NoteHead.no-ledgers = ##t
+                                                  %! abjad.glissando(6)
+                                                \revert Accidental.stencil
+                                                  %! abjad.glissando(6)
+                                                \revert NoteColumn.glissando-skip
+                                                  %! abjad.glissando(6)
+                                                \revert NoteHead.no-ledgers
+                                                  %! abjad.glissando(6)
+                                                \undo \hide NoteHead
+                                                a16
+                                            }
+                                            \once \override Dots.staff-position = #2
+                                            \once \override Voice.NoteHead.transparent = ##f
+                                            \once \override NoteHead.duration-log = 2
+                                            \afterGrace
+                                            cs16
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                  %! abjad.glissando(1)
+                                                \hide NoteHead
+                                                  %! abjad.glissando(1)
+                                                \override Accidental.stencil = ##f
+                                                  %! abjad.glissando(1)
+                                                \override NoteColumn.glissando-skip = ##t
+                                                  %! abjad.glissando(1)
+                                                \override NoteHead.no-ledgers = ##t
+                                                  %! abjad.glissando(6)
+                                                \revert Accidental.stencil
+                                                  %! abjad.glissando(6)
+                                                \revert NoteColumn.glissando-skip
+                                                  %! abjad.glissando(6)
+                                                \revert NoteHead.no-ledgers
+                                                  %! abjad.glissando(6)
+                                                \undo \hide NoteHead
+                                                cs16
+                                            }
+                                            \once \override Dots.staff-position = #2
+                                            \once \override Voice.NoteHead.transparent = ##f
+                                            \once \override NoteHead.duration-log = 2
+                                            bf16
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            ~
+                                            \once \override Dots.staff-position = #2
+                                              %! abjad.glissando(1)
+                                            \hide NoteHead
+                                              %! abjad.glissando(1)
+                                            \override Accidental.stencil = ##f
+                                              %! abjad.glissando(1)
+                                            \override NoteColumn.glissando-skip = ##t
+                                              %! abjad.glissando(1)
+                                            \override NoteHead.no-ledgers = ##t
+                                            \afterGrace
+                                            bf8
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                  %! abjad.glissando(6)
+                                                \revert Accidental.stencil
+                                                  %! abjad.glissando(6)
+                                                \revert NoteColumn.glissando-skip
+                                                  %! abjad.glissando(6)
+                                                \revert NoteHead.no-ledgers
+                                                  %! abjad.glissando(6)
+                                                \undo \hide NoteHead
+                                                bf16
+                                            }
+                                            \once \override Dots.staff-position = #2
+                                            \once \override Voice.NoteHead.transparent = ##f
+                                            \once \override NoteHead.duration-log = 2
+                                            \afterGrace
+                                            b16
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                  %! abjad.glissando(1)
+                                                \hide NoteHead
+                                                  %! abjad.glissando(1)
+                                                \override Accidental.stencil = ##f
+                                                  %! abjad.glissando(1)
+                                                \override NoteColumn.glissando-skip = ##t
+                                                  %! abjad.glissando(1)
+                                                \override NoteHead.no-ledgers = ##t
+                                                  %! abjad.glissando(6)
+                                                \revert Accidental.stencil
+                                                  %! abjad.glissando(6)
+                                                \revert NoteColumn.glissando-skip
+                                                  %! abjad.glissando(6)
+                                                \revert NoteHead.no-ledgers
+                                                  %! abjad.glissando(6)
+                                                \undo \hide NoteHead
+                                                b16
+                                            }
+                                            \once \override Dots.staff-position = #2
+                                            \once \override Voice.NoteHead.transparent = ##f
+                                            \once \override NoteHead.duration-log = 2
+                                            \afterGrace
+                                            c16
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                  %! abjad.glissando(1)
+                                                \hide NoteHead
+                                                  %! abjad.glissando(1)
+                                                \override Accidental.stencil = ##f
+                                                  %! abjad.glissando(1)
+                                                \override NoteColumn.glissando-skip = ##t
+                                                  %! abjad.glissando(1)
+                                                \override NoteHead.no-ledgers = ##t
+                                                  %! abjad.glissando(6)
+                                                \revert Accidental.stencil
+                                                  %! abjad.glissando(6)
+                                                \revert NoteColumn.glissando-skip
+                                                  %! abjad.glissando(6)
+                                                \revert NoteHead.no-ledgers
+                                                  %! abjad.glissando(6)
+                                                \undo \hide NoteHead
+                                                c16
+                                            }
+                                            \once \override Dots.staff-position = #2
+                                            \once \override Voice.NoteHead.transparent = ##f
+                                            \once \override NoteHead.duration-log = 2
+                                            \afterGrace
+                                            b8
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                  %! abjad.glissando(1)
+                                                \hide NoteHead
+                                                  %! abjad.glissando(1)
+                                                \override Accidental.stencil = ##f
+                                                  %! abjad.glissando(1)
+                                                \override NoteColumn.glissando-skip = ##t
+                                                  %! abjad.glissando(1)
+                                                \override NoteHead.no-ledgers = ##t
+                                                  %! abjad.glissando(6)
+                                                \revert Accidental.stencil
+                                                  %! abjad.glissando(6)
+                                                \revert NoteColumn.glissando-skip
+                                                  %! abjad.glissando(6)
+                                                \revert NoteHead.no-ledgers
+                                                  %! abjad.glissando(6)
+                                                \undo \hide NoteHead
+                                                b16
+                                            }
+                                            \once \override Dots.staff-position = #2
+                                            \once \override Voice.NoteHead.transparent = ##f
+                                            \once \override NoteHead.duration-log = 2
+                                            \afterGrace
+                                            bf8.
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                  %! abjad.glissando(1)
+                                                \hide NoteHead
+                                                  %! abjad.glissando(1)
+                                                \override Accidental.stencil = ##f
+                                                  %! abjad.glissando(1)
+                                                \override NoteColumn.glissando-skip = ##t
+                                                  %! abjad.glissando(1)
+                                                \override NoteHead.no-ledgers = ##t
+                                                  %! abjad.glissando(6)
+                                                \revert Accidental.stencil
+                                                  %! abjad.glissando(6)
+                                                \revert NoteColumn.glissando-skip
+                                                  %! abjad.glissando(6)
+                                                \revert NoteHead.no-ledgers
+                                                  %! abjad.glissando(6)
+                                                \undo \hide NoteHead
+                                                bf16
+                                            }
+                                            \once \override Dots.staff-position = #2
+                                            \once \override Voice.NoteHead.transparent = ##f
+                                            \once \override NoteHead.duration-log = 2
+                                            \afterGrace
+                                            c8.
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            {
+                                                \once \override Accidental.stencil = ##f
+                                                \once \override Dots.staff-position = #2
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override NoteHead.transparent = ##t
+                                                  %! abjad.glissando(1)
+                                                \hide NoteHead
+                                                  %! abjad.glissando(1)
+                                                \override Accidental.stencil = ##f
+                                                  %! abjad.glissando(1)
+                                                \override NoteColumn.glissando-skip = ##t
+                                                  %! abjad.glissando(1)
+                                                \override NoteHead.no-ledgers = ##t
+                                                  %! abjad.glissando(6)
+                                                \revert Accidental.stencil
+                                                  %! abjad.glissando(6)
+                                                \revert NoteColumn.glissando-skip
+                                                  %! abjad.glissando(6)
+                                                \revert NoteHead.no-ledgers
+                                                  %! abjad.glissando(6)
+                                                \undo \hide NoteHead
+                                                c16
+                                            }
+                                            \times 2/3
+                                            {
+                                                \once \override Dots.staff-position = #2
+                                                \once \override Voice.NoteHead.transparent = ##f
+                                                \once \override NoteHead.duration-log = 2
+                                                \afterGrace
+                                                b8
+                                                  %! abjad.glissando(7)
+                                                - \abjad-zero-padding-glissando
+                                                  %! abjad.glissando(7)
+                                                \glissando
+                                                {
+                                                    \once \override Accidental.stencil = ##f
+                                                    \once \override Dots.staff-position = #2
+                                                    \once \override NoteHead.no-ledgers = ##t
+                                                    \once \override NoteHead.transparent = ##t
+                                                      %! abjad.glissando(1)
+                                                    \hide NoteHead
+                                                      %! abjad.glissando(1)
+                                                    \override Accidental.stencil = ##f
+                                                      %! abjad.glissando(1)
+                                                    \override NoteColumn.glissando-skip = ##t
+                                                      %! abjad.glissando(1)
+                                                    \override NoteHead.no-ledgers = ##t
+                                                      %! abjad.glissando(6)
+                                                    \revert Accidental.stencil
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteColumn.glissando-skip
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteHead.no-ledgers
+                                                      %! abjad.glissando(6)
+                                                    \undo \hide NoteHead
+                                                    b16
+                                                }
+                                                \once \override Dots.staff-position = #2
+                                                \once \override Voice.NoteHead.transparent = ##f
+                                                \once \override NoteHead.duration-log = 2
+                                                \afterGrace
+                                                d8
+                                                  %! abjad.glissando(7)
+                                                - \abjad-zero-padding-glissando
+                                                  %! abjad.glissando(7)
+                                                \glissando
+                                                {
+                                                    \once \override Accidental.stencil = ##f
+                                                    \once \override Dots.staff-position = #2
+                                                    \once \override NoteHead.no-ledgers = ##t
+                                                    \once \override NoteHead.transparent = ##t
+                                                      %! abjad.glissando(1)
+                                                    \hide NoteHead
+                                                      %! abjad.glissando(1)
+                                                    \override Accidental.stencil = ##f
+                                                      %! abjad.glissando(1)
+                                                    \override NoteColumn.glissando-skip = ##t
+                                                      %! abjad.glissando(1)
+                                                    \override NoteHead.no-ledgers = ##t
+                                                      %! abjad.glissando(6)
+                                                    \revert Accidental.stencil
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteColumn.glissando-skip
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteHead.no-ledgers
+                                                      %! abjad.glissando(6)
+                                                    \undo \hide NoteHead
+                                                    d16
+                                                }
+                                                \once \override Dots.staff-position = #2
+                                                \once \override Voice.NoteHead.transparent = ##f
+                                                \once \override NoteHead.duration-log = 2
+                                                \afterGrace
+                                                a8
+                                                  %! abjad.glissando(7)
+                                                - \abjad-zero-padding-glissando
+                                                  %! abjad.glissando(7)
+                                                \glissando
+                                                {
+                                                    \once \override Accidental.stencil = ##f
+                                                    \once \override Dots.staff-position = #2
+                                                    \once \override NoteHead.no-ledgers = ##t
+                                                    \once \override NoteHead.transparent = ##t
+                                                      %! abjad.glissando(1)
+                                                    \hide NoteHead
+                                                      %! abjad.glissando(1)
+                                                    \override Accidental.stencil = ##f
+                                                      %! abjad.glissando(1)
+                                                    \override NoteColumn.glissando-skip = ##t
+                                                      %! abjad.glissando(1)
+                                                    \override NoteHead.no-ledgers = ##t
+                                                      %! abjad.glissando(6)
+                                                    \revert Accidental.stencil
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteColumn.glissando-skip
+                                                      %! abjad.glissando(6)
+                                                    \revert NoteHead.no-ledgers
+                                                      %! abjad.glissando(6)
+                                                    \undo \hide NoteHead
+                                                    a16
+                                                }
+                                            }
+                                        }
+                                    >>
+                                    \oneVoice
                                     \override Dots.staff-position = #2
                                     dqf4
                                     \p
@@ -704,70 +3366,411 @@
                             {
                                 \context Voice = "percussion 1 voice"
                                 {
-                                    \set Staff.instrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book") { Percussion I }
-                                      %! +SCORE
-                                    \set Staff.shortInstrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book Italic") { Perc. I }
-                                    c'4
-                                    c'4
-                                    c'8.
-                                    ~
-                                    c'16
-                                    c'8
-                                    ~
-                                    c'16
-                                    c'8
-                                    c'8
-                                    c'16
-                                    ~
-                                    c'16
-                                    c'8
-                                    c'16
-                                    c'16
-                                    c'16
-                                    c'16
-                                    c'16
-                                    \times 2/3
-                                    {
-                                        c'16
-                                        c'16
-                                        c'16
-                                    }
-                                    c'32
-                                    c'32
-                                    c'32
-                                    c'32
-                                    \times 4/5
-                                    {
-                                        c'32
-                                        c'32
-                                        c'32
-                                        c'32
-                                        c'32
-                                    }
-                                    \times 2/3
-                                    {
-                                        c'16
-                                        c'16
-                                        c'16
-                                    }
-                                    c'16
-                                    c'16
-                                    \times 2/3
-                                    {
-                                        c'8
-                                        c'8
-                                        c'8
-                                    }
-                                    c'8.
-                                    c'8.
-                                    \times 2/3
-                                    {
-                                        c'8
-                                        c'8
-                                        c'8
-                                    }
+                                    <<
+                                        \context Voice = "ricochet 4 lower voice"
+                                        {
+                                            \override Dots.staff-position = #2
+                                            \override Accidental.stencil = ##f
+                                            \override Staff.BarLine.bar-extent = #'(-4.5 . 4.5)
+                                            \override Staff.Clef.stencil = #ly:text-interface::print
+                                            \override Staff.Clef.text = \bow-clef
+                                            \override Glissando.bound-details.left.padding = #0.5
+                                            \override Glissando.bound-details.right.padding = #0.5
+                                            \override Staff.NoteHead.no-ledgers = ##t
+                                            \staff-line-count 3
+                                            \override Staff.StaffSymbol.line-positions = #'(9 0 -9)
+                                            \set Staff.instrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book") { Percussion I }
+                                              %! +SCORE
+                                            \set Staff.shortInstrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book Italic") { Perc. I }
+                                            \voiceTwo
+                                            \override Voice.TupletBracket.direction = #UP
+                                            \override Voice.TupletBracket.outside-staff-priority = #500
+                                            \clef "treble"
+                                            c'''4
+                                            _ #(make-dynamic-script
+                                                (markup
+                                                    #:whiteout
+                                                    #:line (
+                                                        #:general-align Y -2 #:normal-text #:larger "“"
+                                                        #:hspace -0.1
+                                                        #:dynamic "p"
+                                                        #:hspace -0.25
+                                                        #:general-align Y -2 #:normal-text #:larger "”"
+                                                        )
+                                                    )
+                                                )
+                                            _ \markup {
+                                                                \score {
+                                                                    \new Staff \with {
+                                                                      \remove "Time_signature_engraver"
+                                                                    }
+                                                                    {
+                                                                        \clef "treble"
+                                                                        \override Staff.Stem.stencil = ##f
+                                                                        \override Staff.Flag.stencil = ##f
+                                                                        \override Staff.Dots.stencil = ##f
+                                                                        b'64
+                                                                    }
+                                                                    \layout {
+                                                                      ragged-right = ##t
+                                                                      indent = 0\cm
+                                                                    }
+                                                                  }
+                                                                \fontsize #10
+                                                                \override #'(font-name . "ekmelos")
+                                                                \raise #-1.5
+                                                                {
+                                                                    \char ##xeb72
+                                                                }
+                                                            }
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            - \tweak padding #13
+                                            - \abjad-dashed-line-with-hook
+                                            - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { w/ bow, CLT } \hspace #0.5 }
+                                            - \tweak bound-details.right.padding -1
+                                            \startTextSpan
+                                            d''4
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''8.
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            ~
+                                              %! abjad.glissando(1)
+                                            \hide NoteHead
+                                              %! abjad.glissando(1)
+                                            \override Accidental.stencil = ##f
+                                              %! abjad.glissando(1)
+                                            \override NoteColumn.glissando-skip = ##t
+                                              %! abjad.glissando(1)
+                                            \override NoteHead.no-ledgers = ##t
+                                            c'''16
+                                            [
+                                              %! abjad.glissando(6)
+                                            \revert Accidental.stencil
+                                              %! abjad.glissando(6)
+                                            \revert NoteColumn.glissando-skip
+                                              %! abjad.glissando(6)
+                                            \revert NoteHead.no-ledgers
+                                              %! abjad.glissando(6)
+                                            \undo \hide NoteHead
+                                            f''8
+                                            ]
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            ~
+                                              %! abjad.glissando(1)
+                                            \hide NoteHead
+                                              %! abjad.glissando(1)
+                                            \override Accidental.stencil = ##f
+                                              %! abjad.glissando(1)
+                                            \override NoteColumn.glissando-skip = ##t
+                                              %! abjad.glissando(1)
+                                            \override NoteHead.no-ledgers = ##t
+                                            f''16
+                                            [
+                                              %! abjad.glissando(6)
+                                            \revert Accidental.stencil
+                                              %! abjad.glissando(6)
+                                            \revert NoteColumn.glissando-skip
+                                              %! abjad.glissando(6)
+                                            \revert NoteHead.no-ledgers
+                                              %! abjad.glissando(6)
+                                            \undo \hide NoteHead
+                                            c'''8
+                                            ]
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            f''8
+                                            [
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''16
+                                            ]
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            ~
+                                              %! abjad.glissando(1)
+                                            \hide NoteHead
+                                              %! abjad.glissando(1)
+                                            \override Accidental.stencil = ##f
+                                              %! abjad.glissando(1)
+                                            \override NoteColumn.glissando-skip = ##t
+                                              %! abjad.glissando(1)
+                                            \override NoteHead.no-ledgers = ##t
+                                            c'''16
+                                            [
+                                              %! abjad.glissando(6)
+                                            \revert Accidental.stencil
+                                              %! abjad.glissando(6)
+                                            \revert NoteColumn.glissando-skip
+                                              %! abjad.glissando(6)
+                                            \revert NoteHead.no-ledgers
+                                              %! abjad.glissando(6)
+                                            \undo \hide NoteHead
+                                            f''8
+                                            ]
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''16
+                                            [
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            f''16
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''16
+                                            ]
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            f''16
+                                            [
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            \set stemLeftBeamCount = 2
+                                            \set stemRightBeamCount = 1
+                                            c'''16
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            \times 2/3
+                                            {
+                                                \set stemLeftBeamCount = 1
+                                                \set stemRightBeamCount = 2
+                                                a''16
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                c'''16
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                \set stemLeftBeamCount = 2
+                                                \set stemRightBeamCount = 1
+                                                a''16
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                            }
+                                            \set stemLeftBeamCount = 1
+                                            \set stemRightBeamCount = 3
+                                            c'''32
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            a''32
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''32
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            \set stemLeftBeamCount = 3
+                                            \set stemRightBeamCount = 1
+                                            a''32
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            \times 4/5
+                                            {
+                                                \set stemLeftBeamCount = 1
+                                                \set stemRightBeamCount = 3
+                                                c'''32
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                a''32
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                c'''32
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                a''32
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                c'''32
+                                                ]
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                            }
+                                            \times 2/3
+                                            {
+                                                a''16
+                                                [
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                c'''16
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                \set stemLeftBeamCount = 2
+                                                \set stemRightBeamCount = 1
+                                                a''16
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                            }
+                                            \set stemLeftBeamCount = 1
+                                            \set stemRightBeamCount = 2
+                                            c'''16
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            f''16
+                                            ]
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            \times 2/3
+                                            {
+                                                c'''8
+                                                [
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                d''8
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                c'''8
+                                                ]
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                            }
+                                            d''8.
+                                            [
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''8.
+                                            ]
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            \times 2/3
+                                            {
+                                                \override Voice.NoteHead.no-ledgers = ##t
+                                                f''8
+                                                [
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                c'''8
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                \afterGrace
+                                                f''8
+                                                ]
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                {
+                                                    \once \override Stem.stencil = ##f
+                                                    \once \override Flag.stencil = ##f
+                                                    \once \override NoteHead.no-ledgers = ##t
+                                                    \once \override Accidental.stencil = ##f
+                                                    \revert Dots.staff-position
+                                                    \once \override NoteHead.transparent = ##t
+                                                    c'''16
+                                                    \stopTextSpan
+                                                }
+                                            }
+                                        }
+                                        \context Voice = "ricochet 4 upper voice"
+                                        {
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \voiceOne
+                                                \override Voice.TupletNumber.stencil = ##f
+                                                \override Voice.TupletBracket.stencil = ##f
+                                                \override Voice.Rest.transparent = ##t
+                                                \override Voice.Accidental.stencil = ##f
+                                                \override Voice.NoteHead.transparent = ##t
+                                                \override Voice.NoteHead.no-ledgers = ##t
+                                                \override Voice.Dots.stencil = ##f
+                                                \override Voice.Flag.stencil = ##f
+                                                \once \override Beam.grow-direction = #right
+                                                c'''64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                c'''64 * 21/16
+                                                c'''64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 3/16
+                                            s1 * 1/4
+                                            s1 * 3/16
+                                            s1 * 1/16
+                                            s1 * 1/8
+                                            s1 * 1/16
+                                            s1 * 1/8
+                                            s1 * 1/8
+                                            s1 * 1/16
+                                            s1 * 1/16
+                                            s1 * 1/8
+                                            s1 * 1/16
+                                            s1 * 1/16
+                                            s1 * 1/16
+                                            s1 * 1/16
+                                            s1 * 1/16
+                                            \times 2/3
+                                            {
+                                                s1 * 1/16
+                                                s1 * 1/16
+                                                s1 * 1/16
+                                            }
+                                            s1 * 1/32
+                                            s1 * 1/32
+                                            s1 * 1/32
+                                            s1 * 1/32
+                                            \times 4/5
+                                            {
+                                                s1 * 1/32
+                                                s1 * 1/32
+                                                s1 * 1/32
+                                                s1 * 1/32
+                                                s1 * 1/32
+                                            }
+                                            \times 2/3
+                                            {
+                                                s1 * 1/16
+                                                s1 * 1/16
+                                                s1 * 1/16
+                                            }
+                                            s1 * 1/16
+                                            s1 * 1/16
+                                            \times 2/3
+                                            {
+                                                s1 * 1/8
+                                                s1 * 1/8
+                                                s1 * 1/8
+                                            }
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \once \override Beam.grow-direction = #right
+                                                d''64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                d''64 * 21/16
+                                                d''64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 1/8
+                                            s1 * 3/16
+                                            \times 2/3
+                                            {
+                                                s1 * 1/8
+                                                s1 * 1/8
+                                                s1 * 1/8
+                                            }
+                                        }
+                                    >>
+                                    \oneVoice
                                     r4.
+                                    \revert Accidental.stencil
+                                    \revert Staff.Clef.stencil
+                                    \revert Glissando.bound-details.left.padding
+                                    \revert Glissando.bound-details.right.padding
+                                    \revert Staff.NoteHead.no-ledgers
+                                    \revert Staff.StaffSymbol.line-positions
+                                    \staff-line-count 5
                                     r4.
+                                    \revert Staff.BarLine.bar-extent
                                     r4.
                                     c'32.
                                     c'32.
@@ -794,70 +3797,413 @@
                             {
                                 \context Voice = "percussion 2 voice"
                                 {
-                                    \set Staff.instrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book") { Percussion II }
-                                      %! +SCORE
-                                    \set Staff.shortInstrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book Italic") { Perc. II }
-                                    c'4
-                                    c'4
-                                    c'8.
-                                    ~
-                                    c'16
-                                    c'8
-                                    ~
-                                    c'16
-                                    c'8
-                                    c'8
-                                    c'16
-                                    ~
-                                    c'16
-                                    c'8
-                                    c'16
-                                    c'16
-                                    c'16
-                                    c'16
-                                    c'16
-                                    \times 2/3
-                                    {
-                                        c'16
-                                        c'16
-                                        c'16
-                                    }
-                                    c'32
-                                    c'32
-                                    c'32
-                                    c'32
-                                    \times 4/5
-                                    {
-                                        c'32
-                                        c'32
-                                        c'32
-                                        c'32
-                                        c'32
-                                    }
-                                    \times 2/3
-                                    {
-                                        c'16
-                                        c'16
-                                        c'16
-                                    }
-                                    c'16
-                                    c'16
-                                    \times 2/3
-                                    {
-                                        c'8
-                                        c'8
-                                        c'8
-                                    }
-                                    c'8.
-                                    c'8.
-                                    \times 2/3
-                                    {
-                                        c'8
-                                        c'8
-                                        c'8
-                                    }
+                                    <<
+                                        \context Voice = "ricochet 3 lower voice"
+                                        {
+                                            \override Dots.staff-position = #2
+                                            \override Accidental.stencil = ##f
+                                            \override Staff.BarLine.bar-extent = #'(-4.5 . 4.5)
+                                            \override Staff.Clef.stencil = #ly:text-interface::print
+                                            \override Staff.Clef.text = \bow-clef
+                                            \override Glissando.bound-details.left.padding = #0.5
+                                            \override Glissando.bound-details.right.padding = #0.5
+                                            \override Staff.NoteHead.no-ledgers = ##t
+                                            \staff-line-count 3
+                                            \override Staff.StaffSymbol.line-positions = #'(9 0 -9)
+                                            \set Staff.instrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book") { Percussion II }
+                                              %! +SCORE
+                                            \set Staff.shortInstrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book Italic") { Perc. II }
+                                            \voiceTwo
+                                            \override Voice.TupletBracket.direction = #UP
+                                            \override Voice.TupletBracket.outside-staff-priority = #500
+                                            \clef "treble"
+                                            c'''4
+                                            _ #(make-dynamic-script
+                                                (markup
+                                                    #:whiteout
+                                                    #:line (
+                                                        #:general-align Y -2 #:normal-text #:larger "“"
+                                                        #:hspace -0.1
+                                                        #:dynamic "p"
+                                                        #:hspace -0.25
+                                                        #:general-align Y -2 #:normal-text #:larger "”"
+                                                        )
+                                                    )
+                                                )
+                                            _ \markup {
+                                                                \score {
+                                                                    \new Staff \with {
+                                                                      \remove "Time_signature_engraver"
+                                                                    }
+                                                                    {
+                                                                        \clef "treble"
+                                                                        \override Staff.Stem.stencil = ##f
+                                                                        \override Staff.Flag.stencil = ##f
+                                                                        \override Staff.Dots.stencil = ##f
+                                                                        f64
+                                                                    }
+                                                                    \layout {
+                                                                      ragged-right = ##t
+                                                                      indent = 0\cm
+                                                                    }
+                                                                  }
+                                                                \fontsize #10
+                                                                \override #'(font-name . "ekmelos")
+                                                                \raise #-6.5
+                                                                {
+                                                                    \char ##xeb72
+                                                                }
+                                                            }
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            - \tweak padding #13
+                                            - \abjad-dashed-line-with-hook
+                                            - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { w/ bow, CLT } \hspace #0.5 }
+                                            - \tweak bound-details.right.padding -1
+                                            \startTextSpan
+                                            \sustainOn
+                                            d''4
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''8.
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            ~
+                                              %! abjad.glissando(1)
+                                            \hide NoteHead
+                                              %! abjad.glissando(1)
+                                            \override Accidental.stencil = ##f
+                                              %! abjad.glissando(1)
+                                            \override NoteColumn.glissando-skip = ##t
+                                              %! abjad.glissando(1)
+                                            \override NoteHead.no-ledgers = ##t
+                                            c'''16
+                                            [
+                                              %! abjad.glissando(6)
+                                            \revert Accidental.stencil
+                                              %! abjad.glissando(6)
+                                            \revert NoteColumn.glissando-skip
+                                              %! abjad.glissando(6)
+                                            \revert NoteHead.no-ledgers
+                                              %! abjad.glissando(6)
+                                            \undo \hide NoteHead
+                                            f''8
+                                            ]
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            ~
+                                              %! abjad.glissando(1)
+                                            \hide NoteHead
+                                              %! abjad.glissando(1)
+                                            \override Accidental.stencil = ##f
+                                              %! abjad.glissando(1)
+                                            \override NoteColumn.glissando-skip = ##t
+                                              %! abjad.glissando(1)
+                                            \override NoteHead.no-ledgers = ##t
+                                            f''16
+                                            [
+                                              %! abjad.glissando(6)
+                                            \revert Accidental.stencil
+                                              %! abjad.glissando(6)
+                                            \revert NoteColumn.glissando-skip
+                                              %! abjad.glissando(6)
+                                            \revert NoteHead.no-ledgers
+                                              %! abjad.glissando(6)
+                                            \undo \hide NoteHead
+                                            c'''8
+                                            ]
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            f''8
+                                            [
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''16
+                                            ]
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            ~
+                                              %! abjad.glissando(1)
+                                            \hide NoteHead
+                                              %! abjad.glissando(1)
+                                            \override Accidental.stencil = ##f
+                                              %! abjad.glissando(1)
+                                            \override NoteColumn.glissando-skip = ##t
+                                              %! abjad.glissando(1)
+                                            \override NoteHead.no-ledgers = ##t
+                                            c'''16
+                                            [
+                                              %! abjad.glissando(6)
+                                            \revert Accidental.stencil
+                                              %! abjad.glissando(6)
+                                            \revert NoteColumn.glissando-skip
+                                              %! abjad.glissando(6)
+                                            \revert NoteHead.no-ledgers
+                                              %! abjad.glissando(6)
+                                            \undo \hide NoteHead
+                                            f''8
+                                            ]
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''16
+                                            [
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            f''16
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''16
+                                            ]
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            f''16
+                                            [
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            \set stemLeftBeamCount = 2
+                                            \set stemRightBeamCount = 1
+                                            c'''16
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            \times 2/3
+                                            {
+                                                \set stemLeftBeamCount = 1
+                                                \set stemRightBeamCount = 2
+                                                a''16
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                c'''16
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                \set stemLeftBeamCount = 2
+                                                \set stemRightBeamCount = 1
+                                                a''16
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                            }
+                                            \set stemLeftBeamCount = 1
+                                            \set stemRightBeamCount = 3
+                                            c'''32
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            a''32
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''32
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            \set stemLeftBeamCount = 3
+                                            \set stemRightBeamCount = 1
+                                            a''32
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            \times 4/5
+                                            {
+                                                \set stemLeftBeamCount = 1
+                                                \set stemRightBeamCount = 3
+                                                c'''32
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                a''32
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                c'''32
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                a''32
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                c'''32
+                                                ]
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                            }
+                                            \times 2/3
+                                            {
+                                                a''16
+                                                [
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                c'''16
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                \set stemLeftBeamCount = 2
+                                                \set stemRightBeamCount = 1
+                                                a''16
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                            }
+                                            \set stemLeftBeamCount = 1
+                                            \set stemRightBeamCount = 2
+                                            c'''16
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            f''16
+                                            ]
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            \times 2/3
+                                            {
+                                                c'''8
+                                                [
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                d''8
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                c'''8
+                                                ]
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                            }
+                                            d''8.
+                                            [
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''8.
+                                            ]
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            \times 2/3
+                                            {
+                                                \override Voice.NoteHead.no-ledgers = ##t
+                                                f''8
+                                                [
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                c'''8
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                \afterGrace
+                                                f''8
+                                                ]
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                {
+                                                    \once \override Stem.stencil = ##f
+                                                    \once \override Flag.stencil = ##f
+                                                    \once \override NoteHead.no-ledgers = ##t
+                                                    \once \override Accidental.stencil = ##f
+                                                    \revert Dots.staff-position
+                                                    \once \override NoteHead.transparent = ##t
+                                                    c'''16
+                                                    \stopTextSpan
+                                                    \sustainOff
+                                                }
+                                            }
+                                        }
+                                        \context Voice = "ricochet 3 upper voice"
+                                        {
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \voiceOne
+                                                \override Voice.TupletNumber.stencil = ##f
+                                                \override Voice.TupletBracket.stencil = ##f
+                                                \override Voice.Rest.transparent = ##t
+                                                \override Voice.Accidental.stencil = ##f
+                                                \override Voice.NoteHead.transparent = ##t
+                                                \override Voice.NoteHead.no-ledgers = ##t
+                                                \override Voice.Dots.stencil = ##f
+                                                \override Voice.Flag.stencil = ##f
+                                                \once \override Beam.grow-direction = #right
+                                                c'''64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                c'''64 * 21/16
+                                                c'''64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 3/16
+                                            s1 * 1/4
+                                            s1 * 3/16
+                                            s1 * 1/16
+                                            s1 * 1/8
+                                            s1 * 1/16
+                                            s1 * 1/8
+                                            s1 * 1/8
+                                            s1 * 1/16
+                                            s1 * 1/16
+                                            s1 * 1/8
+                                            s1 * 1/16
+                                            s1 * 1/16
+                                            s1 * 1/16
+                                            s1 * 1/16
+                                            s1 * 1/16
+                                            \times 2/3
+                                            {
+                                                s1 * 1/16
+                                                s1 * 1/16
+                                                s1 * 1/16
+                                            }
+                                            s1 * 1/32
+                                            s1 * 1/32
+                                            s1 * 1/32
+                                            s1 * 1/32
+                                            \times 4/5
+                                            {
+                                                s1 * 1/32
+                                                s1 * 1/32
+                                                s1 * 1/32
+                                                s1 * 1/32
+                                                s1 * 1/32
+                                            }
+                                            \times 2/3
+                                            {
+                                                s1 * 1/16
+                                                s1 * 1/16
+                                                s1 * 1/16
+                                            }
+                                            s1 * 1/16
+                                            s1 * 1/16
+                                            \times 2/3
+                                            {
+                                                s1 * 1/8
+                                                s1 * 1/8
+                                                s1 * 1/8
+                                            }
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \once \override Beam.grow-direction = #right
+                                                d''64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                d''64 * 21/16
+                                                d''64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 1/8
+                                            s1 * 3/16
+                                            \times 2/3
+                                            {
+                                                s1 * 1/8
+                                                s1 * 1/8
+                                                s1 * 1/8
+                                            }
+                                        }
+                                    >>
+                                    \oneVoice
                                     r4.
+                                    \revert Accidental.stencil
+                                    \revert Staff.Clef.stencil
+                                    \revert Glissando.bound-details.left.padding
+                                    \revert Glissando.bound-details.right.padding
+                                    \revert Staff.NoteHead.no-ledgers
+                                    \revert Staff.StaffSymbol.line-positions
+                                    \staff-line-count 5
                                     r4.
+                                    \revert Staff.BarLine.bar-extent
                                     \override TupletNumber.text = \markup \scale #'(0.75 . 0.75) \score
                                         {
                                             \context Score = "Score"
@@ -1086,9 +4432,9 @@
                             r4.
                             r4.
                             c'4.
-                            c'2
+                            c'4.
                             ~
-                            c'8
+                            c'4
                             c'4
                             c'8
                             c'4
@@ -1323,84 +4669,383 @@
                             {
                                 \context Voice = "cello voice"
                                 {
-                                    \override Accidental.stencil = ##f
-                                    \override Staff.BarLine.bar-extent = #'(-4.5 . 4.5)
-                                    \override Staff.Clef.stencil = #ly:text-interface::print
-                                    \override Staff.Clef.text = \bow-clef
-                                    \override Glissando.bound-details.left.padding = #0.5
-                                    \override Glissando.bound-details.right.padding = #0.5
-                                    \override Staff.NoteHead.no-ledgers = ##t
-                                    \staff-line-count 3
-                                    \override Staff.StaffSymbol.line-positions = #'(9 0 -9)
-                                    \set Staff.instrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book") { Violoncello }
-                                      %! +SCORE
-                                    \set Staff.shortInstrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book Italic") { Vc. }
-                                    \clef "treble"
-                                    c'4
-                                    c'4
-                                    c'8.
-                                    ~
-                                    c'16
-                                    c'8
-                                    ~
-                                    c'16
-                                    c'8
-                                    c'8
-                                    c'16
-                                    ~
-                                    c'16
-                                    c'8
-                                    c'16
-                                    c'16
-                                    c'16
-                                    c'16
-                                    c'16
-                                    \times 2/3
-                                    {
-                                        c'16
-                                        c'16
-                                        c'16
-                                    }
-                                    c'32
-                                    c'32
-                                    c'32
-                                    c'32
-                                    \times 4/5
-                                    {
-                                        c'32
-                                        c'32
-                                        c'32
-                                        c'32
-                                        c'32
-                                    }
-                                    \times 2/3
-                                    {
-                                        c'16
-                                        c'16
-                                        c'16
-                                    }
-                                    c'16
-                                    c'16
-                                    \times 2/3
-                                    {
-                                        c'8
-                                        c'8
-                                        c'8
-                                    }
-                                    c'8.
-                                    c'8.
-                                    \times 2/3
-                                    {
-                                        c'8
-                                        c'8
-                                        c'8
-                                        \revert Accidental.stencil
-                                        \revert Staff.Clef.stencil
-                                        \revert Glissando.bound-details.left.padding
-                                        \revert Glissando.bound-details.right.padding
-                                        \revert Staff.NoteHead.no-ledgers
-                                        \revert Staff.StaffSymbol.line-positions
-                                    }
+                                    <<
+                                        \context Voice = "ricochet 2 lower voice"
+                                        {
+                                            \override Dots.staff-position = #2
+                                            \override Accidental.stencil = ##f
+                                            \override Staff.BarLine.bar-extent = #'(-4.5 . 4.5)
+                                            \override Staff.Clef.stencil = #ly:text-interface::print
+                                            \override Staff.Clef.text = \bow-clef
+                                            \override Glissando.bound-details.left.padding = #0.5
+                                            \override Glissando.bound-details.right.padding = #0.5
+                                            \override Staff.NoteHead.no-ledgers = ##t
+                                            \staff-line-count 3
+                                            \override Staff.StaffSymbol.line-positions = #'(9 0 -9)
+                                            \set Staff.instrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book") { Violoncello }
+                                              %! +SCORE
+                                            \set Staff.shortInstrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book Italic") { Vc. }
+                                            \voiceTwo
+                                            \override Voice.TupletBracket.direction = #UP
+                                            \override Voice.TupletBracket.outside-staff-priority = #500
+                                            \clef "treble"
+                                            c'''4
+                                            _ #(make-dynamic-script
+                                                (markup
+                                                    #:whiteout
+                                                    #:line (
+                                                        #:general-align Y -2 #:normal-text #:larger "“"
+                                                        #:hspace -0.4
+                                                        #:dynamic "fff"
+                                                        #:hspace -0.2
+                                                        #:general-align Y -2 #:normal-text #:larger "”"
+                                                        )
+                                                    )
+                                                )
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            - \tweak padding #13
+                                            - \abjad-dashed-line-with-hook
+                                            - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { On the side of the bridge } \hspace #0.5 }
+                                            - \tweak bound-details.right.padding -1
+                                            \startTextSpan
+                                            g''4
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''8.
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            ~
+                                              %! abjad.glissando(1)
+                                            \hide NoteHead
+                                              %! abjad.glissando(1)
+                                            \override Accidental.stencil = ##f
+                                              %! abjad.glissando(1)
+                                            \override NoteColumn.glissando-skip = ##t
+                                              %! abjad.glissando(1)
+                                            \override NoteHead.no-ledgers = ##t
+                                            c'''16
+                                            [
+                                              %! abjad.glissando(6)
+                                            \revert Accidental.stencil
+                                              %! abjad.glissando(6)
+                                            \revert NoteColumn.glissando-skip
+                                              %! abjad.glissando(6)
+                                            \revert NoteHead.no-ledgers
+                                              %! abjad.glissando(6)
+                                            \undo \hide NoteHead
+                                            a''8
+                                            ]
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            ~
+                                              %! abjad.glissando(1)
+                                            \hide NoteHead
+                                              %! abjad.glissando(1)
+                                            \override Accidental.stencil = ##f
+                                              %! abjad.glissando(1)
+                                            \override NoteColumn.glissando-skip = ##t
+                                              %! abjad.glissando(1)
+                                            \override NoteHead.no-ledgers = ##t
+                                            a''16
+                                            [
+                                              %! abjad.glissando(6)
+                                            \revert Accidental.stencil
+                                              %! abjad.glissando(6)
+                                            \revert NoteColumn.glissando-skip
+                                              %! abjad.glissando(6)
+                                            \revert NoteHead.no-ledgers
+                                              %! abjad.glissando(6)
+                                            \undo \hide NoteHead
+                                            c'''8
+                                            ]
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            a''8
+                                            [
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''16
+                                            ]
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            ~
+                                              %! abjad.glissando(1)
+                                            \hide NoteHead
+                                              %! abjad.glissando(1)
+                                            \override Accidental.stencil = ##f
+                                              %! abjad.glissando(1)
+                                            \override NoteColumn.glissando-skip = ##t
+                                              %! abjad.glissando(1)
+                                            \override NoteHead.no-ledgers = ##t
+                                            c'''16
+                                            [
+                                              %! abjad.glissando(6)
+                                            \revert Accidental.stencil
+                                              %! abjad.glissando(6)
+                                            \revert NoteColumn.glissando-skip
+                                              %! abjad.glissando(6)
+                                            \revert NoteHead.no-ledgers
+                                              %! abjad.glissando(6)
+                                            \undo \hide NoteHead
+                                            a''8
+                                            ]
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''16
+                                            [
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            a''16
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''16
+                                            ]
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            a''16
+                                            [
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            \set stemLeftBeamCount = 2
+                                            \set stemRightBeamCount = 1
+                                            c'''16
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            \times 2/3
+                                            {
+                                                \set stemLeftBeamCount = 1
+                                                \set stemRightBeamCount = 2
+                                                b''16
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                c'''16
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                \set stemLeftBeamCount = 2
+                                                \set stemRightBeamCount = 1
+                                                b''16
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                            }
+                                            \set stemLeftBeamCount = 1
+                                            \set stemRightBeamCount = 3
+                                            c'''32
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            b''32
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''32
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            \set stemLeftBeamCount = 3
+                                            \set stemRightBeamCount = 1
+                                            b''32
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            \times 4/5
+                                            {
+                                                \set stemLeftBeamCount = 1
+                                                \set stemRightBeamCount = 3
+                                                c'''32
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                b''32
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                c'''32
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                b''32
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                c'''32
+                                                ]
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                            }
+                                            \times 2/3
+                                            {
+                                                b''16
+                                                [
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                c'''16
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                \set stemLeftBeamCount = 2
+                                                \set stemRightBeamCount = 1
+                                                b''16
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                            }
+                                            \set stemLeftBeamCount = 1
+                                            \set stemRightBeamCount = 2
+                                            c'''16
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            a''16
+                                            ]
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            \times 2/3
+                                            {
+                                                c'''8
+                                                [
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                g''8
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                c'''8
+                                                ]
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                            }
+                                            g''8.
+                                            [
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''8.
+                                            ]
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            \times 2/3
+                                            {
+                                                \override Voice.NoteHead.no-ledgers = ##t
+                                                a''8
+                                                [
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                c'''8
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                \afterGrace
+                                                a''8
+                                                ]
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                {
+                                                    \once \override Stem.stencil = ##f
+                                                    \once \override Flag.stencil = ##f
+                                                    \once \override NoteHead.no-ledgers = ##t
+                                                    \once \override Accidental.stencil = ##f
+                                                    \revert Dots.staff-position
+                                                    \once \override NoteHead.transparent = ##t
+                                                    c'''16
+                                                    \stopTextSpan
+                                                }
+                                            }
+                                        }
+                                        \context Voice = "ricochet 2 upper voice"
+                                        {
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \voiceOne
+                                                \override Voice.TupletNumber.stencil = ##f
+                                                \override Voice.TupletBracket.stencil = ##f
+                                                \override Voice.Rest.transparent = ##t
+                                                \override Voice.Accidental.stencil = ##f
+                                                \override Voice.NoteHead.transparent = ##t
+                                                \override Voice.NoteHead.no-ledgers = ##t
+                                                \override Voice.Dots.stencil = ##f
+                                                \override Voice.Flag.stencil = ##f
+                                                \once \override Beam.grow-direction = #right
+                                                c'''64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                c'''64 * 21/16
+                                                c'''64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 3/16
+                                            s1 * 1/4
+                                            s1 * 3/16
+                                            s1 * 1/16
+                                            s1 * 1/8
+                                            s1 * 1/16
+                                            s1 * 1/8
+                                            s1 * 1/8
+                                            s1 * 1/16
+                                            s1 * 1/16
+                                            s1 * 1/8
+                                            s1 * 1/16
+                                            s1 * 1/16
+                                            s1 * 1/16
+                                            s1 * 1/16
+                                            s1 * 1/16
+                                            \times 2/3
+                                            {
+                                                s1 * 1/16
+                                                s1 * 1/16
+                                                s1 * 1/16
+                                            }
+                                            s1 * 1/32
+                                            s1 * 1/32
+                                            s1 * 1/32
+                                            s1 * 1/32
+                                            \times 4/5
+                                            {
+                                                s1 * 1/32
+                                                s1 * 1/32
+                                                s1 * 1/32
+                                                s1 * 1/32
+                                                s1 * 1/32
+                                            }
+                                            \times 2/3
+                                            {
+                                                s1 * 1/16
+                                                s1 * 1/16
+                                                s1 * 1/16
+                                            }
+                                            s1 * 1/16
+                                            s1 * 1/16
+                                            \times 2/3
+                                            {
+                                                s1 * 1/8
+                                                s1 * 1/8
+                                                s1 * 1/8
+                                            }
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \once \override Beam.grow-direction = #right
+                                                g''64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                g''64 * 21/16
+                                                g''64 * 13/16
+                                                ]
+                                                \revert Accidental.stencil
+                                                \revert Staff.Clef.stencil
+                                                \revert Glissando.bound-details.left.padding
+                                                \revert Glissando.bound-details.right.padding
+                                                \revert Staff.NoteHead.no-ledgers
+                                                \revert Staff.StaffSymbol.line-positions
+                                            }
+                                            s1 * 1/8
+                                            s1 * 3/16
+                                            \times 2/3
+                                            {
+                                                s1 * 1/8
+                                                s1 * 1/8
+                                                s1 * 1/8
+                                            }
+                                        }
+                                    >>
+                                    \oneVoice
                                     \staff-line-count 5
                                     \clef "bass"
                                     <c, a,>4.
@@ -1490,15 +5135,17 @@
                                                         )
                                                     )
                                                 )
-                                            _ \markup 0
                                             - \abjad-zero-padding-glissando
                                             \glissando
+                                            - \tweak padding #13
+                                            - \abjad-dashed-line-with-hook
+                                            - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { On the side of the bridge } \hspace #0.5 }
+                                            - \tweak bound-details.right.padding -1
+                                            \startTextSpan
                                             g''4
-                                            _ \markup 1
                                             - \abjad-zero-padding-glissando
                                             \glissando
                                             c'''8.
-                                            _ \markup 2
                                               %! abjad.glissando(7)
                                             - \abjad-zero-padding-glissando
                                               %! abjad.glissando(7)
@@ -1513,7 +5160,6 @@
                                               %! abjad.glissando(1)
                                             \override NoteHead.no-ledgers = ##t
                                             c'''16
-                                            _ \markup 3
                                             [
                                               %! abjad.glissando(6)
                                             \revert Accidental.stencil
@@ -1524,7 +5170,6 @@
                                               %! abjad.glissando(6)
                                             \undo \hide NoteHead
                                             a''8
-                                            _ \markup 4
                                             ]
                                               %! abjad.glissando(7)
                                             - \abjad-zero-padding-glissando
@@ -1540,7 +5185,6 @@
                                               %! abjad.glissando(1)
                                             \override NoteHead.no-ledgers = ##t
                                             a''16
-                                            _ \markup 5
                                             [
                                               %! abjad.glissando(6)
                                             \revert Accidental.stencil
@@ -1551,17 +5195,14 @@
                                               %! abjad.glissando(6)
                                             \undo \hide NoteHead
                                             c'''8
-                                            _ \markup 6
                                             ]
                                             - \abjad-zero-padding-glissando
                                             \glissando
                                             a''8
-                                            _ \markup 7
                                             [
                                             - \abjad-zero-padding-glissando
                                             \glissando
                                             c'''16
-                                            _ \markup 8
                                             ]
                                               %! abjad.glissando(7)
                                             - \abjad-zero-padding-glissando
@@ -1577,7 +5218,6 @@
                                               %! abjad.glissando(1)
                                             \override NoteHead.no-ledgers = ##t
                                             c'''16
-                                            _ \markup 9
                                             [
                                               %! abjad.glissando(6)
                                             \revert Accidental.stencil
@@ -1588,84 +5228,78 @@
                                               %! abjad.glissando(6)
                                             \undo \hide NoteHead
                                             a''8
-                                            _ \markup 10
                                             ]
                                             - \abjad-zero-padding-glissando
                                             \glissando
                                             c'''16
-                                            _ \markup 11
                                             [
                                             - \abjad-zero-padding-glissando
                                             \glissando
                                             a''16
-                                            _ \markup 12
                                             - \abjad-zero-padding-glissando
                                             \glissando
                                             c'''16
-                                            _ \markup 13
                                             ]
                                             - \abjad-zero-padding-glissando
                                             \glissando
                                             a''16
-                                            _ \markup 14
                                             [
                                             - \abjad-zero-padding-glissando
                                             \glissando
+                                            \set stemLeftBeamCount = 2
+                                            \set stemRightBeamCount = 1
                                             c'''16
-                                            _ \markup 15
                                             - \abjad-zero-padding-glissando
                                             \glissando
                                             \times 2/3
                                             {
+                                                \set stemLeftBeamCount = 1
+                                                \set stemRightBeamCount = 2
                                                 b''16
-                                                _ \markup 16
                                                 - \abjad-zero-padding-glissando
                                                 \glissando
                                                 c'''16
-                                                _ \markup 17
                                                 - \abjad-zero-padding-glissando
                                                 \glissando
+                                                \set stemLeftBeamCount = 2
+                                                \set stemRightBeamCount = 1
                                                 b''16
-                                                _ \markup 18
                                                 - \abjad-zero-padding-glissando
                                                 \glissando
                                             }
+                                            \set stemLeftBeamCount = 1
+                                            \set stemRightBeamCount = 3
                                             c'''32
-                                            _ \markup 19
                                             - \abjad-zero-padding-glissando
                                             \glissando
                                             b''32
-                                            _ \markup 20
                                             - \abjad-zero-padding-glissando
                                             \glissando
                                             c'''32
-                                            _ \markup 21
                                             - \abjad-zero-padding-glissando
                                             \glissando
+                                            \set stemLeftBeamCount = 3
+                                            \set stemRightBeamCount = 1
                                             b''32
-                                            _ \markup 22
                                             - \abjad-zero-padding-glissando
                                             \glissando
                                             \times 4/5
                                             {
+                                                \set stemLeftBeamCount = 1
+                                                \set stemRightBeamCount = 3
                                                 c'''32
-                                                _ \markup 23
                                                 - \abjad-zero-padding-glissando
                                                 \glissando
                                                 b''32
-                                                _ \markup 24
                                                 - \abjad-zero-padding-glissando
                                                 \glissando
                                                 c'''32
-                                                _ \markup 25
                                                 - \abjad-zero-padding-glissando
                                                 \glissando
                                                 b''32
-                                                _ \markup 26
                                                 - \abjad-zero-padding-glissando
                                                 \glissando
                                                 c'''32
-                                                _ \markup 27
                                                 ]
                                                 - \abjad-zero-padding-glissando
                                                 \glissando
@@ -1673,70 +5307,61 @@
                                             \times 2/3
                                             {
                                                 b''16
-                                                _ \markup 28
                                                 [
                                                 - \abjad-zero-padding-glissando
                                                 \glissando
                                                 c'''16
-                                                _ \markup 29
                                                 - \abjad-zero-padding-glissando
                                                 \glissando
+                                                \set stemLeftBeamCount = 2
+                                                \set stemRightBeamCount = 1
                                                 b''16
-                                                _ \markup 30
                                                 - \abjad-zero-padding-glissando
                                                 \glissando
                                             }
+                                            \set stemLeftBeamCount = 1
+                                            \set stemRightBeamCount = 2
                                             c'''16
-                                            _ \markup 31
                                             - \abjad-zero-padding-glissando
                                             \glissando
                                             a''16
-                                            _ \markup 32
                                             ]
                                             - \abjad-zero-padding-glissando
                                             \glissando
                                             \times 2/3
                                             {
                                                 c'''8
-                                                _ \markup 33
                                                 [
                                                 - \abjad-zero-padding-glissando
                                                 \glissando
                                                 g''8
-                                                _ \markup 34
                                                 - \abjad-zero-padding-glissando
                                                 \glissando
                                                 c'''8
-                                                _ \markup 35
                                                 ]
                                                 - \abjad-zero-padding-glissando
                                                 \glissando
                                             }
                                             g''8.
-                                            _ \markup 36
                                             [
                                             - \abjad-zero-padding-glissando
                                             \glissando
                                             c'''8.
-                                            _ \markup 37
                                             ]
                                             - \abjad-zero-padding-glissando
                                             \glissando
                                             \times 2/3
                                             {
+                                                \override Voice.NoteHead.no-ledgers = ##t
                                                 a''8
-                                                _ \markup 38
                                                 [
                                                 - \abjad-zero-padding-glissando
                                                 \glissando
-                                                \override Staff.NoteHead.no-ledgers = ##t
                                                 c'''8
-                                                _ \markup 39
                                                 - \abjad-zero-padding-glissando
                                                 \glissando
                                                 \afterGrace
                                                 a''8
-                                                _ \markup 40
                                                 ]
                                                 - \abjad-zero-padding-glissando
                                                 \glissando
@@ -1748,6 +5373,7 @@
                                                     \revert Dots.staff-position
                                                     \once \override NoteHead.transparent = ##t
                                                     c'''16
+                                                    \stopTextSpan
                                                 }
                                             }
                                         }
