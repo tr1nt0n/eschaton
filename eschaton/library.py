@@ -274,6 +274,70 @@ def write_short_instrument_names(score):
 # notation tools
 
 
+def fingering_trills(
+    selector=trinton.select_leaves_by_index([0, -1], pitched=True, grace=False),
+    right_padding=None,
+    bound_details=None,
+):
+    def trills(argument):
+        selections = selector(argument)
+
+        it = iter(selections)
+        tups = [*zip(it, it)]
+
+        start_trill = abjad.StartTrillSpan(pitch=abjad.NamedPitch("bqs''"))
+
+        if right_padding is not None:
+            start_trill = abjad.bundle(
+                start_trill, rf"- \tweak bound-details.right.padding #{right_padding}"
+            )
+
+        if bound_details is not None:
+            start_trill = abjad.bundle(
+                start_trill,
+                r"- \tweak Y-extent ##f",
+                rf"""- \tweak bound-details.left.Y #{bound_details[0]}""",
+                rf"""- \tweak bound-details.right.Y #{bound_details[-1]}""",
+            )
+
+        stop_trill = abjad.StopTrillSpan()
+
+        for tup in tups:
+            trill_head_overrides = abjad.LilyPondLiteral(
+                [
+                    # r"\once \override TrillPitchHead.Accidental.stencil = ##f",
+                    r"\once \override TrillPitchHead.stencil = #ly:text-interface::print",
+                    r"""\once \override TrillPitchHead.text = \markup {
+                        \fontsize #-1.75
+                        {
+                            \combine
+                            \musicglyph "noteheads.s0harmonic"
+                            \raise #-2 \musicglyph "noteheads.s0harmonic"
+                        }
+                    }""",
+                    r"\once \override TrillPitchAccidental.stencil = #ly:text-interface::print",
+                    r"""\once \override TrillPitchAccidental.text = \markup {
+                        \fontsize #-1.75
+                        {
+                            \combine
+                            \accidental #1/4
+                            \raise #-2 \accidental #1/4
+                        }
+                    }""",
+                ],
+                site="before",
+            )
+
+            abjad.attach(trill_head_overrides, tup[0])
+
+            abjad.attach(start_trill, tup[0])
+
+            if len(tup) > 1:
+                abjad.attach(stop_trill, tup[-1])
+
+    return trills
+
+
 def rewrite_empty_measures(score, voice_names=None):
     if voice_names is not None:
         voices = [score[_] for _ in voice_names]

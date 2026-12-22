@@ -1424,25 +1424,323 @@
                             {
                                 \context Voice = "oboe voice"
                                 {
+                                    \once \override TrillPitchHead.stencil = #ly:text-interface::print
+                                    \once \override TrillPitchHead.text = \markup {
+                                                            \fontsize #-1.75
+                                                            {
+                                                                \combine
+                                                                \musicglyph "noteheads.s0harmonic"
+                                                                \raise #-2 \musicglyph "noteheads.s0harmonic"
+                                                            }
+                                                        }
+                                    \once \override TrillPitchAccidental.stencil = #ly:text-interface::print
+                                    \once \override TrillPitchAccidental.text = \markup {
+                                                            \fontsize #-1.75
+                                                            {
+                                                                \combine
+                                                                \accidental #1/4
+                                                                \raise #-2 \accidental #1/4
+                                                            }
+                                                        }
                                     \set Staff.instrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book") { Oboe }
                                       %! +SCORE
                                     \set Staff.shortInstrumentName = \markup \fontsize #2 \override #'(font-name . "Bodoni72 Book Italic") { Ob. }
-                                    c'2
-                                    c'4.
+                                    \pitchedTrill
+                                    <
+                                        \tweak style #'harmonic
+                                        f''
+                                        \tweak style #'harmonic
+                                        cqf'''
+                                    >2
+                                    - \tenuto
+                                    \pp
+                                    - \tweak X-extent ##f
+                                    - \tweak X-offset -5
+                                    - \tweak Y-extent ##f
+                                    - \tweak Y-offset -0.5
+                                    - \tweak padding #12.5
+                                    - \abjad-solid-line-with-arrow
+                                    - \tweak bound-details.left.text \markup \concat { \tremolo-largo \hspace #0.5 }
+                                    - \tweak bound-details.right.padding 2
+                                    \startTextSpanOne
+                                    \startTrillSpan bqs''
+                                    \once \override TrillPitchHead.stencil = #ly:text-interface::print
+                                    \once \override TrillPitchHead.text = \markup {
+                                                            \fontsize #-1.75
+                                                            {
+                                                                \combine
+                                                                \musicglyph "noteheads.s0harmonic"
+                                                                \raise #-2 \musicglyph "noteheads.s0harmonic"
+                                                            }
+                                                        }
+                                    \once \override TrillPitchAccidental.stencil = #ly:text-interface::print
+                                    \once \override TrillPitchAccidental.text = \markup {
+                                                            \fontsize #-1.75
+                                                            {
+                                                                \combine
+                                                                \accidental #1/4
+                                                                \raise #-2 \accidental #1/4
+                                                            }
+                                                        }
+                                    \pitchedTrill
+                                    <
+                                        \tweak style #'harmonic-mixed
+                                        f''
+                                        \tweak style #'harmonic-mixed
+                                        cqf'''
+                                    >4.
+                                    - \tenuto
+                                    \stopTextSpanOne
+                                    \stopTrillSpan
+                                    - \tweak X-extent ##f
+                                    - \tweak X-offset -5
+                                    - \tweak Y-extent ##f
+                                    - \tweak Y-offset -0.5
+                                    - \tweak padding #12.5
+                                    - \abjad-solid-line-with-arrow
+                                    - \tweak bound-details.left.text \markup \concat { \tremolo-moderato \hspace #0.5 }
+                                    - \tweak bound-details.right.padding 2
+                                    \startTextSpanOne
                                     ~
-                                    c'8.
-                                    c'4.
+                                    \startTrillSpan bqs''
+                                    <
+                                        \tweak style #'harmonic
+                                        f''
+                                        \tweak style #'harmonic
+                                        cqf'''
+                                    >8.
+                                    \once \override TrillPitchHead.stencil = #ly:text-interface::print
+                                    \once \override TrillPitchHead.text = \markup {
+                                                            \fontsize #-1.75
+                                                            {
+                                                                \combine
+                                                                \musicglyph "noteheads.s0harmonic"
+                                                                \raise #-2 \musicglyph "noteheads.s0harmonic"
+                                                            }
+                                                        }
+                                    \once \override TrillPitchAccidental.stencil = #ly:text-interface::print
+                                    \once \override TrillPitchAccidental.text = \markup {
+                                                            \fontsize #-1.75
+                                                            {
+                                                                \combine
+                                                                \accidental #1/4
+                                                                \raise #-2 \accidental #1/4
+                                                            }
+                                                        }
+                                    \pitchedTrill
+                                    <
+                                        \tweak style #'harmonic-mixed
+                                        f''
+                                        \tweak style #'harmonic-mixed
+                                        cqf'''
+                                    >4.
+                                    - \tenuto
+                                    \stopTextSpanOne
+                                    \stopTrillSpan
+                                    - \tweak X-extent ##f
+                                    - \tweak X-offset -5
+                                    - \tweak Y-extent ##f
+                                    - \tweak Y-offset -0.5
+                                    - \tweak padding #12.5
+                                    - \abjad-solid-line-with-arrow
+                                    - \tweak bound-details.left.text \markup \concat { \tremolo-largo \hspace #0.5 }
+                                    - \tweak bound-details.right.padding 2
+                                    \startTextSpanOne
                                     ~
-                                    c'8.
-                                    c'2
-                                    c'2
-                                    c'4.
+                                    \startTrillSpan bqs''
+                                    <
+                                        \tweak style #'harmonic
+                                        f''
+                                        \tweak style #'harmonic
+                                        cqf'''
+                                    >8.
+                                    \once \override TrillPitchHead.stencil = #ly:text-interface::print
+                                    \once \override TrillPitchHead.text = \markup {
+                                                            \fontsize #-1.75
+                                                            {
+                                                                \combine
+                                                                \musicglyph "noteheads.s0harmonic"
+                                                                \raise #-2 \musicglyph "noteheads.s0harmonic"
+                                                            }
+                                                        }
+                                    \once \override TrillPitchAccidental.stencil = #ly:text-interface::print
+                                    \once \override TrillPitchAccidental.text = \markup {
+                                                            \fontsize #-1.75
+                                                            {
+                                                                \combine
+                                                                \accidental #1/4
+                                                                \raise #-2 \accidental #1/4
+                                                            }
+                                                        }
+                                    \pitchedTrill
+                                    <
+                                        \tweak style #'harmonic
+                                        f''
+                                        \tweak style #'harmonic
+                                        cqf'''
+                                    >2
+                                    - \tenuto
+                                    \stopTextSpanOne
+                                    \stopTrillSpan
+                                    - \tweak X-extent ##f
+                                    - \tweak X-offset -5
+                                    - \tweak Y-extent ##f
+                                    - \tweak Y-offset -0.5
+                                    - \tweak padding #12.5
+                                    - \abjad-solid-line-with-arrow
+                                    - \tweak bound-details.left.text \markup \concat { \tremolo-stretto \hspace #0.5 }
+                                    - \tweak bound-details.right.padding 2
+                                    \startTextSpanOne
+                                    \startTrillSpan bqs''
+                                    \once \override TrillPitchHead.stencil = #ly:text-interface::print
+                                    \once \override TrillPitchHead.text = \markup {
+                                                            \fontsize #-1.75
+                                                            {
+                                                                \combine
+                                                                \musicglyph "noteheads.s0harmonic"
+                                                                \raise #-2 \musicglyph "noteheads.s0harmonic"
+                                                            }
+                                                        }
+                                    \once \override TrillPitchAccidental.stencil = #ly:text-interface::print
+                                    \once \override TrillPitchAccidental.text = \markup {
+                                                            \fontsize #-1.75
+                                                            {
+                                                                \combine
+                                                                \accidental #1/4
+                                                                \raise #-2 \accidental #1/4
+                                                            }
+                                                        }
+                                    \pitchedTrill
+                                    <
+                                        \tweak style #'harmonic
+                                        f''
+                                        \tweak style #'harmonic
+                                        cqf'''
+                                    >2
+                                    - \tenuto
+                                    \stopTextSpanOne
+                                    \stopTrillSpan
+                                    - \tweak X-extent ##f
+                                    - \tweak X-offset -5
+                                    - \tweak Y-extent ##f
+                                    - \tweak Y-offset -0.5
+                                    - \tweak padding #12.5
+                                    - \abjad-solid-line-with-arrow
+                                    - \tweak bound-details.left.text \markup \concat { \tremolo-moderato \hspace #0.5 }
+                                    - \tweak bound-details.right.padding 2
+                                    \startTextSpanOne
+                                    \startTrillSpan bqs''
+                                    \once \override TrillPitchHead.stencil = #ly:text-interface::print
+                                    \once \override TrillPitchHead.text = \markup {
+                                                            \fontsize #-1.75
+                                                            {
+                                                                \combine
+                                                                \musicglyph "noteheads.s0harmonic"
+                                                                \raise #-2 \musicglyph "noteheads.s0harmonic"
+                                                            }
+                                                        }
+                                    \once \override TrillPitchAccidental.stencil = #ly:text-interface::print
+                                    \once \override TrillPitchAccidental.text = \markup {
+                                                            \fontsize #-1.75
+                                                            {
+                                                                \combine
+                                                                \accidental #1/4
+                                                                \raise #-2 \accidental #1/4
+                                                            }
+                                                        }
+                                    \pitchedTrill
+                                    <
+                                        \tweak style #'harmonic-mixed
+                                        f''
+                                        \tweak style #'harmonic-mixed
+                                        cqf'''
+                                    >4.
+                                    - \tenuto
+                                    \stopTextSpanOne
+                                    \stopTrillSpan
+                                    - \tweak X-extent ##f
+                                    - \tweak X-offset -5
+                                    - \tweak Y-extent ##f
+                                    - \tweak Y-offset -0.5
+                                    - \tweak padding #12.5
+                                    - \abjad-solid-line-with-arrow
+                                    - \tweak bound-details.left.text \markup \concat { \tremolo-largo \hspace #0.5 }
+                                    - \tweak bound-details.right.padding 2
+                                    \startTextSpanOne
+                                    \startTrillSpan bqs''
                                     \times 2/3
                                     {
-                                        c'4
-                                        c'8
+                                        \once \override TrillPitchHead.stencil = #ly:text-interface::print
+                                        \once \override TrillPitchHead.text = \markup {
+                                                                \fontsize #-1.75
+                                                                {
+                                                                    \combine
+                                                                    \musicglyph "noteheads.s0harmonic"
+                                                                    \raise #-2 \musicglyph "noteheads.s0harmonic"
+                                                                }
+                                                            }
+                                        \once \override TrillPitchAccidental.stencil = #ly:text-interface::print
+                                        \once \override TrillPitchAccidental.text = \markup {
+                                                                \fontsize #-1.75
+                                                                {
+                                                                    \combine
+                                                                    \accidental #1/4
+                                                                    \raise #-2 \accidental #1/4
+                                                                }
+                                                            }
+                                        \pitchedTrill
+                                        <
+                                            \tweak style #'harmonic-mixed
+                                            f''
+                                            \tweak style #'harmonic-mixed
+                                            cqf'''
+                                        >4
+                                        - \tenuto
+                                        \stopTextSpanOne
+                                        \stopTrillSpan
+                                        - \tweak X-extent ##f
+                                        - \tweak X-offset -5
+                                        - \tweak Y-extent ##f
+                                        - \tweak Y-offset -0.5
+                                        - \tweak padding #12.5
+                                        - \abjad-solid-line-with-arrow
+                                        - \tweak bound-details.left.text \markup \concat { \tremolo-moderato \hspace #0.5 }
+                                        - \tweak bound-details.right.text \tremolo-largo
+                                        - \tweak bound-details.right.padding 2
+                                        \startTextSpanOne
+                                        \startTrillSpan bqs''
+                                        \once \override TrillPitchHead.stencil = #ly:text-interface::print
+                                        \once \override TrillPitchHead.text = \markup {
+                                                                \fontsize #-1.75
+                                                                {
+                                                                    \combine
+                                                                    \musicglyph "noteheads.s0harmonic"
+                                                                    \raise #-2 \musicglyph "noteheads.s0harmonic"
+                                                                }
+                                                            }
+                                        \once \override TrillPitchAccidental.stencil = #ly:text-interface::print
+                                        \once \override TrillPitchAccidental.text = \markup {
+                                                                \fontsize #-1.75
+                                                                {
+                                                                    \combine
+                                                                    \accidental #1/4
+                                                                    \raise #-2 \accidental #1/4
+                                                                }
+                                                            }
+                                        \pitchedTrill
+                                        <
+                                            \tweak style #'harmonic
+                                            f''
+                                            \tweak style #'harmonic
+                                            cqf'''
+                                        >8
+                                        - \tenuto
+                                        \stopTextSpanOne
+                                        \stopTrillSpan
+                                        \startTrillSpan bqs''
                                     }
                                     r4.
+                                    \stopTrillSpan
                                     r4.
                                     r4.
                                     c'4.
@@ -3393,7 +3691,7 @@
                                                     #:line (
                                                         #:general-align Y -2 #:normal-text #:larger "“"
                                                         #:hspace -0.1
-                                                        #:dynamic "p"
+                                                        #:dynamic "pp"
                                                         #:hspace -0.25
                                                         #:general-align Y -2 #:normal-text #:larger "”"
                                                         )
@@ -3824,7 +4122,7 @@
                                                     #:line (
                                                         #:general-align Y -2 #:normal-text #:larger "“"
                                                         #:hspace -0.1
-                                                        #:dynamic "p"
+                                                        #:dynamic "pp"
                                                         #:hspace -0.25
                                                         #:general-align Y -2 #:normal-text #:larger "”"
                                                         )
