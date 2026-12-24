@@ -14,6 +14,7 @@
         \include "03a.ly"
         \include "03b.ly"
         \include "03c.ly"
+        \include "03d.ly"
     }
     %\midi{}
 }

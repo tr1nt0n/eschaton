@@ -16,26 +16,52 @@
     <<
         \context TimeSignatureContext = "Global Context"
         {
+              %! +SCORE
+            \once \override Score.NonMusicalPaperColumn.line-break-system-details = #'((alignment-distances . (12 28 32 36 39 30)))
             \time 4/8
             s1 * 1/2
+              %! +SCORE
+            - \tweak padding #18
+              %! +SCORE
+            - \tweak transparent ##t
+              %! +SCORE
+            ^ \markup { S }
             \noBreak
             \time 9/16
             s1 * 9/16
             \break
+              %! +SCORE
+            \once \override Score.NonMusicalPaperColumn.line-break-system-details = #'((alignment-distances . (12 36 36 35 35 35)))
             \once \override Score.TimeSignature.stencil = ##f
             \time 9/16
             s1 * 9/16
+              %! +SCORE
+            - \tweak padding #18
+              %! +SCORE
+            - \tweak transparent ##t
+              %! +SCORE
+            ^ \markup { S }
             \noBreak
             \time 4/8
             s1 * 1/2
             \break
+              %! +SCORE
+            \once \override Score.NonMusicalPaperColumn.line-break-system-details = #'((alignment-distances . (12 36 36 35 35 35)))
             \once \override Score.TimeSignature.stencil = ##f
             \time 4/8
             s1 * 1/2
+              %! +SCORE
+            - \tweak padding #18
+              %! +SCORE
+            - \tweak transparent ##t
+              %! +SCORE
+            ^ \markup { S }
             \noBreak
             \time 5/8
             s1 * 5/8
             \break
+              %! +SCORE
+            \once \override Score.NonMusicalPaperColumn.line-break-system-details = #'((alignment-distances . (0 12.5 19.5 15 18.5 21)))
             \time 3/8
             s1 * 3/8
             \noBreak
@@ -44,6 +70,8 @@
             s1 * 3/8
             \break
             \noPageBreak
+              %! +SCORE
+            \once \override Score.NonMusicalPaperColumn.line-break-system-details = #'((alignment-distances . (0 14 26 25 12 14 16)))
             \once \override Score.TimeSignature.stencil = ##f
               %! +SCORE
             \set Score.proportionalNotationDuration = #(ly:make-moment 1/100)
@@ -53,16 +81,32 @@
             \pageBreak
               %! +SCORE
             \set Score.proportionalNotationDuration = #(ly:make-moment 1/40)
+              %! +SCORE
+            \once \override Score.NonMusicalPaperColumn.line-break-system-details = #'((alignment-distances . (12 36 36 35 35 35)))
             \once \override Score.TimeSignature.stencil = ##f
             \time 3/8
             s1 * 3/8
+              %! +SCORE
+            - \tweak padding #18
+              %! +SCORE
+            - \tweak transparent ##t
+              %! +SCORE
+            ^ \markup { S }
             \noBreak
             \time 5/8
             s1 * 5/8
             \break
+              %! +SCORE
+            \once \override Score.NonMusicalPaperColumn.line-break-system-details = #'((alignment-distances . (12 36 36 35 35 35)))
             \once \override Score.TimeSignature.stencil = ##f
             \time 5/8
             s1 * 5/8
+              %! +SCORE
+            - \tweak padding #18
+              %! +SCORE
+            - \tweak transparent ##t
+              %! +SCORE
+            ^ \markup { S }
             \noBreak
             \time 4/8
             s1 * 1/2
@@ -3210,6 +3254,7 @@
                                                  #-2
                                                 \once \override Dots.staff-position = #2
                                                 \once \override NoteHead.stencil = #(lambda (grob) (let ((dur (ly:grob-property grob 'duration-log))) (if (= dur 0) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bb)) (if (= dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0bc)) (if (> dur 1) (grob-interpret-markup grob (markup #:ekmelos-char #xe0be)))))))
+                                                \once \override Staff.DynamicLineSpanner.staff-padding = 14
                                                 \override Staff.BarLine.bar-extent = #'(-2 . 5.5)
                                                 \override Staff.Clef.stencil = #ly:text-interface::print
                                                 \override Staff.Clef.text = \teeth-clef
@@ -5253,22 +5298,267 @@
                                     r4.
                                     \revert Staff.BarLine.bar-extent
                                     r4.
-                                    c'32.
-                                    c'32.
-                                    c'32.
-                                    c'32.
-                                    c'16.
-                                    c'16.
-                                    c'8
-                                    c'8
-                                    c'8.
-                                    c'8.
-                                    c'4
-                                    c'4.
-                                    ~
-                                    c'4
-                                    c'8
-                                    c'8
+                                    <<
+                                        \context Voice = "ricochet 6 lower voice"
+                                        {
+                                            \override Dots.staff-position = #2
+                                            \override Accidental.stencil = ##f
+                                            \override Staff.BarLine.bar-extent = #'(-4.5 . 4.5)
+                                            \override Staff.Clef.stencil = #ly:text-interface::print
+                                            \override Staff.Clef.text = \bow-clef
+                                            \override Glissando.bound-details.left.padding = #0.5
+                                            \override Glissando.bound-details.right.padding = #0.5
+                                            \override Staff.NoteHead.no-ledgers = ##t
+                                            \staff-line-count 3
+                                            \override Staff.StaffSymbol.line-positions = #'(9 0 -9)
+                                            \voiceTwo
+                                            \override Voice.TupletBracket.direction = #UP
+                                            \override Voice.TupletBracket.outside-staff-priority = #500
+                                            \clef "treble"
+                                            c'''32.
+                                            _ #(make-dynamic-script
+                                                (markup
+                                                    #:whiteout
+                                                    #:line (
+                                                        #:general-align Y -2 #:normal-text #:larger "“"
+                                                        #:hspace -0.1
+                                                        #:dynamic "pp"
+                                                        #:hspace -0.25
+                                                        #:general-align Y -2 #:normal-text #:larger "”"
+                                                        )
+                                                    )
+                                                )
+                                            [
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            - \tweak padding #13
+                                            - \abjad-dashed-line-with-hook
+                                            - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { w/ bow, CLT } \hspace #0.5 }
+                                            - \tweak bound-details.right.padding -1
+                                            \startTextSpan
+                                            g''32.
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''32.
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            g''32.
+                                            ]
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''16.
+                                            [
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            e''16.
+                                            ]
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''8
+                                            [
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            g''8
+                                            ]
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''8.
+                                            [
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            \afterGrace
+                                            g''8.
+                                            ]
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            {
+                                                \once \override Stem.stencil = ##f
+                                                \once \override Flag.stencil = ##f
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override Accidental.stencil = ##f
+                                                \revert Dots.staff-position
+                                                \once \override NoteHead.transparent = ##t
+                                                c'''16
+                                            }
+                                            \override Dots.staff-position = #2
+                                            c'''4
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            b'4.
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            ~
+                                              %! abjad.glissando(1)
+                                            \hide NoteHead
+                                              %! abjad.glissando(1)
+                                            \override Accidental.stencil = ##f
+                                              %! abjad.glissando(1)
+                                            \override NoteColumn.glissando-skip = ##t
+                                              %! abjad.glissando(1)
+                                            \override NoteHead.no-ledgers = ##t
+                                            b'4
+                                              %! abjad.glissando(6)
+                                            \revert Accidental.stencil
+                                              %! abjad.glissando(6)
+                                            \revert NoteColumn.glissando-skip
+                                              %! abjad.glissando(6)
+                                            \revert NoteHead.no-ledgers
+                                              %! abjad.glissando(6)
+                                            \undo \hide NoteHead
+                                            c'''8
+                                            [
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            \afterGrace
+                                            a''8
+                                            ]
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            {
+                                                \once \override Stem.stencil = ##f
+                                                \once \override Flag.stencil = ##f
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override Accidental.stencil = ##f
+                                                \revert Dots.staff-position
+                                                \once \override NoteHead.transparent = ##t
+                                                c'''16
+                                                \stopTextSpan
+                                            }
+                                        }
+                                        \context Voice = "ricochet 6 upper voice"
+                                        {
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \voiceOne
+                                                \override Voice.TupletNumber.stencil = ##f
+                                                \override Voice.TupletBracket.stencil = ##f
+                                                \override Voice.Rest.transparent = ##t
+                                                \override Voice.Accidental.stencil = ##f
+                                                \override Voice.NoteHead.transparent = ##t
+                                                \override Voice.NoteHead.no-ledgers = ##t
+                                                \override Voice.Dots.stencil = ##f
+                                                \override Voice.Flag.stencil = ##f
+                                                \once \override Beam.grow-direction = #right
+                                                c'''64 * 13/16
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                c'''64 * 13/16
+                                                c'''64 * 11/16
+                                                c'''64 * 11/16
+                                                ]
+                                            }
+                                            s1 * 3/64
+                                            s1 * 3/64
+                                            s1 * 3/64
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \once \override Beam.grow-direction = #right
+                                                c'''64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                c'''64 * 21/16
+                                                c'''64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 1/32
+                                            s1 * 3/32
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \once \override Beam.grow-direction = #right
+                                                c'''64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                c'''64 * 21/16
+                                                c'''64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 1/16
+                                            s1 * 1/8
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \once \override Beam.grow-direction = #right
+                                                c'''64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                c'''64 * 21/16
+                                                c'''64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 1/8
+                                            s1 * 3/16
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \once \override Beam.grow-direction = #right
+                                                c'''64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                c'''64 * 21/16
+                                                c'''64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 3/16
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \once \override Beam.grow-direction = #right
+                                                b'64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                b'64 * 21/16
+                                                b'64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 9/16
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \once \override Beam.grow-direction = #right
+                                                c'''64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                c'''64 * 21/16
+                                                c'''64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 1/16
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \once \override Beam.grow-direction = #right
+                                                a''64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                a''64 * 21/16
+                                                a''64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 1/16
+                                        }
+                                    >>
+                                    \oneVoice
                                 }
                             }
                         }
@@ -5864,22 +6154,293 @@
                                         \revert Staff.Beam.beam-thickness
                                     }
                                     \revert TupletNumber.text
-                                    c'32.
-                                    c'32.
-                                    c'32.
-                                    c'32.
-                                    c'16.
-                                    c'16.
-                                    c'8
-                                    c'8
-                                    c'8.
-                                    c'8.
-                                    c'4
-                                    c'8
-                                    c'8
-                                    c'8
-                                    ~
-                                    c'2
+                                    <<
+                                        \context Voice = "ricochet 5 lower voice"
+                                        {
+                                            \override Dots.staff-position = #2
+                                            \override Accidental.stencil = ##f
+                                            \override Staff.BarLine.bar-extent = #'(-4.5 . 4.5)
+                                            \override Staff.Clef.stencil = #ly:text-interface::print
+                                            \override Staff.Clef.text = \bow-clef
+                                            \override Glissando.bound-details.left.padding = #0.5
+                                            \override Glissando.bound-details.right.padding = #0.5
+                                            \override Staff.NoteHead.no-ledgers = ##t
+                                            \staff-line-count 3
+                                            \override Staff.StaffSymbol.line-positions = #'(9 0 -9)
+                                            \voiceTwo
+                                            \override Voice.TupletBracket.direction = #UP
+                                            \override Voice.TupletBracket.outside-staff-priority = #500
+                                            \clef "treble"
+                                            c'''32.
+                                            _ #(make-dynamic-script
+                                                (markup
+                                                    #:whiteout
+                                                    #:line (
+                                                        #:general-align Y -2 #:normal-text #:larger "“"
+                                                        #:hspace -0.1
+                                                        #:dynamic "pp"
+                                                        #:hspace -0.25
+                                                        #:general-align Y -2 #:normal-text #:larger "”"
+                                                        )
+                                                    )
+                                                )
+                                            _ \markup {
+                                                                \score {
+                                                                    \new Staff \with {
+                                                                      \remove "Time_signature_engraver"
+                                                                    }
+                                                                    {
+                                                                        \clef "treble"
+                                                                        \override Staff.Stem.stencil = ##f
+                                                                        \override Staff.Flag.stencil = ##f
+                                                                        \override Staff.Dots.stencil = ##f
+                                                                        f64
+                                                                    }
+                                                                    \layout {
+                                                                      ragged-right = ##t
+                                                                      indent = 0\cm
+                                                                    }
+                                                                  }
+                                                                \fontsize #10
+                                                                \override #'(font-name . "ekmelos")
+                                                                \raise #-6.5
+                                                                {
+                                                                    \char ##xeb72
+                                                                }
+                                                            }
+                                            [
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            - \tweak padding #13
+                                            - \abjad-dashed-line-with-hook
+                                            - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { w/ bow, CLT } \hspace #0.5 }
+                                            - \tweak bound-details.right.padding -1
+                                            \startTextSpan
+                                            \sustainOn
+                                            g''32.
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''32.
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            g''32.
+                                            ]
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''16.
+                                            [
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            e''16.
+                                            ]
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''8
+                                            [
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            g''8
+                                            ]
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''8.
+                                            [
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            \afterGrace
+                                            g''8.
+                                            ]
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            {
+                                                \once \override Stem.stencil = ##f
+                                                \once \override Flag.stencil = ##f
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override Accidental.stencil = ##f
+                                                \revert Dots.staff-position
+                                                \once \override NoteHead.transparent = ##t
+                                                c'''16
+                                            }
+                                            \override Dots.staff-position = #2
+                                            c'''4
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            b'8
+                                            [
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            e''8
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            b'8
+                                            ]
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            ~
+                                              %! abjad.glissando(1)
+                                            \hide NoteHead
+                                              %! abjad.glissando(1)
+                                            \override Accidental.stencil = ##f
+                                              %! abjad.glissando(1)
+                                            \override NoteColumn.glissando-skip = ##t
+                                              %! abjad.glissando(1)
+                                            \override NoteHead.no-ledgers = ##t
+                                            \afterGrace
+                                            b'2
+                                            {
+                                                \once \override Stem.stencil = ##f
+                                                \once \override Flag.stencil = ##f
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override Accidental.stencil = ##f
+                                                \revert Dots.staff-position
+                                                \once \override NoteHead.transparent = ##t
+                                                  %! abjad.glissando(6)
+                                                \revert Accidental.stencil
+                                                  %! abjad.glissando(6)
+                                                \revert NoteColumn.glissando-skip
+                                                  %! abjad.glissando(6)
+                                                \revert NoteHead.no-ledgers
+                                                  %! abjad.glissando(6)
+                                                \undo \hide NoteHead
+                                                c'''16
+                                                \stopTextSpan
+                                                \sustainOff
+                                            }
+                                        }
+                                        \context Voice = "ricochet 5 upper voice"
+                                        {
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \voiceOne
+                                                \override Voice.TupletNumber.stencil = ##f
+                                                \override Voice.TupletBracket.stencil = ##f
+                                                \override Voice.Rest.transparent = ##t
+                                                \override Voice.Accidental.stencil = ##f
+                                                \override Voice.NoteHead.transparent = ##t
+                                                \override Voice.NoteHead.no-ledgers = ##t
+                                                \override Voice.Dots.stencil = ##f
+                                                \override Voice.Flag.stencil = ##f
+                                                \once \override Beam.grow-direction = #right
+                                                c'''64 * 13/16
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                c'''64 * 13/16
+                                                c'''64 * 11/16
+                                                c'''64 * 11/16
+                                                ]
+                                            }
+                                            s1 * 3/64
+                                            s1 * 3/64
+                                            s1 * 3/64
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \once \override Beam.grow-direction = #right
+                                                c'''64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                c'''64 * 21/16
+                                                c'''64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 1/32
+                                            s1 * 3/32
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \once \override Beam.grow-direction = #right
+                                                c'''64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                c'''64 * 21/16
+                                                c'''64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 1/16
+                                            s1 * 1/8
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \once \override Beam.grow-direction = #right
+                                                c'''64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                c'''64 * 21/16
+                                                c'''64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 1/8
+                                            s1 * 3/16
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \once \override Beam.grow-direction = #right
+                                                c'''64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                c'''64 * 21/16
+                                                c'''64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 3/16
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \once \override Beam.grow-direction = #right
+                                                b'64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                b'64 * 21/16
+                                                b'64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 1/16
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \once \override Beam.grow-direction = #right
+                                                e''64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                e''64 * 21/16
+                                                e''64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 1/16
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \once \override Beam.grow-direction = #right
+                                                b'64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                b'64 * 21/16
+                                                b'64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 9/16
+                                        }
+                                    >>
+                                    \oneVoice
                                 }
                             }
                         }
@@ -6534,28 +7095,276 @@
                                         _ \stop-on-string
                                         \stopTextSpan
                                     }
-                                    c'4
-                                    c'8
-                                    c'8
-                                    \times 4/5
-                                    {
-                                        c'8
-                                        c'8
-                                        c'16
-                                    }
-                                    \times 2/3
-                                    {
-                                        c'16
-                                        c'16
-                                        c'8
-                                        c'8
-                                    }
-                                    c'4
-                                    c'4.
-                                    ~
-                                    c'8
-                                    c'8
-                                    c'4
+                                    <<
+                                        \context Voice = "ricochet 7 lower voice"
+                                        {
+                                            \override Dots.staff-position = #2
+                                            \override Accidental.stencil = ##f
+                                            \override Staff.BarLine.bar-extent = #'(-4.5 . 4.5)
+                                            \override Staff.Clef.stencil = #ly:text-interface::print
+                                            \override Staff.Clef.text = \bow-clef
+                                            \override Glissando.bound-details.left.padding = #0.5
+                                            \override Glissando.bound-details.right.padding = #0.5
+                                            \override Staff.NoteHead.no-ledgers = ##t
+                                            \staff-line-count 3
+                                            \override Staff.StaffSymbol.line-positions = #'(9 0 -9)
+                                            \voiceTwo
+                                            \override Voice.TupletBracket.direction = #UP
+                                            \override Voice.TupletBracket.outside-staff-priority = #500
+                                            \clef "treble"
+                                            c'''4
+                                            _ #(make-dynamic-script
+                                                (markup
+                                                    #:whiteout
+                                                    #:line (
+                                                        #:general-align Y -2 #:normal-text #:larger "“"
+                                                        #:hspace -0.4
+                                                        #:dynamic "fff"
+                                                        #:hspace -0.2
+                                                        #:general-align Y -2 #:normal-text #:larger "”"
+                                                        )
+                                                    )
+                                                )
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            - \tweak padding #13
+                                            - \abjad-dashed-line-with-hook
+                                            - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { On the side of the bridge } \hspace #0.5 }
+                                            - \tweak bound-details.right.padding -1
+                                            \startTextSpan
+                                            f''8
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''8
+                                            [
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            \times 4/5
+                                            {
+                                                a''8
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                c'''8
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                \set stemLeftBeamCount = 2
+                                                \set stemRightBeamCount = 1
+                                                a''16
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                            }
+                                            \times 2/3
+                                            {
+                                                \set stemLeftBeamCount = 1
+                                                \set stemRightBeamCount = 2
+                                                c'''16
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                a''16
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                c'''8
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                \afterGrace
+                                                g''8
+                                                ]
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                {
+                                                    \once \override Stem.stencil = ##f
+                                                    \once \override Flag.stencil = ##f
+                                                    \once \override NoteHead.no-ledgers = ##t
+                                                    \once \override Accidental.stencil = ##f
+                                                    \revert Dots.staff-position
+                                                    \once \override NoteHead.transparent = ##t
+                                                    c'''16
+                                                }
+                                            }
+                                            \override Dots.staff-position = #2
+                                            c'''4
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            e''4.
+                                              %! abjad.glissando(7)
+                                            - \abjad-zero-padding-glissando
+                                              %! abjad.glissando(7)
+                                            \glissando
+                                            ~
+                                              %! abjad.glissando(1)
+                                            \hide NoteHead
+                                              %! abjad.glissando(1)
+                                            \override Accidental.stencil = ##f
+                                              %! abjad.glissando(1)
+                                            \override NoteColumn.glissando-skip = ##t
+                                              %! abjad.glissando(1)
+                                            \override NoteHead.no-ledgers = ##t
+                                            e''8
+                                            [
+                                              %! abjad.glissando(6)
+                                            \revert Accidental.stencil
+                                              %! abjad.glissando(6)
+                                            \revert NoteColumn.glissando-skip
+                                              %! abjad.glissando(6)
+                                            \revert NoteHead.no-ledgers
+                                              %! abjad.glissando(6)
+                                            \undo \hide NoteHead
+                                            c'''8
+                                            ]
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            \afterGrace
+                                            a''4
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            {
+                                                \once \override Stem.stencil = ##f
+                                                \once \override Flag.stencil = ##f
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override Accidental.stencil = ##f
+                                                \revert Dots.staff-position
+                                                \once \override NoteHead.transparent = ##t
+                                                c'''16
+                                                \stopTextSpan
+                                            }
+                                        }
+                                        \context Voice = "ricochet 7 upper voice"
+                                        {
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \voiceOne
+                                                \override Voice.TupletNumber.stencil = ##f
+                                                \override Voice.TupletBracket.stencil = ##f
+                                                \override Voice.Rest.transparent = ##t
+                                                \override Voice.Accidental.stencil = ##f
+                                                \override Voice.NoteHead.transparent = ##t
+                                                \override Voice.NoteHead.no-ledgers = ##t
+                                                \override Voice.Dots.stencil = ##f
+                                                \override Voice.Flag.stencil = ##f
+                                                \once \override Beam.grow-direction = #right
+                                                c'''64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                c'''64 * 21/16
+                                                c'''64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 3/16
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \once \override Beam.grow-direction = #right
+                                                f''64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                f''64 * 21/16
+                                                f''64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 1/16
+                                            s1 * 1/8
+                                            \times 4/5
+                                            {
+                                                \tweak text #tuplet-number::calc-fraction-text
+                                                \times 1/1
+                                                {
+                                                    \my-hack-slash
+                                                    \once \override NoteHead.X-extent = #'(0 . 0)
+                                                    \once \override Beam.grow-direction = #right
+                                                    a''64 * 15/8
+                                                    ^ \markup { \fontsize #-1 { balz. } }
+                                                    [
+                                                    a''64 * 21/16
+                                                    a''64 * 13/16
+                                                    ]
+                                                }
+                                                s1 * 1/16
+                                                s1 * 1/8
+                                                \tweak text #tuplet-number::calc-fraction-text
+                                                \times 1/1
+                                                {
+                                                    \my-hack-slash
+                                                    \once \override NoteHead.X-extent = #'(0 . 0)
+                                                    \once \override Beam.grow-direction = #right
+                                                    a''64 * 15/8
+                                                    ^ \markup { \fontsize #-1 { balz. } }
+                                                    [
+                                                    a''64 * 21/16
+                                                    a''64 * 13/16
+                                                    ]
+                                                }
+                                            }
+                                            \times 2/3
+                                            {
+                                                s1 * 1/16
+                                                s1 * 1/16
+                                                s1 * 1/8
+                                                s1 * 1/8
+                                            }
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \once \override Beam.grow-direction = #right
+                                                c'''64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                c'''64 * 21/16
+                                                c'''64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 3/16
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \once \override Beam.grow-direction = #right
+                                                e''64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                e''64 * 21/16
+                                                e''64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 7/16
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \once \override Beam.grow-direction = #right
+                                                c'''64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                c'''64 * 21/16
+                                                c'''64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 1/16
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \once \override Beam.grow-direction = #right
+                                                a''64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                a''64 * 21/16
+                                                a''64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 3/16
+                                        }
+                                    >>
+                                    \oneVoice
                                 }
                             }
                         }
@@ -6967,26 +7776,254 @@
                                         _ \stop-on-string
                                         \stopTextSpan
                                     }
-                                    c'4
-                                    c'8
-                                    c'8
-                                    \times 4/5
-                                    {
-                                        c'8
-                                        c'8
-                                        c'16
-                                    }
-                                    \times 2/3
-                                    {
-                                        c'16
-                                        c'16
-                                        c'8
-                                        c'8
-                                    }
-                                    c'4
-                                    c'4.
-                                    c'8
-                                    c'4.
+                                    <<
+                                        \context Voice = "ricochet 8 lower voice"
+                                        {
+                                            \override Dots.staff-position = #2
+                                            \override Accidental.stencil = ##f
+                                            \override Staff.BarLine.bar-extent = #'(-4.5 . 4.5)
+                                            \override Staff.Clef.stencil = #ly:text-interface::print
+                                            \override Staff.Clef.text = \bow-clef
+                                            \override Glissando.bound-details.left.padding = #0.5
+                                            \override Glissando.bound-details.right.padding = #0.5
+                                            \override Staff.NoteHead.no-ledgers = ##t
+                                            \staff-line-count 3
+                                            \override Staff.StaffSymbol.line-positions = #'(9 0 -9)
+                                            \voiceTwo
+                                            \override Voice.TupletBracket.direction = #UP
+                                            \override Voice.TupletBracket.outside-staff-priority = #500
+                                            \clef "treble"
+                                            c'''4
+                                            _ #(make-dynamic-script
+                                                (markup
+                                                    #:whiteout
+                                                    #:line (
+                                                        #:general-align Y -2 #:normal-text #:larger "“"
+                                                        #:hspace -0.4
+                                                        #:dynamic "fff"
+                                                        #:hspace -0.2
+                                                        #:general-align Y -2 #:normal-text #:larger "”"
+                                                        )
+                                                    )
+                                                )
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            - \tweak padding #13
+                                            - \abjad-dashed-line-with-hook
+                                            - \tweak bound-details.left.text \markup \concat { \override #'(font-name . " Bodoni72 Book Italic ") \override #'(style . "box") \override #'(box-padding . 0.5) \whiteout \fontsize #0 \box \line { On the side of the bridge } \hspace #0.5 }
+                                            - \tweak bound-details.right.padding -1
+                                            \startTextSpan
+                                            f''8
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''8
+                                            [
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            \times 4/5
+                                            {
+                                                a''8
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                c'''8
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                \set stemLeftBeamCount = 2
+                                                \set stemRightBeamCount = 1
+                                                a''16
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                            }
+                                            \times 2/3
+                                            {
+                                                \set stemLeftBeamCount = 1
+                                                \set stemRightBeamCount = 2
+                                                c'''16
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                a''16
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                c'''8
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                \afterGrace
+                                                g''8
+                                                ]
+                                                - \abjad-zero-padding-glissando
+                                                \glissando
+                                                {
+                                                    \once \override Stem.stencil = ##f
+                                                    \once \override Flag.stencil = ##f
+                                                    \once \override NoteHead.no-ledgers = ##t
+                                                    \once \override Accidental.stencil = ##f
+                                                    \revert Dots.staff-position
+                                                    \once \override NoteHead.transparent = ##t
+                                                    c'''16
+                                                }
+                                            }
+                                            \override Dots.staff-position = #2
+                                            c'''4
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            e''4.
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            c'''8
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            \afterGrace
+                                            g''4.
+                                            - \abjad-zero-padding-glissando
+                                            \glissando
+                                            {
+                                                \once \override Stem.stencil = ##f
+                                                \once \override Flag.stencil = ##f
+                                                \once \override NoteHead.no-ledgers = ##t
+                                                \once \override Accidental.stencil = ##f
+                                                \revert Dots.staff-position
+                                                \once \override NoteHead.transparent = ##t
+                                                c'''16
+                                                \stopTextSpan
+                                            }
+                                        }
+                                        \context Voice = "ricochet 8 upper voice"
+                                        {
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \voiceOne
+                                                \override Voice.TupletNumber.stencil = ##f
+                                                \override Voice.TupletBracket.stencil = ##f
+                                                \override Voice.Rest.transparent = ##t
+                                                \override Voice.Accidental.stencil = ##f
+                                                \override Voice.NoteHead.transparent = ##t
+                                                \override Voice.NoteHead.no-ledgers = ##t
+                                                \override Voice.Dots.stencil = ##f
+                                                \override Voice.Flag.stencil = ##f
+                                                \once \override Beam.grow-direction = #right
+                                                c'''64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                c'''64 * 21/16
+                                                c'''64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 3/16
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \once \override Beam.grow-direction = #right
+                                                f''64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                f''64 * 21/16
+                                                f''64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 1/16
+                                            s1 * 1/8
+                                            \times 4/5
+                                            {
+                                                \tweak text #tuplet-number::calc-fraction-text
+                                                \times 1/1
+                                                {
+                                                    \my-hack-slash
+                                                    \once \override NoteHead.X-extent = #'(0 . 0)
+                                                    \once \override Beam.grow-direction = #right
+                                                    a''64 * 15/8
+                                                    ^ \markup { \fontsize #-1 { balz. } }
+                                                    [
+                                                    a''64 * 21/16
+                                                    a''64 * 13/16
+                                                    ]
+                                                }
+                                                s1 * 1/16
+                                                s1 * 1/8
+                                                \tweak text #tuplet-number::calc-fraction-text
+                                                \times 1/1
+                                                {
+                                                    \my-hack-slash
+                                                    \once \override NoteHead.X-extent = #'(0 . 0)
+                                                    \once \override Beam.grow-direction = #right
+                                                    a''64 * 15/8
+                                                    ^ \markup { \fontsize #-1 { balz. } }
+                                                    [
+                                                    a''64 * 21/16
+                                                    a''64 * 13/16
+                                                    ]
+                                                }
+                                            }
+                                            \times 2/3
+                                            {
+                                                s1 * 1/16
+                                                s1 * 1/16
+                                                s1 * 1/8
+                                                s1 * 1/8
+                                            }
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \once \override Beam.grow-direction = #right
+                                                c'''64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                c'''64 * 21/16
+                                                c'''64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 3/16
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \once \override Beam.grow-direction = #right
+                                                e''64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                e''64 * 21/16
+                                                e''64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 5/16
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \once \override Beam.grow-direction = #right
+                                                c'''64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                c'''64 * 21/16
+                                                c'''64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 1/16
+                                            \tweak text #tuplet-number::calc-fraction-text
+                                            \times 1/1
+                                            {
+                                                \my-hack-slash
+                                                \once \override NoteHead.X-extent = #'(0 . 0)
+                                                \once \override Beam.grow-direction = #right
+                                                g''64 * 15/8
+                                                ^ \markup { \fontsize #-1 { balz. } }
+                                                [
+                                                g''64 * 21/16
+                                                g''64 * 13/16
+                                                ]
+                                            }
+                                            s1 * 5/16
+                                        }
+                                    >>
+                                    \oneVoice
                                 }
                             }
                         }
