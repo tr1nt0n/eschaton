@@ -154,6 +154,24 @@ string-clef = \markup {
     }
 }
 
+teeth-clef = \markup {
+    \override #'(font-name . "ekmelos")
+    \fontsize #2
+    \raise #11.25
+    \override #'(baseline-skip . 2.25)
+    {
+        \center-column {
+            \line { \char ##xe282 }
+            \line { \char ##xe261 }
+            \line { \char ##xe280 }
+            \override #'(font-size . 1)
+            \line { \with-color #white "S"}
+            \override #'(font-size . 4.5)
+            \line { \char ##xe050 }
+        }
+    }
+}
+
 bow-clef = \markup {
     \fontsize #20
     \override #'(font-name . "ekmelos")

@@ -324,6 +324,23 @@ def fingering_trills(
                             \raise #-2 \accidental #1/4
                         }
                     }""",
+                    r"""\once \override TrillSpanner.bound-details.left.text = \markup {
+                        \hspace #-2
+                        \override #'(size . .4)
+                        \woodwind-diagram #'oboe #'((cc . (oneRT1h two three four five)) (lh . ()) (rh . ()))
+
+                        \hspace #1.5
+
+                        \override #'(font-name . "ekmelos")
+                        \override #'(font-size . 6)
+                        \raise #3
+                        {
+                            \char ##xe222
+                        }
+
+                        \override #'(size . .4)
+                        \raise #-1.5 \woodwind-diagram #'oboe #'((cc . (oneRT1h two three four five sixRT1h)) (lh . ()) (rh . (ees)))
+                    }""",
                 ],
                 site="before",
             )
@@ -817,6 +834,122 @@ def guitar_note_heads(selector):
                     notehead_command(note)
 
     return note_heads
+
+
+def bass_clarinet_teeth_glissandi(
+    selector=trinton.leaves(grace=False), index=0, peak_multipliers=[2]
+):
+    def glissandi(argument):
+        selections = selector(argument)
+
+        peak_amounts = [2, 4, 5, 3, 2, 1, 2, 4]
+        peak_amounts = trinton.rotated_sequence(peak_amounts, index % len(peak_amounts))
+
+        amplitude_sequence = peak_amounts[::-1]
+
+        glissando_leaves = []
+
+        amplitude_sequence_index = 0
+        for leaf in abjad.select.leaves(selections, pitched=True, grace=False):
+            if abjad.get.has_indicator(leaf, abjad.Glissando):
+                glissando_leaves.append(leaf)
+
+        for selection, peak_amount, peak_multiplier in zip(
+            glissando_leaves,
+            itertools.cycle(peak_amounts),
+            itertools.cycle(peak_multipliers),
+        ):
+            peak_amount = peak_amount * peak_multiplier
+            amplitudes = []
+            rotated_amplitude_sequence = trinton.rotated_sequence(
+                amplitude_sequence, amplitude_sequence_index % len(amplitude_sequence)
+            )
+            for _ in range(0, peak_amount):
+                amplitudes.append(
+                    rotated_amplitude_sequence[_ % len(rotated_amplitude_sequence)]
+                )
+            amplitude_sequence_index += peak_amount
+
+            temp_amplitudes = []
+            for amplitude in amplitudes:
+                temp_amplitudes.append(amplitude)
+                temp_amplitudes.append(amplitude * -1)
+
+            amplitudes = temp_amplitudes
+
+            lines = [
+                r"\fancy-gliss",
+                "   #'(",
+            ]
+            for i, amplitude in enumerate(amplitudes):
+                s = f"      ({i} 0 {i}.5 {amplitude} {i + 1} 0)"
+                lines.append(s)
+            lines.append(f" )")
+            lines.append(" #-2")
+
+            fancy_gliss = "\n".join(lines)
+
+            abjad.attach(abjad.LilyPondLiteral(fancy_gliss, site="before"), selection)
+
+    return glissandi
+
+
+def bass_clarinet_teeth_staff(
+    selector=trinton.leaves(),
+    reversion_line_count=5,
+    reversion_clef="treble",
+    reset=False,
+):
+    def teeth(argument):
+        selections = selector(argument)
+
+        start_literal = abjad.LilyPondLiteral(
+            [
+                r"\override Staff.BarLine.bar-extent = #'(-2 . 5.5)",
+                r"\override Staff.Clef.stencil = #ly:text-interface::print",
+                r"\override Staff.Clef.text = \teeth-clef",
+                r"\override Glissando.bound-details.left.padding = #0.5",
+                r"\override Glissando.bound-details.right.padding = #0.5",
+                r"\staff-line-count 8",
+                r"\override Staff.StaffSymbol.line-positions = #'(-4 -2 0 2 4 11 15.75 20.5)",
+            ],
+            site="before",
+        )
+
+        stop_literal = abjad.LilyPondLiteral(
+            [
+                r"\revert Staff.BarLine.bar-extent" r"\revert Staff.Clef.stencil",
+                r"\revert Glissando.bound-details.left.padding",
+                r"\revert Glissando.bound-details.right.padding",
+                r"\revert Staff.StaffSymbol.line-positions",
+            ],
+            site="absolute_after",
+        )
+
+        line_count_reversion = abjad.LilyPondLiteral(
+            [
+                rf"\staff-line-count {reversion_line_count}",
+            ],
+            site="before",
+        )
+
+        barline_literal = abjad.LilyPondLiteral(
+            [
+                r"\revert Staff.BarLine.bar-extent",
+            ],
+            site="absolute_after",
+        )
+
+        if reset is None or reset is False:
+            abjad.attach(abjad.Clef(reversion_clef), selections[0])
+            abjad.attach(start_literal, selections[0])
+
+        if reset is None or reset is True:
+            abjad.attach(stop_literal, selections[-2])
+            abjad.attach(barline_literal, selections[-1])
+            abjad.attach(line_count_reversion, selections[-1])
+
+    return teeth
 
 
 def vibrato_spanner(
